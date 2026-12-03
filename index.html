@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>amerhabib.com prototype</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ svg{display:block}
 
 <style>
 .bar{position:fixed;inset:0 0 auto 0;height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:9000;font-size:12px}
-.bar b{font-weight:700;white-space:nowrap}.bar b i{color:var(--acc);font-style:normal}
+.bar .home{font-weight:700;white-space:nowrap;border-radius:6px;padding:2px 6px;margin-left:-6px}.bar .home:hover{background:var(--hl)}
 .bar .sp{flex:1}
 .bar .clk{color:var(--dim);white-space:nowrap}
 .bbtn{padding:2px 8px;border-radius:6px;white-space:nowrap;min-height:24px}
@@ -69,7 +69,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 </style>
 <header class="bar">
   <button class="start" id="start" aria-label="Start menu" aria-haspopup="menu" aria-expanded="false"></button>
-  <b class="notranslate" title="hello@amerhabib.com">hello<i>@</i>amerhabib.com:~$</b>
+  <button class="home notranslate" id="home" title="Home — open the amerhabib folder">hello@amerhabib.com:~$</button>
   <span id="tasks" aria-label="Open windows"></span>
   <span class="sp"></span>
   <span class="clk" id="clk">Dhaka</span>
@@ -77,6 +77,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
   <button class="bbtn lang notranslate" id="lang" aria-label="Language: English or Bengali"></button>
   <button class="bbtn ico" id="tog" aria-label="Toggle dark or light mode">☾</button>
 </header>
+<button class="sbopen" id="sbt" aria-label="Show menu" title="Show menu"><svg viewBox="0 0 20 16" aria-hidden="true"><rect y="1" width="20" height="2.2" rx="1.1" fill="currentColor"/><rect y="7" width="20" height="2.2" rx="1.1" fill="currentColor"/><rect y="13" width="20" height="2.2" rx="1.1" fill="currentColor"/></svg><span>Menu</span></button>
 
 <style>
 .desk{position:fixed;inset:30px 0 0 0;overflow:hidden}
@@ -94,8 +95,8 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 #schem{padding:8px 10px}#schem svg{width:100%;height:auto;display:block}
 #schem .go{width:100%;margin-top:8px}
 .side footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.side footer .cl{border-radius:7px;background:var(--fb);color:#fff;padding:4px 10px;font-size:11.5px;font-weight:500}.side footer .cl:hover{background:var(--acc)}
-.sbopen{position:absolute;left:0;bottom:80px;z-index:6;height:36px;padding:0 12px 0 10px;border-radius:0 10px 10px 0;background:var(--fb);color:#fff;font-size:12px;font-weight:500;box-shadow:var(--shadow);display:none;align-items:center;gap:8px}.sbopen svg{width:16px;height:13px}html.os-pc .sbopen{bottom:14px}.sbopen:hover{background:var(--acc)}html.side-off .sbopen{display:flex}html.os-mob .sbopen{position:fixed;top:auto;bottom:84px}
+.side footer .cl{border-radius:7px;background:#111;color:#fff;border:1px solid light-dark(#111,#3a3a3a);padding:4px 10px;font-size:11.5px;font-weight:500}.side footer .cl:hover{background:#333}
+.sbopen{position:fixed;left:0;bottom:80px;z-index:9050;height:36px;padding:0 12px 0 10px;border-radius:0 10px 10px 0;background:#111;border:1px solid light-dark(#111,#3a3a3a);border-left:0;color:#fff;font-size:12px;font-weight:500;box-shadow:var(--shadow);display:none;align-items:center;gap:8px}.sbopen svg{width:16px;height:13px}html.os-pc .sbopen{bottom:54px}.sbopen:hover{background:#333}html.side-off .sbopen{display:flex}html.os-mob .sbopen{position:fixed;top:0;bottom:auto;left:0;height:30px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none;z-index:9100}html.os-mob .sbopen span{display:none}html.os-mob .sbopen svg{width:18px;height:15px}html.os-mob.side-off .bar{padding-left:42px}
 .rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}html.os-mob .rain{position:fixed;top:30px;height:calc(100% - 30px)}.side .hd .cl:hover{background:var(--hl)}
 .rz{position:absolute;top:0;bottom:0;right:0;width:7px;cursor:col-resize;touch-action:none}.rz:hover,.rz.on{background:linear-gradient(90deg,transparent 3px,var(--fb) 3px,var(--fb) 4px,transparent 4px)}
 .side .hd button{flex:1;padding:3px 0;border-radius:6px;font-size:12px;color:var(--dim)}
@@ -126,12 +127,13 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 .ck:hover .x,.ck .x:focus-visible{opacity:1}
 .ck.add{padding:5px 12px;background:transparent;border-style:dashed;color:var(--dim);font-size:12px;cursor:pointer}
 .ck.add:hover{border-color:var(--fb);color:var(--ink)}
-html.os-mob .clocks{position:relative;z-index:3;flex-wrap:wrap;justify-content:center;padding:14px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:wrap;justify-content:center;overflow:visible}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
-.icons{position:absolute;right:10px;top:12px;bottom:76px;left:calc(var(--sw) + 30px);display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
+html.os-mob .desk{display:flex;flex-direction:column}html.os-mob .icons{order:1}html.os-mob .clocks{order:2;margin-top:auto;position:relative;left:auto!important;right:auto!important;top:auto;z-index:3;flex-wrap:wrap;justify-content:center;padding:10px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:wrap;justify-content:center;overflow:visible}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
+.trashd{position:absolute;right:14px;bottom:78px;z-index:2}html.os-pc .trashd{bottom:14px}html.os-mob .trashd{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:0 10px 84px 0;order:3}
+.icons{position:absolute;right:10px;top:12px;bottom:170px;left:calc(var(--sw) + 30px);display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
 html.side-off .side{display:none}html.side-off .icons{left:12px}html.side-off .clocks{left:12px}
 html.os-pc .desk{inset:0 0 40px 0}html.os-pc .side{bottom:12px}html.os-pc .icons{flex-wrap:wrap;bottom:12px}html.os-pc .wall{bottom:40px}html.os-pc .clocks{left:calc(var(--sw) + 220px)}html.os-pc.side-off .clocks{left:200px}html.os-pc .dock{display:none}
 html.os-mob .desk{overflow:auto}html.os-mob .side{position:fixed;left:0;top:30px;bottom:0;width:min(86vw,320px);border-radius:0 14px 14px 0;z-index:9200}html.os-mob .rz{display:none}html.os-mob .wall{display:none}
-html.os-mob .icons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;padding:14px 6px 90px;gap:12px 2px}html.os-mob .ic{width:100%}html.os-mob .ic .lb{font-size:11px;word-break:normal;overflow-wrap:anywhere}html.os-mob .side footer{display:none}html.os-mob:not(.side-off) .dock{display:none}html.os-mob .ic .gl{width:60px;height:56px}
+html.os-mob .icons{flex:none;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;padding:14px 6px 10px;gap:12px 2px}html.os-mob .ic{width:100%}html.os-mob .ic .lb{font-size:11px;word-break:normal;overflow-wrap:anywhere}html.os-mob .side footer>span{display:none}html.os-mob:not(.side-off) .dock{display:none}html.os-mob .ic .gl{width:60px;height:56px}
 </style>
 <main class="desk" id="desk">
 <pre class="wall notranslate" aria-hidden="true">▄▀█ █▀▄▀█ █▀▀ █▀█   █ █ ▄▀█ █▄▄ █ █▄▄
@@ -145,10 +147,10 @@ html.os-mob .icons{position:relative;z-index:2;display:grid;grid-template-column
   <footer><button class="cl" id="sbc" aria-label="Hide menu" title="Hide menu">◧ Hide menu</button><span><span class="kk">⌘K</span> search</span></footer>
   <div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
 </nav>
-<button class="sbopen" id="sbt" aria-label="Show menu" title="Show menu"><svg viewBox="0 0 20 16" aria-hidden="true"><rect y="1" width="20" height="2.2" rx="1.1" fill="currentColor"/><rect y="7" width="20" height="2.2" rx="1.1" fill="currentColor"/><rect y="13" width="20" height="2.2" rx="1.1" fill="currentColor"/></svg><span>Menu</span></button>
 <canvas class="rain" id="rain" aria-hidden="true"></canvas>
 <section class="clocks" id="clocks" aria-label="World clocks"></section>
 <section class="icons" id="icons" aria-label="Desktop"></section>
+<section class="trashd" id="trashd" aria-label="Trash"></section>
 </main>
 
 <style>
@@ -208,6 +210,12 @@ html.os-mob .icons{position:relative;z-index:2;display:grid;grid-template-column
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--hl);color:var(--ink)}
 .ftools select{font:inherit;font-size:12px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;height:26px;padding:0 4px}
+.zs{display:flex;align-items:center;gap:4px;color:var(--dim);font-size:12px}.zs input{width:90px;accent-color:var(--fb)}
+.fd .grid{grid-template-columns:repeat(auto-fill,calc(var(--isz) + 28px))}
+.fd .ic{width:calc(var(--isz) + 28px)}
+.fd .ic .gl{width:var(--isz);height:calc(var(--isz) * .86)}
+.fd .ic .th{width:calc(var(--isz) * .86);height:calc(var(--isz) * .86)}
+.fd .ic .th.doc{width:calc(var(--isz) * .7);height:calc(var(--isz) * .86)}
 .tbtn{height:26px;min-width:26px;border:1px solid var(--line);border-radius:7px;padding:0 7px;font-size:12px;color:var(--dim)}
 .tbtn[aria-pressed=true]{background:var(--hl);color:var(--ink)}
 .tbtn:hover{border-color:var(--fb)}
@@ -409,6 +417,7 @@ const pic=(kind,seed)=>{const r=rnd(seed+kind),id='s'+Math.floor(r()*1e9),sk=SK[
 // ---------- icons ----------
 const FOLDER='<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l5 5h30a4 4 0 0 1 4 4v6H3z" fill="var(--fb)"/><rect x="3" y="12" width="58" height="36" rx="4" fill="var(--ff)"/><rect x="3" y="12" width="58" height="1.5" fill="#fff" opacity=".45"/></svg>';
 const DOC=(ext,lines)=>'<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M6 2h24l12 12v38a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--doc)" stroke="var(--line)"/><path d="M30 2v10a2 2 0 0 0 2 2h10" fill="var(--line)"/>'+(lines?[20,26,32,38].map(y=>'<rect x="10" y="'+y+'" width="'+(y===38?14:24)+'" height="2" rx="1" fill="#b9b9b2"/>').join(''):'')+'<text x="22" y="50" text-anchor="middle" font-size="7.5" font-family="JetBrains Mono,monospace" font-weight="700" fill="#7a7a72">'+ext+'</text></svg>';
+const CREOF='<svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l5 5h30a4 4 0 0 1 4 4v6H3z" fill="var(--fb)"/><rect x="3" y="12" width="58" height="36" rx="4" fill="var(--ff)"/><rect x="21" y="17" width="22" height="22" rx="4" fill="#fff"/><image href="assets/icons/creo.png" x="22.5" y="18.5" width="19" height="19"/></svg>';
 const TILE=(bg,glyph)=>'<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="48" height="48" rx="12" fill="'+bg+'"/>'+glyph+'</svg>';
 const GL={
  txt:DOC('TXT',1),md:DOC('MD',1),log:DOC('LOG',1),
@@ -416,10 +425,11 @@ const GL={
  url:TILE('#ffffff','<circle cx="26" cy="26" r="13" fill="none" stroke="#5fa6e2" stroke-width="3"/><path d="M13 26h26M26 13c-6 7-6 19 0 26M26 13c6 7 6 19 0 26" fill="none" stroke="#5fa6e2" stroke-width="2"/>'),
  music:TILE('#121212','<circle cx="26" cy="26" r="15" fill="#1ed760"/><path d="M23 33V19l9-2v12" fill="none" stroke="#121212" stroke-width="2.6"/><circle cx="21" cy="33" r="2.8" fill="#121212"/><circle cx="30" cy="30" r="2.8" fill="#121212"/>'),
  video:TILE('#ffffff','<rect x="9" y="15" width="34" height="23" rx="7" fill="#ff0000"/><path d="M23 21v11l9-5.5z" fill="#fff"/>'),
+ trash:'<svg viewBox="0 0 52 56" aria-hidden="true"><path d="M10 14h32l-3 36a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="light-dark(#eef0f2,#c9ced3)" stroke="light-dark(#9aa1a8,#7c838a)"/><rect x="6" y="9" width="40" height="6" rx="3" fill="light-dark(#d9dde1,#aab0b6)"/><path d="M21 9V6h10v3" fill="none" stroke="light-dark(#9aa1a8,#7c838a)" stroke-width="2"/>'+[19,26,33].map(x=>'<path d="M'+x+' 20v28" stroke="light-dark(#b7bdc3,#8e959c)" stroke-width="2"/>').join('')+'</svg>',
  app:TILE('#f1efe9','<rect x="13" y="15" width="26" height="22" rx="3" fill="none" stroke="#141414" stroke-width="2.5"/><path d="M13 21h26" stroke="#e8322a" stroke-width="2.5"/>')
 };
-const glyph=n=>n.dir?FOLDER:n.pic?'<span class="th'+(n.kind==='post'?' doc':'')+'">'+pic(n.pic[0],n.pic[1])+'</span>':GL[n.kind]||GL.txt;
-const mini=n=>n.dir?FOLDER:GL[n.kind==='post'?'md':n.kind==='img'?'txt':n.kind]||GL.txt;
+const glyph=n=>n.trash?GL.trash:n.creo?CREOF:n.dir?FOLDER:n.pic?'<span class="th'+(n.kind==='post'?' doc':'')+'">'+pic(n.pic[0],n.pic[1])+'</span>':GL[n.kind]||GL.txt;
+const mini=n=>n.trash?GL.trash:n.creo?CREOF:n.dir?FOLDER:GL[n.kind==='post'?'md':n.kind==='img'?'txt':n.kind]||GL.txt;
 
 // ---------- content ----------
 const posts=[
@@ -449,9 +459,9 @@ const postBody=p=>'<div class="cover">'+pic(p.k,p.s)+'</div><p class="m">'+p.d+(
 const W={
  about:{t:'aboutme.txt',h:'<h1>Amer Abdal Habib</h1><p class="m">Architect · designer · entrepreneur</p><p>I see thoughtful design as a way through almost any problem. I studied architecture, run CREO (since 2014), and build my own software on the side.</p><p>This desk is where the personal work lives: writing, photos, music and side projects. Open a folder, or press ⌘K.</p><p><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-photos">photos</button> <button class="go" data-open="dir-projects">projects</button></p>'},
  now:{t:'now.log',app:1,note:1,w:230,hh:236,flush:0,h:'<div class="pi"><b>Now</b><ul>'+[['Rebuilding creo.com.bd off WordPress','Nov'],['Property management dashboard','Dec'],['Open Family Tree','Nov'],['This site','Dec']].map(r=>'<li><span>'+r[0]+'</span><em>'+r[1]+'</em></li>').join('')+'</ul><small>updated Dec 2026</small></div>'},
- music:{t:'Spotify',app:1,cls:'sp',w:320,hh:live?400:236,flush:1,h:live?'<iframe class="emb" style="height:352px;margin:30px 0 0" src="'+SPOT+'" loading="lazy" allow="encrypted-media" title="My playlist on Spotify"></iframe>':'<div class="spw"><div class="spt"><div class="cv">'+pic('tower','playlist')+'</div><div class="mi2"><span class="k">Playlist</span><b>My Playlist</b><span class="by">Amer Habib</span></div></div><div class="bar2"><span style="width:38%"></span></div><div class="ctl2"><span class="eq2">'+Array.from({length:10},(_,i)=>'<i style="animation-delay:-'+(i*.15).toFixed(2)+'s"></i>').join('')+'</span><a class="pl" href="'+SPOTURL+'" title="Play on Spotify (opens in a new tab)" aria-label="Play on Spotify"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#000"/></svg></a></div><a class="op" href="'+SPOTURL+'">Open in Spotify ↗</a></div>'},
+ music:{t:'Spotify',app:1,cls:'sp',w:340,hh:live?400:236,flush:1,h:live?'<iframe class="emb" style="height:352px;margin:30px 0 0" src="'+SPOT+'" loading="lazy" allow="encrypted-media" title="My playlist on Spotify"></iframe>':'<div class="spw"><div class="spt"><div class="cv">'+pic('tower','playlist')+'</div><div class="mi2"><span class="k">Playlist</span><b>My Playlist</b><span class="by">Amer Habib</span></div></div><div class="bar2"><span style="width:38%"></span></div><div class="ctl2"><span class="eq2">'+Array.from({length:10},(_,i)=>'<i style="animation-delay:-'+(i*.15).toFixed(2)+'s"></i>').join('')+'</span><a class="pl" href="'+SPOTURL+'" title="Play on Spotify (opens in a new tab)" aria-label="Play on Spotify"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#000"/></svg></a></div><a class="op" href="'+SPOTURL+'">Open in Spotify ↗</a></div>'},
  videos:{t:'YouTube',app:1,cls:'yt',w:340,hh:430,flush:1,h:'<div class="ytw"><div class="yth"><span class="lg"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</span><span class="m">My Playlist · '+videos.length+' videos</span></div><a class="big" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(videos[0].k,videos[0].t)+'<i class="pb"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></i></span><b>'+esc(videos[0].t)+'</b></a>'+videos.slice(1).map(v=>'<a class="sm" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(v.k,v.t)+'</span><b>'+esc(v.t)+'</b></a>').join('')+'<a class="sub" href="'+YT+'">View channel</a></div>'},
- links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="mailto:hello@amerhabib.com" title="Email Amer"><i>@</i><span>Email</span><span class="m">hello@amerhabib.com</span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
+ links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="assets/icons/logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="mailto:hello@amerhabib.com" title="Email Amer"><i>@</i><span>Email</span><span class="m">hello@amerhabib.com</span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
  creo:{t:'creo/about.txt',h:'<h1>CREO</h1><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><p><a href="https://creo.com.bd">creo.com.bd ↗</a></p>'},
  contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label><p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app, addressed to hello@amerhabib.com"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div><p class="m" style="margin:8px 0 0">hello@amerhabib.com</p></form></div>'},
  map:{t:'amerhabib — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:820,hh:580,flush:1}
@@ -462,14 +472,18 @@ posts.filter(p=>p.g).forEach(p=>W['photos-'+p.s]={t:'Preview — '+p.s,h:'<div c
 
 // ---------- file system ----------
 const D=(n,c,x={})=>({n,dir:1,c,...x});
+const TRASH=[{id:'t1',n:'thought-2026-11-30.txt',d:'2026-11-30',b:'Every city has two maps: the one that was drawn, and the one people actually walk.'},{id:'t2',n:'thought-2026-12-01.txt',d:'2026-12-01',b:'A good joint is where two materials agree to disagree.'},{id:'t3',n:'idea-bamboo-shade.txt',d:'2026-12-02',b:'Bamboo screen for the west façade? Test a 1:20 model first.'},{n:'IMG_unsorted_01.jpg',img:1,i:0,k:'model'},{n:'IMG_unsorted_02.jpg',img:1,i:1,k:'hills'}];
+TRASH.filter(t=>!t.img).forEach(t=>W['trash-'+t.id]={t:t.n,w:380,hh:240,h:'<p class="m">'+t.d+' · sample note</p><p>'+esc(t.b)+'</p>'});
+W['photos-trash']={t:'Preview — Trash',h:'<div class="vw"><div class="ph"></div><div class="ctl"><button data-v="-1" aria-label="Previous photo">←</button><span></span><button data-v="1" aria-label="Next photo">→</button></div></div>',w:620,hh:480,flush:1,view:{s:'trash',t:'Trash',d:'2026-12-02',g:TRASH.filter(t=>t.img).map(t=>t.k)}};
 const T=D('amerhabib',[
  {n:'aboutme.txt',kind:'txt',o:'about'},
  D('blog',posts.map(p=>({n:p.s+'.md',kind:'post',o:'post-'+p.s,pic:[p.k,p.s],sub:p.d.slice(0,4)})),{open:1}),
  D('photos',posts.filter(p=>p.g).map(p=>D(p.s,p.g.map((k,i)=>({n:'IMG_'+String(i+1).padStart(4,'0')+'.jpg',kind:'img',o:'photos-'+p.s,i,pic:[k,p.s+i]})),{sub:p.g.length+' items'}))),
  D('projects',projects.map(p=>({n:p.n,kind:'app',o:p.id,sub:p.st}))),
  D('media',posts.filter(p=>p.g).flatMap(p=>p.g.map((k,i)=>({n:p.s.split('-').slice(0,2).join('-')+'-'+String(i+1).padStart(2,'0')+'.jpg',kind:'img',o:'photos-'+p.s,i,pic:[k,p.s+i]})))),
- D('creo',[{n:'about.txt',kind:'txt',o:'creo'}]),
- {n:'now.log',kind:'log',o:'now'},{n:'links.url',kind:'url',o:'links'},{n:'contact.sh',kind:'sh',o:'contact'}],{open:1});
+ D('creo',[{n:'about.txt',kind:'txt',o:'creo'}],{creo:1}),
+ {n:'now.log',kind:'log',o:'now'},{n:'links.url',kind:'url',o:'links'},{n:'contact.sh',kind:'sh',o:'contact'},
+ D('Trash',TRASH.map(t=>t.img?{n:t.n,kind:'img',o:'photos-trash',i:t.i,pic:[t.k,'trash'+t.i]}:{n:t.n,kind:'txt',o:'trash-'+t.id}),{trash:1})],{open:1});
 const walk=(n,path,par)=>{n.path=path;n.par=par;if(n.dir){n.id='dir-'+(path.length?path.join('-'):'home');n.c.forEach(c=>walk(c,path.concat(c.n.replace(/\./g,'-')),n))}};walk(T,[],null);
 const byId={};const index=n=>{if(n.dir)byId[n.id]=n;(n.c||[]).forEach(index)};index(T);
 // ---------- metadata ----------
@@ -479,9 +493,9 @@ const KINDS={post:'Blog post',img:'JPEG image',app:'Project',txt:'Text document'
 const meta=n=>{if(n.m)return n.m;let m;
  if(n.dir){n.c.forEach(meta);const ds=n.c.map(c=>c.m.date).filter(Boolean).sort();m={label:n.n,date:ds[ds.length-1]||'',size:n.c.length,sizeL:n.c.length+' item'+(n.c.length===1?'':'s'),kind:'Folder',ex:''}}
  else if(n.kind==='post'){const p=posts.find(p=>'post-'+p.s===n.o),t=strip(p.b);m={label:p.t,date:p.d,size:t.length+420,kind:p.g?'Post · gallery':'Blog post',ex:t||'Excerpt pending import from the WordPress blog.'}}
- else if(n.kind==='img'){const p=posts.find(p=>'photos-'+p.s===n.o);m={label:n.n,date:p.d,size:null,kind:'JPEG image',ex:''}}
+ else if(n.kind==='img'){const p=posts.find(p=>'photos-'+p.s===n.o)||{d:'2026-12-02'};m={label:n.n,date:p.d,size:null,kind:'JPEG image',ex:''}}
  else if(n.kind==='app'){const p=projects.find(p=>p.id===n.o),t=strip(p.b);m={label:p.t,date:'',size:t.length,kind:'Project · '+p.st,ex:t}}
- else{const t=strip(W[n.o]&&W[n.o].h);m={label:n.n,date:'',size:t.length,kind:KINDS[n.kind]||'Document',ex:t.slice(0,140)}}
+ else{const t=strip(W[n.o]&&W[n.o].h),tr=TRASH.find(x=>'trash-'+x.id===n.o);m={label:n.n,date:tr?tr.d:'',size:t.length,kind:KINDS[n.kind]||'Document',ex:t.slice(0,140)}}
  if(m.sizeL==null)m.sizeL=m.size==null?'—':fmtB(m.size);return n.m=m};
 const APPS=[{n:'Spotify',kind:'music',o:'music'},{n:'YouTube',kind:'video',o:'videos'}];
 const NODES={};const reg=n=>{NODES[n.dir?n.id:n.o+(n.i!=null?'#'+n.i:'')]=n;(n.c||[]).forEach(reg)};reg(T);APPS.forEach(reg);
@@ -494,7 +508,7 @@ const icon=n=>{const m=meta(n);return'<button class="ic"'+di(n)+' title="'+esc(t
 
 // ---------- finder windows ----------
 let FV={};try{FV=JSON.parse(localStorage.getItem('ah-fv')||'{}')}catch(_){}
-const fvGet=id=>FV[id]=Object.assign({view:id==='dir-blog'?'list':'icons',sort:id==='dir-blog'?'date':'name',desc:id==='dir-blog',ex:true,cols:{date:1,size:1,kind:1}},FV[id]||{});
+const fvGet=id=>FV[id]=Object.assign({size:/photos|media|Trash/.test(id)?88:56,view:id==='dir-blog'?'list':'icons',sort:id==='dir-blog'?'date':'name',desc:id==='dir-blog',ex:true,cols:{date:1,size:1,kind:1}},FV[id]||{});
 const fvSave=()=>{try{localStorage.setItem('ah-fv',JSON.stringify(FV))}catch(_){}};
 Object.values(byId).forEach(d=>{W[d.id]={t:d===T?'amerhabib':d.n,dir:d,flush:1,w:d.id==='dir-blog'?700:Math.min(640,160+Math.min(d.c.length,6)*90),hh:d.id==='dir-blog'?460:d.c.length>6?420:320,h:''}});
 const hasPosts=d=>d.c.some(c=>c.kind==='post');
@@ -514,9 +528,9 @@ const renderFinder=id=>{const w=open[id];if(!w)return;const d=W[id].dir,st=fvGet
  else if(st.view==='list')body='<div class="lst" style="--gc:'+gc+'" role="table"><div class="lh" role="row">'+[['name','Name']].concat(cols).map(c=>'<button data-fsortby="'+c[0]+'" class="'+(st.sort===c[0]?'on':'')+'">'+c[1]+(st.sort===c[0]?(st.desc?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
   items.map(n=>{const m=n.m;return'<button class="row it"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
  else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+' title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
- bd.innerHTML='<div class="fd"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'amerhabib':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
+ bd.innerHTML='<div class="fd" style="--isz:'+st.size+'px"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'amerhabib':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
   '<span class="seg" role="group" aria-label="View">'+[['icons','▦','Icons'],['list','☰','List'],['compact','≡','Text']].map(v=>'<button data-fv="'+v[0]+'" aria-pressed="'+(st.view===v[0])+'" title="'+v[2]+'" aria-label="'+v[2]+' view">'+v[1]+'</button>').join('')+'</span>'+
-  '<select data-fsort aria-label="Sort by">'+SORTS.map(o=>'<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
+  (st.view==='icons'?'<label class="zs" title="Icon and photo size"><span>▫</span><input type="range" min="40" max="200" step="4" value="'+st.size+'" data-fsz aria-label="Icon size"><span>◻</span></label>':'')+'<select data-fsort aria-label="Sort by">'+SORTS.map(o=>'<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
   '<button class="tbtn" data-fdir title="Sort direction" aria-label="Sort '+(st.desc?'descending':'ascending')+'">'+(st.desc?'↓':'↑')+'</button>'+
   (hasPosts(d)?'<button class="tbtn" data-fex aria-pressed="'+st.ex+'" title="Show excerpts">excerpts</button>':'')+
   '<button class="tbtn" data-fmore aria-label="More options">⋯</button></div></div>'+body+
@@ -565,7 +579,7 @@ shr.addEventListener('click',e=>{if(e.target===shr||e.target.closest('[data-shrx
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shr.classList.contains('on')){shr.classList.remove('on');e.stopPropagation()}},true);
 
 // ---------- desktop + tree ----------
-document.getElementById('icons').innerHTML=T.c.filter(n=>n.o!=='now').concat(APPS).map(icon).join('');
+document.getElementById('icons').innerHTML=T.c.filter(n=>n.o!=='now'&&!n.trash).concat(APPS).map(icon).join('');document.getElementById('trashd').innerHTML=icon(T.c.find(n=>n.trash));
 const treeEl=document.getElementById('tree');
 const row=n=>{const id=n.dir?n.id:n.o;
  let h='<li><div class="r">'+(n.dir?'<button class="car" data-tog="'+n.id+'" aria-label="Expand or collapse '+esc(n.n)+'" aria-expanded="'+!!n.open+'">'+(n.open?'▼':'▶')+'</button>':'')+
@@ -582,7 +596,7 @@ const focus=id=>{const w=open[id];if(!w)return;w.el.classList.remove('min');w.el
  for(const k in open)open[k].el.classList.toggle('top',k===id);drawDock();markOn();setHash(id)};
 const refocus=()=>{top=Object.keys(open).filter(k=>!open[k].el.classList.contains('min')).sort((a,b)=>open[b].el.style.zIndex-open[a].el.style.zIndex)[0]||null;
  if(top)focus(top);else{drawDock();markOn();setHash('')}};
-const close=id=>{if(open[id].ro)open[id].ro.disconnect();open[id].el.remove();delete open[id];if(id==='map')setView(0);refocus()};
+const close=id=>{if(open[id].ro)open[id].ro.disconnect();open[id].el.remove();delete open[id];refocus()};
 const minimize=id=>{open[id].el.classList.add('min');open[id].el.classList.remove('top');refocus()};
 const showPhoto=(id,i)=>{const w=open[id],p=W[id].view,n=p.g.length;w.i=(i+n)%n;
  w.el.querySelector('.ph').innerHTML=pic(p.g[w.i],p.s+w.i);w.el.querySelector('.ctl span').textContent='IMG_'+String(w.i+1).padStart(4,'0')+'.jpg · '+(w.i+1)+' of '+n};
@@ -679,6 +693,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-tog]');if(t){const d=byId[t.dataset.tog];d.open=!d.open;drawTree();return}
  const o=e.target.closest('[data-open]');if(o&&o.dataset.open){e.preventDefault();openWin(o.dataset.open,{i:o.dataset.i!=null?+o.dataset.i:null});return}
  const k=e.target.closest('[data-task]');if(k){const id=k.dataset.task;if(id===top&&!open[id].el.classList.contains('min'))minimize(id);else focus(id)}});
+document.addEventListener('input',e=>{const z=e.target.closest('[data-fsz]');if(z){const w=z.closest('.win'),fid=w.dataset.id;fvGet(fid).size=+z.value;w.querySelector('.fd').style.setProperty('--isz',z.value+'px');fvSave()}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-fsort]');if(s){const fid=s.closest('.win').dataset.id;finderAct(fid,st=>{st.sort=s.value;st.desc=s.value==='date'})}});
 document.addEventListener('dblclick',e=>{const ic=e.target.closest('.ic,.it');if(ic&&!coarse.matches)openIc(ic)});
 document.addEventListener('keydown',e=>{
@@ -690,7 +705,8 @@ document.addEventListener('keydown',e=>{
  if(top&&W[top].view&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))showPhoto(top,open[top].i+(e.key==='ArrowRight'?1:-1))});
 const setAcc=k=>{['F','S'].forEach(x=>{const sec=document.getElementById('ac'+x),on=x===k;sec.classList.toggle('open',on);const h=sec.querySelector('.ach');h.setAttribute('aria-expanded',on);h.querySelector('.chev').textContent=on?'▾':'▸'});if(k==='S')drawSchemMini()};
 const setView=m=>setAcc(m?'S':'F');
-document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.acc;setAcc(k);if(k==='S')openWin('map');else if(open.map)close('map')}));
+document.querySelectorAll('[data-acc]').forEach(b=>b.addEventListener('click',()=>setAcc(b.dataset.acc)));
+document.getElementById('home').addEventListener('click',()=>openWin('dir-home'));
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(W[h]&&top!==h){openWin(h);if(h==='map')setView(1)}};
 addEventListener('hashchange',fromHash);
 
@@ -728,7 +744,7 @@ rz.addEventListener('pointerdown',e=>{rzOn=true;rz.classList.add('on');rz.setPoi
 rz.addEventListener('pointermove',e=>{if(rzOn)setW(e.clientX-10)});
 rz.addEventListener('pointerup',()=>{rzOn=false;rz.classList.remove('on');try{localStorage.setItem('ah-sw',sideW)}catch(_){}});
 rz.addEventListener('dblclick',()=>setW(232));
-desk.addEventListener('click',e=>{if(narrow()&&!root.classList.contains('side-off')&&!e.target.closest('.side'))setSide(false)});
+desk.addEventListener('click',e=>{if(narrow()&&!root.classList.contains('side-off')&&!e.target.closest('.side,#sbt'))setSide(false)});
 
 // ---------- floating apps ----------
 const layoutApps=re=>{if(narrow()){['music','videos','now'].forEach(k=>{if(open[k]&&re)close(k)});return}
@@ -759,12 +775,12 @@ const tickClocks=()=>{const d=new Date(),lo=offMin(LTZ,d);
  clk.textContent=root.dataset.os==='pc'?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'  '+d.toLocaleDateString():d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})+'  '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
 
 // ---------- start menu ----------
-const LOGO='<img src="logo.png" alt="">';
+const LOGO='<img src="assets/icons/logo.png" alt="">';
 const startB=document.getElementById('start'),menu=document.getElementById('menu');startB.innerHTML=LOGO;
-const MI=[['about','About Amer'],['dir-blog','Blog'],['dir-photos','Photos'],['dir-projects','Projects'],['music','Spotify'],['videos','YouTube'],['links','Elsewhere'],['contact','Contact']];
+const MI=[['about','About Amer'],['contact','Contact'],['links','Links & contact card']];
 const openMenu=(anchor,kind)=>{const os=root.dataset.os;
  menu.innerHTML=kind==='clocks'?'<div class="m" style="padding:4px 8px">add a clock</div>'+hidden.map(k=>'<button data-ckadd="'+k+'" role="menuitem"><span>'+CITIES.find(c=>c[0]===k)[1]+'</span></button>').join(''):
-  '<div class="mh">'+LOGO+'<div><b>Amer Abdal Habib</b><span class="m">architect · designer</span></div></div>'+MI.map(m=>'<button data-mopen="'+m[0]+'" role="menuitem"><span class="mi">'+icOf(m[0])+'</span><span>'+m[1]+'</span></button>').join('')+'<hr><button data-mact="search" role="menuitem"><span>Search…</span><span class="k">'+(os==='mac'?'⌘K':'Ctrl K')+'</span></button><button data-mact="theme" role="menuitem"><span>'+(root.dataset.theme==='dark'?'Light mode':'Dark mode')+'</span></button><button data-mact="side" role="menuitem"><span>'+(root.classList.contains('side-off')?'Show sidebar':'Hide sidebar')+'</span></button>';
+  '<div class="mh">'+LOGO+'<div><b>Amer Abdal Habib</b><span class="m">architect · designer</span></div></div>'+MI.map(m=>'<button data-mopen="'+m[0]+'" role="menuitem"><span class="mi">'+icOf(m[0])+'</span><span>'+m[1]+'</span></button>').join('')+'<button data-mact="share" role="menuitem"><span class="mi">⇪</span><span>Share this site</span></button><hr><button data-mact="home" role="menuitem"><span>Go to amerhabib (home)</span></button><button data-mact="search" role="menuitem"><span>Search…</span><span class="k">'+(os==='mac'?'⌘K':'Ctrl K')+'</span></button><button data-mact="theme" role="menuitem"><span>'+(root.dataset.theme==='dark'?'Light mode':'Dark mode')+'</span></button><button data-mact="lang" role="menuitem"><span>'+(/googtrans=\/en\/bn/.test(document.cookie)?'English':'বাংলা (Bengali)')+'</span></button><button data-mact="side" role="menuitem"><span>'+(root.classList.contains('side-off')?'Show menu':'Hide menu')+'</span></button>';
  menu.classList.add('on');const r=anchor.getBoundingClientRect(),mh=menu.offsetHeight;
  menu.style.left=Math.max(6,Math.min(r.left,innerWidth-menu.offsetWidth-6))+'px';
  menu.style.top=(os==='pc'&&kind!=='clocks'?r.top-mh-6:r.bottom+6)+'px';
@@ -775,7 +791,7 @@ ckEl.addEventListener('click',e=>{const x=e.target.closest('[data-ckx]');if(x){h
  const a=e.target.closest('#ckadd');if(a){e.stopPropagation();openMenu(a,'clocks')}});
 menu.addEventListener('click',e=>{e.stopPropagation();const cx=e.target.closest('[data-cx]');if(cx){closeMenu();CX[+cx.dataset.cx]();return}const o=e.target.closest('[data-mopen]'),a=e.target.closest('[data-mact]'),c=e.target.closest('[data-ckadd]');closeMenu();
  if(o)openWin(o.dataset.mopen);else if(c){hidden=hidden.filter(k=>k!==c.dataset.ckadd);saveCk();drawClocks()}
- else if(a){const v=a.dataset.mact;if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
+ else if(a){const v=a.dataset.mact;if(v==='share')shareOpenRaw(BASE,'Amer Habib');else if(v==='home')openWin('dir-home');else if(v==='lang')document.getElementById('lang').click();else if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#start,#ckadd,[data-fmore]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();e.stopPropagation()}},true);
 drawClocks();setInterval(tickClocks,1000);
