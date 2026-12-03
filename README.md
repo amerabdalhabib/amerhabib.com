@@ -5,5 +5,5 @@ Personal site of Amer Abdal Habib, built as a desktop OS: folders, Finder-style 
 One self-contained `index.html`; the layout adapts automatically to macOS, Windows/Linux and mobile.
 
 - Pictures are generated placeholders until real photos are added.
-- The start button and favicon use a stand-in logo (search for `LOGO` in `index.html`).
+- Logo, favicon and touch icon: `logo.png`, `favicon.*`, `apple-touch-icon.png`.
 - The live Spotify embed loads only when served from amerhabib.com.
