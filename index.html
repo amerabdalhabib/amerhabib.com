@@ -40,6 +40,10 @@ svg{display:block}
 .bbtn:hover{background:var(--hl)}
 .bbtn kbd{font:inherit;color:var(--dim)}
 #tasks{display:none}
+.rzh{position:absolute;z-index:4;font-style:normal}.rz-n,.rz-s{left:10px;right:10px;height:7px;cursor:ns-resize}.rz-n{top:-3px}.rz-s{bottom:-3px}
+.rz-e,.rz-w{top:10px;bottom:10px;width:7px;cursor:ew-resize}.rz-e{right:-3px}.rz-w{left:-3px}
+.rz-ne,.rz-nw,.rz-se,.rz-sw{width:14px;height:14px}.rz-ne{top:-3px;right:-3px;cursor:nesw-resize}.rz-sw{bottom:-3px;left:-3px;cursor:nesw-resize}.rz-nw{top:-3px;left:-3px;cursor:nwse-resize}.rz-se{bottom:-3px;right:-3px;cursor:nwse-resize}
+.win.max .rzh,html.os-mob .rzh{display:none}.win.win{overflow:visible}.win>.bd{border-radius:0 0 11px 11px}.win>.tb{border-radius:11px 11px 0 0}html.os-pc .win>.tb{border-radius:8px 8px 0 0}html.os-pc .win>.bd{border-radius:0 0 8px 8px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .hc{position:relative;height:34px;border:1px solid var(--line);border-radius:17px;background:var(--bg);overflow:hidden;--p:0%}
 .hc::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--fb) 22%,transparent)}
@@ -66,14 +70,6 @@ svg{display:block}
 .cg button.td,.wr button.td{background:var(--acc);color:#fff;font-weight:700}
 .wr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding-bottom:8px}.wr button{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}.wr small{font-size:10px;color:var(--dim)}.wr .td small{color:#fff}
 .calp .cf2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
-.bk h1{margin-bottom:4px}
-.bkd{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
-.bkd button{flex:none;width:58px;padding:6px 0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:700;line-height:1.2}
-.bkd small{font-size:10.5px;font-weight:400;color:var(--dim)}
-.bkd button.on,.bks button.on{background:var(--fb);border-color:var(--fb);color:#fff}.bkd button.on small{color:#fff}
-.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin-bottom:12px}
-.bks button{border:1px solid var(--line);border-radius:8px;padding:6px 0;font-size:12px}.bks button:hover,.bkd button:hover{border-color:var(--fb)}
-.bkr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px}.bk select{font:inherit;font-size:13px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 6px}
 .tmw{text-align:center}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}.tabs button{padding:5px 14px;font-size:12px}.tabs button.on{background:var(--ink);color:var(--bg)}
 .modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.modes button{padding:4px 10px;border-radius:14px;font-size:11.5px;border:1px solid var(--line)}.modes button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -516,7 +512,6 @@ const W={
  links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="assets/icons/logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="#contact" data-mail title="Email Amer"><i>@</i><span>Email</span><span class="m" data-em></span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
  creo:{t:'creo/about.txt',h:'<h1>CREO</h1><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><p><a href="https://creo.com.bd">creo.com.bd ↗</a></p>'},
  contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label>'+HCM+'<p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app with your message ready"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div></form></div>'},
- book:{t:'book-a-call',w:540,hh:600,h:''},
  timer:{t:'timer',w:380,hh:440,h:''},
  map:{t:'amerhabib — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:820,hh:580,flush:1}
 };
@@ -662,7 +657,8 @@ const openWin=(id,opt={})=>{
  const dr=desk.getBoundingClientRect(),ww=Math.min(def.w||540,dr.width-40),hh=Math.min(def.hh||420,dr.height-90),k=cnt++%6;
  const base=(root.classList.contains('side-off')?24:sideW+40)+(root.dataset.os==='pc'?110:0);
  if(!narrow()){el.style.width=ww+'px';el.style.height=hh+'px';el.style.left=(opt.x!=null?opt.x:Math.max(10,Math.min(base+k*28,dr.width-ww-10)))+'px';el.style.top=(opt.y!=null?opt.y:Math.min(16+k*26,Math.max(4,dr.height-hh-70)))+'px'}
- el.dataset.id=id;desk.appendChild(el);open[id]={el,t:def.t};if(def.dir)renderFinder(id);if(id==='book')renderBook(el);if(id==='timer')renderTimer(el);stampForms(el);
+ if(!def.app)el.insertAdjacentHTML('beforeend',['n','s','e','w','ne','nw','se','sw'].map(d=>'<i class="rzh rz-'+d+'" data-rz="'+d+'"></i>').join(''));
+ el.dataset.id=id;desk.appendChild(el);open[id]={el,t:def.t};if(def.dir)renderFinder(id);if(id==='timer')renderTimer(el);stampForms(el);
  el.addEventListener('pointerdown',()=>{if(top!==id)focus(id)});
  el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('max')});
  el.querySelectorAll('.lights button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const a=b.dataset.a;
@@ -788,6 +784,19 @@ const stampForms=root=>root.querySelectorAll('form').forEach(f=>f.dataset.t=Date
 // returns '' when OK, 'bot' for honeypot (fail silently), or an error message
 const botCheck=f=>{if(f.website&&f.website.value)return'bot';if(Date.now()-(+f.dataset.t||0)<2500)return'That was very quick — please take a moment and try again.';
  const hc=f.querySelector('[data-hc]');if(hc&&!hc.dataset.ok)return'Please slide to confirm you\'re human.';return''};
+
+// ---------- window resizing ----------
+let RZ=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-rz]');if(!h||narrow())return;const el=h.closest('.win');if(el.classList.contains('max'))return;e.preventDefault();e.stopPropagation();
+ RZ={el,d:h.dataset.rz,sx:e.clientX,sy:e.clientY,l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight};try{h.setPointerCapture(e.pointerId)}catch(_){}document.body.style.cursor=getComputedStyle(h).cursor;
+ const id=el.dataset.id;if(top!==id)focus(id)},true);
+addEventListener('pointermove',e=>{if(!RZ)return;const r=RZ,dx=e.clientX-r.sx,dy=e.clientY-r.sy,MW=300,MH=200,dr=desk.getBoundingClientRect();let{l,t,w,h}=r;
+ if(r.d.includes('e'))w=Math.max(MW,Math.min(dr.width-l,r.w+dx));
+ if(r.d.includes('s'))h=Math.max(MH,Math.min(dr.height-t,r.h+dy));
+ if(r.d.includes('w')){const nw=Math.max(MW,r.w-dx);l=Math.max(0,r.l+(r.w-nw));w=r.w+(r.l-l)}
+ if(r.d.includes('n')){const nh=Math.max(MH,r.h-dy);t=Math.max(0,r.t+(r.h-nh));h=r.h+(r.t-t)}
+ Object.assign(r.el.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});r.el.dataset.moved=1});
+addEventListener('pointerup',()=>{if(RZ){RZ=null;document.body.style.cursor=''}});
 // ---------- hover descriptions ----------
 const addTips=()=>{document.querySelectorAll('a[href^="http"]:not([target])').forEach(a=>{if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});document.querySelectorAll('button[aria-label]:not([title]),[data-task]:not([title])').forEach(b=>{b.title=b.getAttribute('aria-label')||(b.dataset.task?'Show or minimize '+b.textContent.trim():'')})};
 new MutationObserver(addTips).observe(document.body,{childList:true,subtree:true});
@@ -805,7 +814,7 @@ addEventListener('resize',()=>{if(detect()!==root.dataset.os){applyOS();layoutAp
 let sideW=232;try{sideW=+localStorage.getItem('ah-sw')||232}catch(_){}
 const setW=w=>{sideW=Math.max(180,Math.min(480,w));root.style.setProperty('--sw',sideW+'px')};
 const sbt=document.getElementById('sbt');
-const setSide=on=>{root.classList.toggle('side-off',!on);if(!narrow())try{localStorage.setItem('ah-side',on?'1':'0')}catch(_){}};
+const setSide=on=>{root.classList.toggle('side-off',!on);requestAnimationFrame(()=>{if(typeof layoutDesk==='function')layoutDesk()});if(!narrow())try{localStorage.setItem('ah-side',on?'1':'0')}catch(_){}};
 sbt.addEventListener('click',()=>setSide(true));
 document.getElementById('sbc').addEventListener('click',()=>setSide(false));document.getElementById('sbb').addEventListener('click',()=>setSide(false));
 const rz=document.getElementById('rz');let rzOn=false;
@@ -825,13 +834,13 @@ addEventListener('resize',()=>{clearTimeout(window._lr);window._lr=setTimeout(()
 setW(sideW);applyOS();
 // ---------- desktop icons: drag + arrange ----------
 const DK=document.getElementById('icons');
-let DPOS={},DSORT='';try{DPOS=JSON.parse(localStorage.getItem('ah-dpos')||'{}');DSORT=localStorage.getItem('ah-dsort')||''}catch(_){}
-const dSave=()=>{try{localStorage.setItem('ah-dpos',JSON.stringify(DPOS));localStorage.setItem('ah-dsort',DSORT)}catch(_){}};
+let DPOS={},DSORT='';try{DPOS=JSON.parse(localStorage.getItem('ah-dpos2')||'{}');DSORT=localStorage.getItem('ah-dsort')||''}catch(_){}
+const dSave=()=>{try{localStorage.setItem('ah-dpos2',JSON.stringify(DPOS));localStorage.setItem('ah-dsort',DSORT)}catch(_){}};
 const layoutDesk=reset=>{const items=[...DK.querySelectorAll(':scope>.ic')];if(narrow()){items.forEach(b=>{b.style.left=b.style.top=''});return}
  const W2=DK.clientWidth,H2=DK.clientHeight,cw=92,ch=100,rows=Math.max(1,Math.floor(H2/ch)),mac=root.dataset.os!=='pc';
  if(reset)DPOS={};
  items.forEach((b,i)=>{const k=keyOf(b),col=Math.floor(i/rows),row=i%rows;let x=mac?W2-(col+1)*cw:col*cw,y=row*ch;
-  if(DPOS[k]){x=Math.max(0,Math.min(W2-cw,DPOS[k][0]*W2));y=Math.max(0,Math.min(H2-ch,DPOS[k][1]))}
+  if(DPOS[k]){x=Math.max(0,Math.min(W2-cw,mac?W2-DPOS[k][0]:DPOS[k][0]));y=Math.max(0,Math.min(H2-ch,DPOS[k][1]))}
   b.style.left=x+'px';b.style.top=y+'px'});if(reset)dSave()};
 const sortDesk=by=>{const items=[...DK.querySelectorAll(':scope>.ic')];DSORT=by;
  const v=b=>{const m=meta(NODES[keyOf(b)]||{n:'',kind:'txt',o:b.dataset.ic});return by==='name'?m.label.toLowerCase():by==='kind'?(m.kind+m.label).toLowerCase():by==='date'?(m.date||'0'):String(9e9-(m.size||0)).padStart(12,'0')};
@@ -842,7 +851,7 @@ addEventListener('pointermove',e=>{if(!dDrag)return;const d=dDrag,dx=e.clientX-d
  if(!d.on){d.on=true;d.b.classList.add('drag');try{d.b.setPointerCapture(d.id)}catch(_){}}
  d.b.style.left=Math.max(0,Math.min(DK.clientWidth-90,d.ox+dx))+'px';d.b.style.top=Math.max(0,Math.min(DK.clientHeight-96,d.oy+dy))+'px'});
 addEventListener('pointerup',()=>{if(!dDrag)return;const d=dDrag;dDrag=null;if(!d.on)return;d.b.classList.remove('drag');
- DPOS[keyOf(d.b)]=[d.b.offsetLeft/DK.clientWidth,d.b.offsetTop];DSORT='';dSave();d.b._dragged=Date.now()});
+ DPOS[keyOf(d.b)]=[root.dataset.os!=='pc'?DK.clientWidth-d.b.offsetLeft:d.b.offsetLeft,d.b.offsetTop];DSORT='';dSave();d.b._dragged=Date.now()});
 DK.addEventListener('click',e=>{const b=e.target.closest('.ic');if(b&&b._dragged&&Date.now()-b._dragged<300)e.stopPropagation()},true);
 const arrangeItems=()=>[{h:'Arrange icons by'},{t:'Name',on:DSORT==='name',f:()=>sortDesk('name')},{t:'Kind',on:DSORT==='kind',f:()=>sortDesk('kind')},{t:'Date',on:DSORT==='date',f:()=>sortDesk('date')},{t:'Size',on:DSORT==='size',f:()=>sortDesk('size')},{t:'Clean up',f:()=>layoutDesk(true)}];
 if(DSORT)sortDesk(DSORT);else layoutDesk();
@@ -871,7 +880,7 @@ const tickClocks=()=>{const d=new Date(),lo=offMin(LTZ,d);
 const LOGO='<img src="assets/icons/logo.png" alt="">';
 const startB=document.getElementById('start'),menu=document.getElementById('menu');startB.innerHTML=LOGO;
 const MI=[['about','About Amer'],['contact','Contact'],['links','Links & contact card']];
-const APPM=[['cal','Calendar','◫'],['book','Book a call','☏'],['pomo','Pomodoro','◷'],['sw','Stopwatch','⏱']];
+const APPM=[['cal','Calendar','◫'],['pomo','Pomodoro','◷'],['sw','Stopwatch','⏱']];
 const openMenu=(anchor,kind)=>{const os=root.dataset.os;
  menu.innerHTML=kind==='clocks'?'<div class="m" style="padding:4px 8px">add a clock</div>'+hidden.map(k=>'<button data-ckadd="'+k+'" role="menuitem"><span>'+CITIES.find(c=>c[0]===k)[1]+'</span></button>').join(''):
   '<div class="mh">'+LOGO+'<div><b>Amer Abdal Habib</b></div></div>'+MI.map(m=>'<button data-mopen="'+m[0]+'" role="menuitem"><span class="mi">'+icOf(m[0])+'</span><span>'+m[1]+'</span></button>').join('')+'<hr><div class="mhd">Apps</div>'+APPM.map(a=>'<button data-mact="'+a[0]+'" role="menuitem"><span class="mi">'+a[2]+'</span><span>'+a[1]+'</span></button>').join('')+'<hr>'+'<button data-mact="share" role="menuitem"><span class="mi">⇪</span><span>Share this site</span></button><hr><button data-mact="home" role="menuitem"><span>Go to amerhabib (home)</span></button><button data-mact="search" role="menuitem"><span>Search…</span><span class="k">'+(os==='mac'?'⌘K':'Ctrl K')+'</span></button><button data-mact="theme" role="menuitem"><span>'+(root.dataset.theme==='dark'?'Light mode':'Dark mode')+'</span></button><button data-mact="side" role="menuitem"><span>'+(root.classList.contains('side-off')?'Show menu':'Hide menu')+'</span></button>';
@@ -885,7 +894,7 @@ ckEl.addEventListener('click',e=>{const x=e.target.closest('[data-ckx]');if(x){h
  const a=e.target.closest('#ckadd');if(a){e.stopPropagation();openMenu(a,'clocks')}});
 menu.addEventListener('click',e=>{e.stopPropagation();const cx=e.target.closest('[data-cx]');if(cx){closeMenu();CX[+cx.dataset.cx]();return}const o=e.target.closest('[data-mopen]'),a=e.target.closest('[data-mact]'),c=e.target.closest('[data-ckadd]');closeMenu();
  if(o)openWin(o.dataset.mopen);else if(c){hidden=hidden.filter(k=>k!==c.dataset.ckadd);saveCk();drawClocks()}
- else if(a){const v=a.dataset.mact;if(v==='cal')setTimeout(()=>document.getElementById('clk').click(),0);else if(v==='book')openBook();else if(v==='pomo'||v==='sw'){TM.tab=v==='pomo'?'pomo':'sw';if(open.timer){renderTimer(open.timer.el);focus('timer')}else openWin('timer')}else if(v==='share')shareOpenRaw(BASE,'Amer Habib');else if(v==='home')openWin('dir-home');else if(v==='lang')document.getElementById('lang').click();else if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
+ else if(a){const v=a.dataset.mact;if(v==='cal')setTimeout(()=>document.getElementById('clk').click(),0);else if(v==='pomo'||v==='sw'){TM.tab=v==='pomo'?'pomo':'sw';if(open.timer){renderTimer(open.timer.el);focus('timer')}else openWin('timer')}else if(v==='share')shareOpenRaw(BASE,'Amer Habib');else if(v==='home')openWin('dir-home');else if(v==='lang')document.getElementById('lang').click();else if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#start,#ckadd,[data-fmore]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();e.stopPropagation()}},true);
 drawClocks();setInterval(tickClocks,1000);
@@ -920,7 +929,7 @@ drawClocks();setInterval(tickClocks,1000);
  const render=()=>{const t=today();let body='';
   if(mode==='month'){for(let i=-12;i<=12;i++){const d=new Date(t.getFullYear(),t.getMonth()+i,1);body+=month(d.getFullYear(),d.getMonth())}}
   else{const mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));for(let i=-26;i<=26;i++)body+=week(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i*7))}
-  cal.innerHTML='<div class="ch"><select id="calmode" aria-label="Calendar view"><option value="month"'+(mode==='month'?' selected':'')+'>Month</option><option value="week"'+(mode==='week'?' selected':'')+'>Week</option></select><button data-cnav="-1" title="Previous" aria-label="Previous">‹</button><button data-cnav="0" title="Jump to today">Today</button><button data-cnav="1" title="Next" aria-label="Next">›</button></div><div class="cb" id="calb">'+body+'</div><div class="cf2"><span class="m">'+today().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+'</span><button class="go" data-open="book" title="Request a call with Amer">Book a call</button></div>';
+  cal.innerHTML='<div class="ch"><select id="calmode" aria-label="Calendar view"><option value="month"'+(mode==='month'?' selected':'')+'>Month</option><option value="week"'+(mode==='week'?' selected':'')+'>Week</option></select><button data-cnav="-1" title="Previous" aria-label="Previous">‹</button><button data-cnav="0" title="Jump to today">Today</button><button data-cnav="1" title="Next" aria-label="Next">›</button></div><div class="cb" id="calb">'+body+'</div><div class="cf2"><span class="m">'+today().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
   jump(0,true)};
  const secs=()=>[...cal.querySelectorAll('#calb>section')];
  const cur=()=>{const b=document.getElementById('calb');return secs().findIndex(x=>x.offsetTop+x.offsetHeight>b.scrollTop+4)};
@@ -930,40 +939,10 @@ drawClocks();setInterval(tickClocks,1000);
  clk.addEventListener('click',e=>{e.stopPropagation();cal.classList.contains('on')?cal.classList.remove('on'):openCal()});
  cal.addEventListener('change',e=>{if(e.target.id==='calmode'){mode=e.target.value;render()}});
  cal.addEventListener('click',e=>{const n=e.target.closest('[data-cnav]');if(n){+n.dataset.cnav?jump(+n.dataset.cnav):jump(0,true);return}
-  const d=e.target.closest('[data-day]');if(d&&!d.classList.contains('past')){cal.classList.remove('on');openBook(d.dataset.day)}
+  
   if(e.target.closest('[data-open]'))cal.classList.remove('on')});
  document.addEventListener('pointerdown',e=>{if(cal.classList.contains('on')&&!e.target.closest('#calp,#clk'))cal.classList.remove('on')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cal.classList.contains('on')){cal.classList.remove('on');e.stopPropagation()}},true)}
-
-// ---------- book a call ----------
-const BOOK_TZ='Asia/Dhaka',BOOK_DAYS=[0,1,2,3,4],BOOK_FROM=10,BOOK_TO=17; // Sun–Thu, 10:00–17:00 Dhaka time
-let bookSel={date:null,slot:null,len:30};
-const dhakaToLocal=(dateStr,h,mi)=>{const g=new Date(dateStr+'T'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+':00+06:00');return g};
-const renderBook=el=>{const bd=el.querySelector('.bd'),t=new Date();t.setHours(0,0,0,0);const days=[];
- for(let i=1;days.length<12&&i<30;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);const dk=new Date(d.toLocaleString('en-US',{timeZone:BOOK_TZ})).getDay();if(BOOK_DAYS.includes(d.getDay()))days.push(d)}
- const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- if(!bookSel.date||!days.some(d=>k(d)===bookSel.date))bookSel.date=k(days[0]);
- const slots=[];for(let h=BOOK_FROM;h<BOOK_TO;h++)for(const mi of [0,30])slots.push([h,mi]);
- const ltz=Intl.DateTimeFormat().resolvedOptions().timeZone,sameTz=ltz==='Asia/Dhaka';
- bd.innerHTML='<div class="bk"><h1>Book a call</h1><p class="m">Pick a time that suits you. Times are shown in your time zone'+(sameTz?'':' ('+esc(ltz.replace(/_/g,' '))+')')+'; I\'m in Dhaka.</p>'+
-  '<div class="bkd">'+days.map(d=>'<button data-bd="'+k(d)+'" class="'+(k(d)===bookSel.date?'on':'')+'"><small>'+d.toLocaleDateString([],{weekday:'short'})+'</small>'+d.getDate()+'<small>'+d.toLocaleDateString([],{month:'short'})+'</small></button>').join('')+'</div>'+
-  '<div class="bks">'+slots.map(([h,mi])=>{const g=dhakaToLocal(bookSel.date,h,mi),lab=g.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),v=h+':'+mi;return'<button data-bs="'+v+'" class="'+(bookSel.slot===v?'on':'')+'" title="'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' in Dhaka">'+lab+'</button>'}).join('')+'</div>'+
-  '<form class="cf" id="bkf" novalidate><div class="bkr"><label>Length<select name="l">'+[15,30,45].map(v=>'<option'+(v===bookSel.len?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Name<input name="n" placeholder="Your name" autocomplete="name"></label></div><label>Email<input name="e" type="email" placeholder="you@example.com" autocomplete="email"></label><label>What\'s it about?<input name="t" placeholder="Project, idea, collaboration…"></label>'+HCM+'<p class="err" id="bkerr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email"><b>✉</b>Request by email</button><button type="submit" class="send wa" data-via="wa"><b>✆</b>Request on WhatsApp</button></div><p class="m" style="margin:6px 0 0">I\'ll confirm the time and send a calendar invite.</p></form></div>';stampForms(el)};
-const openBook=date=>{if(date)bookSel.date=date;bookSel.slot=null;if(open.book){renderBook(open.book.el);focus('book')}else openWin('book')};
-document.addEventListener('click',e=>{const w=e.target.closest('.win[data-id=book]');if(!w)return;
- const d=e.target.closest('[data-bd]');if(d){bookSel.date=d.dataset.bd;bookSel.slot=null;renderBook(w);return}
- const s=e.target.closest('[data-bs]');if(s){bookSel.slot=s.dataset.bs;w.querySelectorAll('[data-bs]').forEach(x=>x.classList.toggle('on',x===s))}});
-document.addEventListener('submit',e=>{if(e.target.id!=='bkf')return;e.preventDefault();const w=e.target.closest('.win'),f=e.target,fd=new FormData(f),er=w.querySelector('#bkerr'),via=(e.submitter&&e.submitter.dataset.via)||'email';
- const n=(fd.get('n')||'').trim(),em=(fd.get('e')||'').trim(),t=(fd.get('t')||'').trim(),l=fd.get('l');
- const bc=botCheck(f);if(bc==='bot'){w.querySelector('.bd').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Thanks!</h1></div>';return}
- if(!bookSel.slot){er.textContent='Please pick a time.';return}if(!n){er.textContent='Please add your name.';f.n.focus();return}
- if(bc){er.textContent=bc;return}
- const [h,mi]=bookSel.slot.split(':').map(Number),g=dhakaToLocal(bookSel.date,h,mi);
- const when=g.toLocaleString([],{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZoneName:'short'}),dh=g.toLocaleString('en-GB',{timeZone:BOOK_TZ,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Dhaka';
- const text='Call request\n\nName: '+n+'\nEmail: '+(em||'—')+'\nWhen: '+when+' ('+dh+')\nLength: '+l+' min\nTopic: '+(t||'—');
- const url=via==='wa'?WAU+'?text='+encodeURIComponent('*Call request via amerhabib.com*\n\n'+text):'mailto:'+EM+'?subject='+encodeURIComponent('Call request — '+dh)+'&body='+encodeURIComponent(text);
- const a=document.createElement('a');a.href=url;if(via==='wa'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
- w.querySelector('.bd').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Request ready</h1><p>'+(via==='wa'?'WhatsApp':'Your email app')+' opened with your request for <b>'+esc(when)+'</b>. Press send there, and I\'ll confirm.</p><p class="m">Nothing opened? <a href="'+esc(url)+'"'+(via==='wa'?' target="_blank" rel="noopener"':'')+'>Try again</a></p></div>'});
 
 // ---------- pomodoro + stopwatch ----------
 const TM={tab:'pomo',mode:'focus',len:{focus:25,short:5,long:15},left:25*60,run:false,end:0,done:0,sw:{run:false,base:0,start:0,laps:[]}};
