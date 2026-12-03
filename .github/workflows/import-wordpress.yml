@@ -1,0 +1,24 @@
+name: Import from WordPress
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/import-wp.mjs'
+      - '.github/workflows/import-wordpress.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/import-wp.mjs
+      - name: Commit imported content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content media
+          git diff --cached --quiet && echo "nothing new" || (git commit -m "Import posts, about page and photos from amerhabib.com" && git push)
