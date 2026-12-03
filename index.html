@@ -40,6 +40,15 @@ svg{display:block}
 .bbtn:hover{background:var(--hl)}
 .bbtn kbd{font:inherit;color:var(--dim)}
 #tasks{display:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.hc{position:relative;height:34px;border:1px solid var(--line);border-radius:17px;background:var(--bg);overflow:hidden;--p:0%}
+.hc::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--fb) 22%,transparent)}
+.hc input{-webkit-appearance:none;appearance:none;width:100%;height:100%;margin:0;padding:0 2px;background:transparent;position:relative;z-index:2;cursor:grab;border:0!important}
+.hc input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--fb);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hc input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--fb)}
+.hc span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--dim);pointer-events:none;z-index:1;padding-left:20px}
+.hc.ok{background:#1fa855;border-color:#1fa855}.hc.ok::before{display:none}.hc.ok span{color:#fff;padding:0}.hc.ok input{visibility:hidden}
+
 .clk{font:inherit;color:var(--dim);white-space:nowrap;border-radius:6px;padding:2px 6px}.clk:hover{background:var(--hl);color:var(--ink)}
 .wx{display:flex!important;align-items:center;gap:4px;font-size:12px}.wx[hidden]{display:none!important}.wx svg{width:18px;height:18px;color:var(--dim)}
 .tmp{color:#fff;background:var(--acc);border-radius:10px;font-variant-numeric:tabular-nums;font-size:11.5px}.tmp[hidden]{display:none}
@@ -102,7 +111,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 </style>
 <header class="bar">
   <button class="start" id="start" aria-label="Start menu" aria-haspopup="menu" aria-expanded="false"></button>
-  <button class="home notranslate" id="home" title="Home — open the amerhabib folder">hello@amerhabib.com:~$</button>
+  <button class="home notranslate" id="home" title="Home — open the amerhabib folder"><span id="hdr">~$</span></button>
   <span id="tasks" aria-label="Open windows"></span>
   <span class="sp"></span>
   <button class="bbtn tmp" id="tmpill" hidden title="Timer running — click to open"></button>
@@ -491,6 +500,8 @@ const projects=[
 ];
 const videos=[{t:'My Creative Workflow with Notion',k:'screen'},{t:'Architecture Short Course: How to Develop a Design Concept',k:'model'},{t:'How Does the Internet Work? — Glad You Asked S1',k:'screen'}];
 const links=[['Instagram','@amer.habib','https://instagram.com/amer.habib','#d62976','ig'],['X (Twitter)','@amer_habib','https://x.com/amer_habib','#111','X'],['LinkedIn','amerhabib','https://www.linkedin.com/in/amerhabib/','#0a66c2','in'],['YouTube','channel','https://www.youtube.com/channel/UC1cABmCbtB_HzS_ki-nhvkg','#e62117','▶'],['Spotify','playlists','https://open.spotify.com/user/22e5jzlpndixcwwk4edctsz2y','#1db954','♫'],['Facebook','amerabdalhabib','https://facebook.com/amerabdalhabib','#1877f2','f']];
+const HCM='<div class="hc" data-hc><input type="range" min="0" max="100" value="0" aria-label="Slide all the way to confirm you are human"><span>Slide to confirm you\'re human →</span></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">';
+const EM=[109,111,99,46,98,105,98,97,104,114,101,109,97,64,111,108,108,101,104].reverse().map(c=>String.fromCharCode(c)).join(''),WAU=['ht','tps://','wa','.me/'].join('')+[98,105,98,97,104,46,114,101,109,97].reverse().map(c=>String.fromCharCode(c)).join('');
 const SPOT='https://open.spotify.com/embed/playlist/7iyq0rUgINa8miaNTXjtoz',SPOTURL='https://open.spotify.com/playlist/7iyq0rUgINa8miaNTXjtoz',YT='https://www.youtube.com/channel/UC1cABmCbtB_HzS_ki-nhvkg';
 const live=/amerhabib\.com$/.test(location.hostname); // real embeds only on the real domain; previews show stand-ins
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -502,9 +513,9 @@ const W={
  now:{t:'now.log',app:1,note:1,w:230,hh:236,flush:0,h:'<div class="pi"><b>Now</b><ul>'+[['Rebuilding creo.com.bd off WordPress','Nov'],['Property management dashboard','Dec'],['Open Family Tree','Nov'],['This site','Dec']].map(r=>'<li><span>'+r[0]+'</span><em>'+r[1]+'</em></li>').join('')+'</ul><small>updated Dec 2026</small></div>'},
  music:{t:'Spotify',app:1,cls:'sp',w:340,hh:live?400:236,flush:1,h:live?'<iframe class="emb" style="height:352px;margin:30px 0 0" src="'+SPOT+'" loading="lazy" allow="encrypted-media" title="My playlist on Spotify"></iframe>':'<div class="spw"><div class="spt"><div class="cv">'+pic('tower','playlist')+'</div><div class="mi2"><span class="k">Playlist</span><b>My Playlist</b><span class="by">Amer Habib</span></div></div><div class="bar2"><span style="width:38%"></span></div><div class="ctl2"><span class="eq2">'+Array.from({length:10},(_,i)=>'<i style="animation-delay:-'+(i*.15).toFixed(2)+'s"></i>').join('')+'</span><a class="pl" href="'+SPOTURL+'" title="Play on Spotify (opens in a new tab)" aria-label="Play on Spotify"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#000"/></svg></a></div><a class="op" href="'+SPOTURL+'">Open in Spotify ↗</a></div>'},
  videos:{t:'YouTube',app:1,cls:'yt',w:340,hh:430,flush:1,h:'<div class="ytw"><div class="yth"><span class="lg"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</span><span class="m">My Playlist · '+videos.length+' videos</span></div><a class="big" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(videos[0].k,videos[0].t)+'<i class="pb"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></i></span><b>'+esc(videos[0].t)+'</b></a>'+videos.slice(1).map(v=>'<a class="sm" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(v.k,v.t)+'</span><b>'+esc(v.t)+'</b></a>').join('')+'<a class="sub" href="'+YT+'">View channel</a></div>'},
- links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="assets/icons/logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="mailto:hello@amerhabib.com" title="Email Amer"><i>@</i><span>Email</span><span class="m">hello@amerhabib.com</span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
+ links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="assets/icons/logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="#contact" data-mail title="Email Amer"><i>@</i><span>Email</span><span class="m" data-em></span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
  creo:{t:'creo/about.txt',h:'<h1>CREO</h1><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><p><a href="https://creo.com.bd">creo.com.bd ↗</a></p>'},
- contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label><p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app, addressed to hello@amerhabib.com"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div><p class="m" style="margin:8px 0 0">hello@amerhabib.com</p></form></div>'},
+ contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label>'+HCM+'<p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app with your message ready"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div></form></div>'},
  book:{t:'book-a-call',w:540,hh:600,h:''},
  timer:{t:'timer',w:380,hh:440,h:''},
  map:{t:'amerhabib — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:820,hh:580,flush:1}
@@ -651,7 +662,7 @@ const openWin=(id,opt={})=>{
  const dr=desk.getBoundingClientRect(),ww=Math.min(def.w||540,dr.width-40),hh=Math.min(def.hh||420,dr.height-90),k=cnt++%6;
  const base=(root.classList.contains('side-off')?24:sideW+40)+(root.dataset.os==='pc'?110:0);
  if(!narrow()){el.style.width=ww+'px';el.style.height=hh+'px';el.style.left=(opt.x!=null?opt.x:Math.max(10,Math.min(base+k*28,dr.width-ww-10)))+'px';el.style.top=(opt.y!=null?opt.y:Math.min(16+k*26,Math.max(4,dr.height-hh-70)))+'px'}
- el.dataset.id=id;desk.appendChild(el);open[id]={el,t:def.t};if(def.dir)renderFinder(id);if(id==='book')renderBook(el);if(id==='timer')renderTimer(el);
+ el.dataset.id=id;desk.appendChild(el);open[id]={el,t:def.t};if(def.dir)renderFinder(id);if(id==='book')renderBook(el);if(id==='timer')renderTimer(el);stampForms(el);
  el.addEventListener('pointerdown',()=>{if(top!==id)focus(id)});
  el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('max')});
  el.querySelectorAll('.lights button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const a=b.dataset.a;
@@ -659,15 +670,17 @@ const openWin=(id,opt={})=>{
  drag(el);focus(id);
  if(def.view){el.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>showPhoto(id,open[id].i+ +b.dataset.v)));showPhoto(id,opt.i||0)}
  if(id==='map'){const s=el.querySelector('#mapsvg'),ro=new ResizeObserver(()=>drawMap(s));ro.observe(s);open[id].ro=ro}
- if(id==='links'){const v=['BEGIN:VCARD','VERSION:3.0','N:Habib;Amer Abdal;;;','FN:Amer Abdal Habib','TITLE:Architect, Designer, Entrepreneur','ORG:CREO','EMAIL;TYPE=INTERNET:hello@amerhabib.com','URL:https://amerhabib.com','X-SOCIALPROFILE;type=twitter:https://x.com/amer_habib','X-SOCIALPROFILE;type=instagram:https://instagram.com/amer.habib','X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/amerhabib/','END:VCARD'].join('\r\n');
+ if(id==='links'){const v=['BEGIN:VCARD','VERSION:3.0','N:Habib;Amer Abdal;;;','FN:Amer Abdal Habib','TITLE:Architect, Designer, Entrepreneur','ORG:CREO','EMAIL;TYPE=INTERNET:'+EM,'URL:https://amerhabib.com','X-SOCIALPROFILE;type=twitter:https://x.com/amer_habib','X-SOCIALPROFILE;type=instagram:https://instagram.com/amer.habib','X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/amerhabib/','END:VCARD'].join('\r\n');
   try{const q=qrcode(0,'M');q.addData(v);q.make();el.querySelector('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(_){}
   el.querySelector('#vcf').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(v)}
  const f=el.querySelector('#cf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.submitter.dataset.via)||'email',fd=new FormData(f),n=(fd.get('n')||'').trim(),sub=(fd.get('s')||'').trim(),m=(fd.get('m')||'').trim(),er=el.querySelector('#cferr');
+  const bc=botCheck(f);if(bc==='bot'){el.querySelector('#cbox').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Thanks!</h1></div>';return}
   if(!n||!m){er.textContent=!n?'Please add your name.':'Please write a message.';(f.querySelector(!n?'[name=n]':'[name=m]')).focus();return}
+  if(bc){er.textContent=bc;return}
   const subject=sub||('Hello from '+n),text='Name: '+n+'\nSubject: '+(sub||'—')+'\n\nMessage:\n'+m;
-  const url=via==='wa'?'https://wa.me/amer.habib?text='+encodeURIComponent('*Message via amerhabib.com*\n\n'+text):'mailto:hello@amerhabib.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text+'\n\n— sent from amerhabib.com');
+  const url=via==='wa'?WAU+'?text='+encodeURIComponent('*Message via amerhabib.com*\n\n'+text):'mailto:'+EM+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text+'\n\n— sent from amerhabib.com');
   const a=document.createElement('a');a.href=url;if(via==='wa'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
-  el.querySelector('#cbox').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Message ready</h1><p>'+(via==='wa'?'WhatsApp opened with your message filled in. Press send there to deliver it.':'Your email app opened with the message addressed to hello@amerhabib.com. Press send there to deliver it.')+'</p><p class="m">Nothing opened? <a href="'+esc(url)+'"'+(via==='wa'?' target="_blank" rel="noopener"':'')+'>Try again</a></p><button class="go" data-again>Write another</button></div>'});
+  el.querySelector('#cbox').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Message ready</h1><p>'+(via==='wa'?'WhatsApp opened with your message filled in. Press send there to deliver it.':'Your email app opened with the message addressed to '+EM+'. Press send there to deliver it.')+'</p><p class="m">Nothing opened? <a href="'+esc(url)+'"'+(via==='wa'?' target="_blank" rel="noopener"':'')+'>Try again</a></p><button class="go" data-again>Write another</button></div>'});
  el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){el.querySelector('.bd').innerHTML=W.contact.h;close(id);openWin('contact')}});
 };
 const drag=el=>{const tb=el.classList.contains('note')?el:el.querySelector('.tb');let sx,sy,ox,oy,on=false;
@@ -763,6 +776,18 @@ tog.addEventListener('click',()=>setT(root.dataset.theme==='dark'?'light':'dark'
 
 
 
+
+// ---------- anti-spam: assembled addresses, slide-to-confirm, honeypot, timing ----------
+const fillEm=()=>{document.querySelectorAll('[data-em]:empty').forEach(x=>x.textContent=EM);const h=document.getElementById('hdr');if(h&&h.textContent==='~$')h.textContent=EM+':~$'};
+fillEm();new MutationObserver(fillEm).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mail]');if(!m)return;e.preventDefault();e.stopPropagation();const a=document.createElement('a');a.href='mailto:'+EM;document.body.appendChild(a);a.click();a.remove()},true);
+document.addEventListener('input',e=>{const r=e.target.closest('[data-hc] input');if(!r)return;const hc=r.parentNode;hc.style.setProperty('--p',r.value+'%');
+ if(e.isTrusted&&+r.value>=97){hc.classList.add('ok');hc.dataset.ok=1;hc.querySelector('span').textContent='✓ Thanks — you\'re human';r.disabled=true;const er=hc.closest('form').querySelector('.err');if(er)er.textContent=''}});
+document.addEventListener('change',e=>{const r=e.target.closest('[data-hc] input');if(r&&!r.parentNode.dataset.ok){r.value=0;r.parentNode.style.setProperty('--p','0%')}});
+const stampForms=root=>root.querySelectorAll('form').forEach(f=>f.dataset.t=Date.now());
+// returns '' when OK, 'bot' for honeypot (fail silently), or an error message
+const botCheck=f=>{if(f.website&&f.website.value)return'bot';if(Date.now()-(+f.dataset.t||0)<2500)return'That was very quick — please take a moment and try again.';
+ const hc=f.querySelector('[data-hc]');if(hc&&!hc.dataset.ok)return'Please slide to confirm you\'re human.';return''};
 // ---------- hover descriptions ----------
 const addTips=()=>{document.querySelectorAll('a[href^="http"]:not([target])').forEach(a=>{if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});document.querySelectorAll('button[aria-label]:not([title]),[data-task]:not([title])').forEach(b=>{b.title=b.getAttribute('aria-label')||(b.dataset.task?'Show or minimize '+b.textContent.trim():'')})};
 new MutationObserver(addTips).observe(document.body,{childList:true,subtree:true});
@@ -923,18 +948,20 @@ const renderBook=el=>{const bd=el.querySelector('.bd'),t=new Date();t.setHours(0
  bd.innerHTML='<div class="bk"><h1>Book a call</h1><p class="m">Pick a time that suits you. Times are shown in your time zone'+(sameTz?'':' ('+esc(ltz.replace(/_/g,' '))+')')+'; I\'m in Dhaka.</p>'+
   '<div class="bkd">'+days.map(d=>'<button data-bd="'+k(d)+'" class="'+(k(d)===bookSel.date?'on':'')+'"><small>'+d.toLocaleDateString([],{weekday:'short'})+'</small>'+d.getDate()+'<small>'+d.toLocaleDateString([],{month:'short'})+'</small></button>').join('')+'</div>'+
   '<div class="bks">'+slots.map(([h,mi])=>{const g=dhakaToLocal(bookSel.date,h,mi),lab=g.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),v=h+':'+mi;return'<button data-bs="'+v+'" class="'+(bookSel.slot===v?'on':'')+'" title="'+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' in Dhaka">'+lab+'</button>'}).join('')+'</div>'+
-  '<form class="cf" id="bkf" novalidate><div class="bkr"><label>Length<select name="l">'+[15,30,45].map(v=>'<option'+(v===bookSel.len?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Name<input name="n" placeholder="Your name" autocomplete="name"></label></div><label>Email<input name="e" type="email" placeholder="you@example.com" autocomplete="email"></label><label>What\'s it about?<input name="t" placeholder="Project, idea, collaboration…"></label><p class="err" id="bkerr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email"><b>✉</b>Request by email</button><button type="submit" class="send wa" data-via="wa"><b>✆</b>Request on WhatsApp</button></div><p class="m" style="margin:6px 0 0">I\'ll confirm the time and send a calendar invite.</p></form></div>'};
+  '<form class="cf" id="bkf" novalidate><div class="bkr"><label>Length<select name="l">'+[15,30,45].map(v=>'<option'+(v===bookSel.len?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Name<input name="n" placeholder="Your name" autocomplete="name"></label></div><label>Email<input name="e" type="email" placeholder="you@example.com" autocomplete="email"></label><label>What\'s it about?<input name="t" placeholder="Project, idea, collaboration…"></label>'+HCM+'<p class="err" id="bkerr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email"><b>✉</b>Request by email</button><button type="submit" class="send wa" data-via="wa"><b>✆</b>Request on WhatsApp</button></div><p class="m" style="margin:6px 0 0">I\'ll confirm the time and send a calendar invite.</p></form></div>';stampForms(el)};
 const openBook=date=>{if(date)bookSel.date=date;bookSel.slot=null;if(open.book){renderBook(open.book.el);focus('book')}else openWin('book')};
 document.addEventListener('click',e=>{const w=e.target.closest('.win[data-id=book]');if(!w)return;
  const d=e.target.closest('[data-bd]');if(d){bookSel.date=d.dataset.bd;bookSel.slot=null;renderBook(w);return}
  const s=e.target.closest('[data-bs]');if(s){bookSel.slot=s.dataset.bs;w.querySelectorAll('[data-bs]').forEach(x=>x.classList.toggle('on',x===s))}});
 document.addEventListener('submit',e=>{if(e.target.id!=='bkf')return;e.preventDefault();const w=e.target.closest('.win'),f=e.target,fd=new FormData(f),er=w.querySelector('#bkerr'),via=(e.submitter&&e.submitter.dataset.via)||'email';
  const n=(fd.get('n')||'').trim(),em=(fd.get('e')||'').trim(),t=(fd.get('t')||'').trim(),l=fd.get('l');
+ const bc=botCheck(f);if(bc==='bot'){w.querySelector('.bd').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Thanks!</h1></div>';return}
  if(!bookSel.slot){er.textContent='Please pick a time.';return}if(!n){er.textContent='Please add your name.';f.n.focus();return}
+ if(bc){er.textContent=bc;return}
  const [h,mi]=bookSel.slot.split(':').map(Number),g=dhakaToLocal(bookSel.date,h,mi);
  const when=g.toLocaleString([],{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZoneName:'short'}),dh=g.toLocaleString('en-GB',{timeZone:BOOK_TZ,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Dhaka';
  const text='Call request\n\nName: '+n+'\nEmail: '+(em||'—')+'\nWhen: '+when+' ('+dh+')\nLength: '+l+' min\nTopic: '+(t||'—');
- const url=via==='wa'?'https://wa.me/amer.habib?text='+encodeURIComponent('*Call request via amerhabib.com*\n\n'+text):'mailto:hello@amerhabib.com?subject='+encodeURIComponent('Call request — '+dh)+'&body='+encodeURIComponent(text);
+ const url=via==='wa'?WAU+'?text='+encodeURIComponent('*Call request via amerhabib.com*\n\n'+text):'mailto:'+EM+'?subject='+encodeURIComponent('Call request — '+dh)+'&body='+encodeURIComponent(text);
  const a=document.createElement('a');a.href=url;if(via==='wa'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
  w.querySelector('.bd').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Request ready</h1><p>'+(via==='wa'?'WhatsApp':'Your email app')+' opened with your request for <b>'+esc(when)+'</b>. Press send there, and I\'ll confirm.</p><p class="m">Nothing opened? <a href="'+esc(url)+'"'+(via==='wa'?' target="_blank" rel="noopener"':'')+'>Try again</a></p></div>'});
 
