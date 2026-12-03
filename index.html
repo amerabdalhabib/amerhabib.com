@@ -66,8 +66,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 </style>
 <header class="bar">
   <button class="start" id="start" aria-label="Start menu" aria-haspopup="menu" aria-expanded="false"></button>
-  <button class="bbtn" id="sbt" aria-label="Show or hide the sidebar" aria-pressed="true">▤</button>
-  <b>amer<i>@</i>dhaka:~$</b>
+  <b title="hello@amerhabib.com">hello<i>@</i>amerhabib.com:~$</b>
   <span id="tasks" aria-label="Open windows"></span>
   <span class="sp"></span>
   <span class="clk" id="clk">Dhaka</span>
@@ -77,10 +76,12 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 
 <style>
 .desk{position:fixed;inset:30px 0 0 0;overflow:hidden}
-.wall{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;margin:0;text-align:center;white-space:pre;color:var(--line);font-size:clamp(10px,1.5vw,20px);line-height:1.05;user-select:none}
+.wall{z-index:1;position:absolute;left:50%;transform:translateX(-50%);bottom:86px;margin:0;text-align:center;white-space:pre;color:var(--line);font-size:clamp(10px,1.5vw,20px);line-height:1.05;user-select:none}
 .wall small{display:block;font-size:12px;color:var(--dim);margin-top:12px;line-height:1.6}
 .side{position:absolute;left:10px;top:10px;bottom:70px;width:var(--sw);background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;z-index:5;overflow:hidden;box-shadow:var(--shadow)}
-.side .hd{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}.side .hd .cl{flex:none;width:26px;color:var(--dim)}.side .hd .cl:hover{background:var(--hl)}
+.side .hd{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}.side .hd .cl{flex:none;width:30px;border-radius:6px;background:var(--fb);color:#fff;font-size:14px}.side .hd .cl:hover{background:var(--acc)}
+.sbopen{position:absolute;left:0;top:14px;z-index:6;width:30px;height:40px;border-radius:0 10px 10px 0;background:var(--fb);color:#fff;font-size:15px;box-shadow:var(--shadow);display:none}.sbopen:hover{background:var(--acc)}html.side-off .sbopen{display:block}html.os-mob .sbopen{position:fixed;top:auto;bottom:84px}html.side-off .clocks{left:44px}html.side-off .icons{left:44px}
+.rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}html.os-mob .rain{position:fixed;top:30px;height:calc(100% - 30px)}.side .hd .cl:hover{background:var(--hl)}
 .rz{position:absolute;top:0;bottom:0;right:0;width:7px;cursor:col-resize;touch-action:none}.rz:hover,.rz.on{background:linear-gradient(90deg,transparent 3px,var(--fb) 3px,var(--fb) 4px,transparent 4px)}
 .side .hd button{flex:1;padding:3px 0;border-radius:6px;font-size:12px;color:var(--dim)}
 .side .hd button[aria-pressed=true]{background:var(--hl);color:var(--ink)}
@@ -110,23 +111,24 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 .ck:hover .x,.ck .x:focus-visible{opacity:1}
 .ck.add{padding:5px 12px;background:transparent;border-style:dashed;color:var(--dim);font-size:12px;cursor:pointer}
 .ck.add:hover{border-color:var(--fb);color:var(--ink)}
-html.os-mob .clocks{position:static;flex-wrap:wrap;justify-content:center;padding:14px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:wrap;justify-content:center;overflow:visible}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
+html.os-mob .clocks{position:relative;z-index:3;flex-wrap:wrap;justify-content:center;padding:14px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:wrap;justify-content:center;overflow:visible}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
 .icons{position:absolute;right:10px;top:12px;bottom:76px;left:calc(var(--sw) + 30px);display:flex;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
 html.side-off .side{display:none}html.side-off .icons{left:12px}html.side-off .clocks{left:12px}
 html.os-pc .desk{inset:0 0 40px 0}html.os-pc .side{bottom:12px}html.os-pc .icons{flex-wrap:wrap;bottom:12px}html.os-pc .wall{bottom:40px}html.os-pc .clocks{left:calc(var(--sw) + 220px)}html.os-pc.side-off .clocks{left:200px}html.os-pc .dock{display:none}
 html.os-mob .desk{overflow:auto}html.os-mob .side{position:fixed;left:0;top:30px;bottom:0;width:min(86vw,320px);border-radius:0 14px 14px 0;z-index:9200}html.os-mob .rz{display:none}html.os-mob .wall{display:none}
-html.os-mob .icons{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;padding:14px 6px 90px;gap:12px 2px}html.os-mob .ic{width:100%}html.os-mob .ic .lb{font-size:11px;word-break:normal;overflow-wrap:anywhere}html.os-mob .side footer{display:none}html.os-mob:not(.side-off) .dock{display:none}html.os-mob .ic .gl{width:60px;height:56px}
+html.os-mob .icons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;padding:14px 6px 90px;gap:12px 2px}html.os-mob .ic{width:100%}html.os-mob .ic .lb{font-size:11px;word-break:normal;overflow-wrap:anywhere}html.os-mob .side footer{display:none}html.os-mob:not(.side-off) .dock{display:none}html.os-mob .ic .gl{width:60px;height:56px}
 </style>
 <main class="desk" id="desk">
 <pre class="wall" aria-hidden="true">▄▀█ █▀▄▀█ █▀▀ █▀█   █ █ ▄▀█ █▄▄ █ █▄▄
-█▀█ █ ▀ █ ██▄ █▀▄   █▀█ █▀█ █▄█ █ █▄█<small>architect · designer · entrepreneur — Dhaka &amp; Khagrachari
-<span id="hint">double-click a folder to open it · <span class="kk">⌘K</span> to search</span></small></pre>
+█▀█ █ ▀ █ ██▄ █▀▄   █▀█ █▀█ █▄█ █ █▄█<small>architect · designer · entrepreneur</small></pre>
 <nav class="side" aria-label="Site map">
-  <div class="hd"><button id="vt" aria-pressed="true">tree</button><button id="vm" aria-pressed="false">mind map</button><button class="cl" id="sbc" aria-label="Hide sidebar">‹</button></div>
+  <div class="hd"><button id="vt" aria-pressed="true">tree</button><button id="vm" aria-pressed="false">mind map</button><button class="cl" id="sbc" aria-label="Hide sidebar" title="Hide sidebar">◧</button></div>
   <div class="root" id="tree"></div>
   <footer><span class="kk">⌘K</span> search · Esc closes window</footer>
   <div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
 </nav>
+<button class="sbopen" id="sbt" aria-label="Show sidebar" title="Show sidebar">◨</button>
+<canvas class="rain" id="rain" aria-hidden="true"></canvas>
 <section class="clocks" id="clocks" aria-label="World clocks"></section>
 <section class="icons" id="icons" aria-label="Desktop"></section>
 </main>
@@ -211,9 +213,10 @@ html.os-mob .icons{position:static;display:grid;grid-template-columns:repeat(4,m
 .info .gl{width:72px;height:64px;display:grid;place-items:center}.info .gl>svg{max-width:100%;max-height:100%}.info .th{width:64px;height:64px}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:left;margin:8px 0 0;width:100%;font-size:12px}
 .info dt{color:var(--dim);text-align:right}.info dd{margin:0;overflow-wrap:anywhere}
-.tbs{width:26px;height:22px;border-radius:5px;font-size:13px;color:var(--dim);flex:none}
-.tbs:hover{background:var(--hl);color:var(--ink)}
-html.os-mac .tb .tt,html.os-mob .tb .tt{padding-right:32px}
+.tbs{display:flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:500;background:var(--fb);color:#fff;flex:none}
+.tbs:hover{background:var(--acc)}
+.tbs b{font-size:14px;line-height:1}
+html.os-mac .tb .tt,html.os-mob .tb .tt{padding-left:24px;padding-right:0}
 html.os-pc .tbs{order:1;margin-right:4px}
 .shr{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:9700;display:none;align-items:center;justify-content:center;padding:12px}
 .shr.on{display:flex}
@@ -239,6 +242,17 @@ html.os-pc .tbs{order:1;margin-right:4px}
 .vw .ctl button{border:1px solid var(--line);border-radius:6px;min-width:40px;min-height:28px}
 .vw .ctl button:hover{border-color:var(--fb)}
 .bd form{display:grid;gap:8px;max-width:400px}
+.cf{gap:10px!important}
+.cf label{display:grid;gap:3px;font-size:11.5px;color:var(--dim)}
+.cf input,.cf textarea{font-size:13px!important;padding:6px 9px!important;color:var(--ink)}
+.cf textarea{resize:vertical;min-height:90px}
+.cf input::placeholder,.cf textarea::placeholder{color:var(--dim);opacity:.7}
+.cf .err{color:var(--acc);font-size:12px;margin:0;min-height:0}
+.cfb{display:flex;gap:8px;flex-wrap:wrap}
+.send{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;color:#fff;font-weight:500;min-height:34px}
+.send b{font-size:14px}.send.em{background:var(--fb)}.send.wa{background:#1fa855}.send:hover{filter:brightness(1.08)}
+.sent{text-align:center;padding:24px 8px}.sent .ok{width:54px;height:54px;border-radius:50%;background:#1fa855;color:#fff;font-size:26px;display:grid;place-items:center;margin:0 auto 12px}
+.sent h1{margin-bottom:6px}.sent p{margin:0 auto 12px}
 .bd input,.bd textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 9px}
 .go{border:1px solid var(--line);border-radius:7px;padding:4px 12px;min-height:30px;background:var(--bg)}
 .go:hover{border-color:var(--fb)}
@@ -365,14 +379,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const galGrid=p=>'<div class="gal">'+p.g.map((k,i)=>'<button data-open="photos-'+p.s+'" data-i="'+i+'" aria-label="Photo '+(i+1)+'">'+pic(k,p.s+i)+'</button>').join('')+'</div>';
 const postBody=p=>'<div class="cover">'+pic(p.k,p.s)+'</div><p class="m">'+p.d+(p.sample?' · sample post':' · from the current blog')+'</p><h1>'+esc(p.t)+'</h1>'+(p.b||'')+(p.imp?'<p class="m">Excerpt only. Full text imports from the WordPress blog. <a href="'+p.imp+'">Read the original ↗</a></p>':'')+(p.g?'<h3>Gallery · '+p.g.length+' photos</h3>'+galGrid(p):'')+'<p class="m">Pictures are placeholders.</p>';
 const W={
- about:{t:'readme.txt',h:'<h1>Amer Abdal Habib</h1><p class="m">Architect · designer · entrepreneur — Dhaka &amp; Khagrachari</p><p>I see thoughtful design as a way through almost any problem. I studied architecture, run CREO (since 2014), and build my own software on the side.</p><p>This desk is where the personal work lives: writing, photos, music and side projects. Open a folder, or press ⌘K.</p><p><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-photos">photos</button> <button class="go" data-open="dir-projects">projects</button></p>'},
+ about:{t:'readme.txt',h:'<h1>Amer Abdal Habib</h1><p class="m">Architect · designer · entrepreneur</p><p>I see thoughtful design as a way through almost any problem. I studied architecture, run CREO (since 2014), and build my own software on the side.</p><p>This desk is where the personal work lives: writing, photos, music and side projects. Open a folder, or press ⌘K.</p><p><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-photos">photos</button> <button class="go" data-open="dir-projects">projects</button></p>'},
  now:{t:'now.log',h:'<h1>Now</h1><p class="m">Edited from one table row, no redeploy.</p><ul class="ls">'+[['Rebuilding creo.com.bd off WordPress','2026-11'],['Property management dashboard','2026-12'],['Open Family Tree','2026-11'],['This site','2026-12']].map(r=>'<li><a><span>'+r[0]+'</span><span class="d">'+r[1]+'</span></a></li>').join('')+'</ul>'},
  music:{t:'Spotify — My Playlist',app:1,w:340,hh:live?410:196,flush:0,h:live?'<iframe class="emb" style="height:352px" src="'+SPOT+'" loading="lazy" allow="encrypted-media" title="My playlist on Spotify"></iframe>':'<div class="ap"><div class="row"><div class="cv">'+pic('tower','playlist')+'</div><div><h4>My Playlist</h4><div class="m">Amer Habib · Spotify</div><div class="eq">'+Array.from({length:14},(_,i)=>'<i style="animation-delay:-'+(i*.13).toFixed(2)+'s"></i>').join('')+'</div><div class="btns"><a class="pill" href="'+SPOTURL+'">▶ play in Spotify</a></div></div></div><p class="m" style="margin:10px 0 0">The live player loads in this window on amerhabib.com.</p></div>'},
  videos:{t:'YouTube — My Playlist',app:1,w:340,hh:372,flush:0,h:'<div class="ap"><a class="hero" href="'+YT+'" aria-label="Play on YouTube">'+pic(videos[0].k,videos[0].t)+'</a><h4>'+esc(videos[0].t)+'</h4><ul class="vl" style="margin-top:6px">'+videos.slice(1).map(v=>'<li><span class="vt">'+pic(v.k,v.t)+'</span><a href="'+YT+'">'+esc(v.t)+'</a></li>').join('')+'</ul><div class="btns"><a class="pill" href="'+YT+'">▶ channel</a><span class="m">3 videos</span></div></div>'},
  links:{t:'links.url',h:'<h1>Elsewhere</h1><ul class="lk">'+links.map(l=>'<li><a href="'+l[2]+'">'+l[0]+'<span>'+l[1]+' ↗</span></a></li>').join('')+'</ul>'},
  creo:{t:'creo/about.txt',h:'<h1>CREO</h1><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><p><a href="https://creo.com.bd">creo.com.bd ↗</a></p>'},
- contact:{t:'contact.sh',h:'<h1>Contact</h1><p>I\'d love to hear from you.</p><pre>$ ./contact.sh --to amer</pre><form id="cf"><input required placeholder="your name" aria-label="Your name"><input required type="email" placeholder="email" aria-label="Email"><textarea rows="4" placeholder="message" aria-label="Message"></textarea><button class="go" style="justify-self:start">send</button><p class="m" id="cfm" aria-live="polite">Prototype: the form is not wired up yet.</p></form>'},
- map:{t:'~/amer — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:800,hh:560,flush:1}
+ contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label><p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app, addressed to hello@amerhabib.com"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div><p class="m" style="margin:8px 0 0">hello@amerhabib.com</p></form></div>'},
+ map:{t:'amerhabib — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:800,hh:560,flush:1}
 };
 projects.forEach(p=>W[p.id]={t:p.n,h:'<h1>'+p.t+'</h1><p><span class="st '+p.st+'">'+p.st+'</span> <span class="m">'+p.sub+'</span></p>'+p.b+'<h3>Changelog</h3><p class="m">Pulled from the repo once connected.</p>'});
 posts.forEach(p=>W['post-'+p.s]={t:p.s+'.md',h:postBody(p)});
@@ -380,7 +394,7 @@ posts.filter(p=>p.g).forEach(p=>W['photos-'+p.s]={t:'Preview — '+p.s,h:'<div c
 
 // ---------- file system ----------
 const D=(n,c,x={})=>({n,dir:1,c,...x});
-const T=D('~/amer',[
+const T=D('amerhabib',[
  {n:'readme.txt',kind:'txt',o:'about'},
  D('blog',posts.map(p=>({n:p.s+'.md',kind:'post',o:'post-'+p.s,pic:[p.k,p.s],sub:p.d.slice(0,4)})),{open:1}),
  D('photos',posts.filter(p=>p.g).map(p=>D(p.s,p.g.map((k,i)=>({n:'IMG_'+String(i+1).padStart(4,'0')+'.jpg',kind:'img',o:'photos-'+p.s,i,pic:[k,p.s+i]})),{sub:p.g.length+' items'}))),
@@ -407,13 +421,14 @@ const NODES={};const reg=n=>{NODES[n.dir?n.id:n.o+(n.i!=null?'#'+n.i:'')]=n;(n.c
 const keyOf=el=>el.dataset.ic+(el.dataset.i!=null&&el.dataset.i!==''?'#'+el.dataset.i:'');
 const nodeFor=id=>NODES[id]||(W[id]&&W[id].dir)||null;
 const di=n=>' data-ic="'+(n.dir?n.id:n.o)+'"'+(n.i!=null?' data-i="'+n.i+'"':'');
-const icon=n=>{const m=meta(n);return'<button class="ic"'+di(n)+' title="'+esc(n.n)+'"><span class="gl">'+glyph(n)+'</span><span class="lb">'+esc(m.label)+'</span>'+(n.sub?'<span class="sb">'+esc(n.sub)+'</span>':'')+'</button>'};
+const tip=n=>{const m=meta(n);return m.label+(m.label!==n.n?' ('+n.n+')':'')+'\n'+m.kind+(m.date?' · '+m.date:'')+(m.size!=null&&!n.dir?' · '+m.sizeL:n.dir?' · '+m.sizeL:'')+'\n'+(document.documentElement.classList.contains('os-mob')?'Tap':'Double-click')+' to open · right-click for more'};
+const icon=n=>{const m=meta(n);return'<button class="ic"'+di(n)+' title="'+esc(tip(n))+'"><span class="gl">'+glyph(n)+'</span><span class="lb">'+esc(m.label)+'</span>'+(n.sub?'<span class="sb">'+esc(n.sub)+'</span>':'')+'</button>'};
 
 // ---------- finder windows ----------
 let FV={};try{FV=JSON.parse(localStorage.getItem('ah-fv')||'{}')}catch(_){}
 const fvGet=id=>FV[id]=Object.assign({view:id==='dir-blog'?'list':'icons',sort:id==='dir-blog'?'date':'name',desc:id==='dir-blog',ex:true,cols:{date:1,size:1,kind:1}},FV[id]||{});
 const fvSave=()=>{try{localStorage.setItem('ah-fv',JSON.stringify(FV))}catch(_){}};
-Object.values(byId).forEach(d=>{W[d.id]={t:d===T?'~/amer':d.n,dir:d,flush:1,w:d.id==='dir-blog'?700:Math.min(640,160+Math.min(d.c.length,6)*90),hh:d.id==='dir-blog'?460:d.c.length>6?420:320,h:''}});
+Object.values(byId).forEach(d=>{W[d.id]={t:d===T?'amerhabib':d.n,dir:d,flush:1,w:d.id==='dir-blog'?700:Math.min(640,160+Math.min(d.c.length,6)*90),hh:d.id==='dir-blog'?460:d.c.length>6?420:320,h:''}});
 const hasPosts=d=>d.c.some(c=>c.kind==='post');
 const sorted=(d,st)=>{const k=st.sort,arr=d.c.slice();arr.forEach(meta);
  arr.sort((a,b)=>{const A=a.m,B=b.m;let r;
@@ -429,9 +444,9 @@ const renderFinder=id=>{const w=open[id];if(!w)return;const d=W[id].dir,st=fvGet
  let body;
  if(st.view==='icons')body='<div class="grid">'+items.map(icon).join('')+'</div>';
  else if(st.view==='list')body='<div class="lst" style="--gc:'+gc+'" role="table"><div class="lh" role="row">'+[['name','Name']].concat(cols).map(c=>'<button data-fsortby="'+c[0]+'" class="'+(st.sort===c[0]?'on':'')+'">'+c[1]+(st.sort===c[0]?(st.desc?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
-  items.map(n=>{const m=n.m;return'<button class="row it"'+di(n)+' role="row"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
- else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+'><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
- bd.innerHTML='<div class="fd"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'~/amer':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
+  items.map(n=>{const m=n.m;return'<button class="row it"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
+ else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+' title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
+ bd.innerHTML='<div class="fd"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'amerhabib':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
   '<span class="seg" role="group" aria-label="View">'+[['icons','▦','Icons'],['list','☰','List'],['compact','≡','Text']].map(v=>'<button data-fv="'+v[0]+'" aria-pressed="'+(st.view===v[0])+'" title="'+v[2]+'" aria-label="'+v[2]+' view">'+v[1]+'</button>').join('')+'</span>'+
   '<select data-fsort aria-label="Sort by">'+SORTS.map(o=>'<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
   '<button class="tbtn" data-fdir title="Sort direction" aria-label="Sort '+(st.desc?'descending':'ascending')+'">'+(st.desc?'↓':'↑')+'</button>'+
@@ -466,7 +481,7 @@ const linkOf=id=>BASE+'#'+id.split('#')[0];
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>shareOpenRaw(t))}catch(_){shareOpenRaw(t)}};
 const toast=msg=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:16px;font-size:12px;z-index:9800';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)};
 const openInfo=k=>{const n=nodeFor(k);if(!n)return;const m=meta(n),id='info-'+k.replace(/#/g,'-');
- const where='~/amer/'+(n.par?n.par.path.join('/'):'');const tid=n.dir?n.id:n.o;
+ const where='amerhabib/'+(n.par?n.par.path.join('/'):'');const tid=n.dir?n.id:n.o;
  W[id]={t:'Info — '+m.label,w:340,hh:400,h:'<div class="info"><span class="gl">'+glyph(n)+'</span><b>'+esc(m.label)+'</b><span class="m">'+esc(n.n)+'</span><dl><dt>Kind</dt><dd>'+esc(m.kind)+'</dd><dt>Date</dt><dd>'+esc(m.date||'—')+'</dd><dt>Size</dt><dd>'+esc(m.sizeL)+'</dd><dt>Where</dt><dd>'+esc(where)+'</dd><dt>Link</dt><dd>'+esc(linkOf(tid))+'</dd></dl><p style="margin-top:10px"><button class="go" data-open="'+tid+'"'+(n.i!=null?' data-i="'+n.i+'"':'')+'>Open</button> <button class="go" data-share="'+tid+'">Share…</button></p></div>'};
  if(open[id])close(id);openWin(id)};
 const shr=document.getElementById('shr'),shrbx=document.getElementById('shrbx');
@@ -486,7 +501,7 @@ document.getElementById('icons').innerHTML=T.c.concat(APPS).map(icon).join('');
 const treeEl=document.getElementById('tree');
 const row=n=>{const id=n.dir?n.id:n.o;
  let h='<li><div class="r">'+(n.dir?'<button class="car" data-tog="'+n.id+'" aria-label="Expand or collapse '+esc(n.n)+'" aria-expanded="'+!!n.open+'">'+(n.open?'▼':'▶')+'</button>':'')+
-  '<button class="nm" data-open="'+id+'"'+(n.i!=null?' data-i="'+n.i+'"':'')+'><span class="mi">'+mini(n)+'</span>'+esc(n.n)+'</button>'+(n.kind==='app'?'<span class="tag">'+n.sub+'</span>':'')+'</div>';
+  '<button class="nm" data-open="'+id+'"'+(n.i!=null?' data-i="'+n.i+'"':'')+' title="'+esc(tip(n).split('\n').slice(0,2).join(' · ')+' · click to open')+'"><span class="mi">'+mini(n)+'</span>'+esc(n.n)+'</button>'+(n.kind==='app'?'<span class="tag">'+n.sub+'</span>':'')+'</div>';
  if(n.dir&&n.open)h+='<ul>'+n.c.map(row).join('')+'</ul>';return h+'</li>'};
 const drawTree=()=>{treeEl.innerHTML='<ul class="tv">'+row(T)+'</ul>';markOn()};
 // ---------- window manager ----------
@@ -507,7 +522,7 @@ const openWin=(id,opt={})=>{
  if(open[id]){focus(id);if(W[id].view&&opt.i!=null)showPhoto(id,opt.i);return}
  const def=W[id];if(!def)return;if(def.app)cnt--;
  const el=document.createElement('section');el.className='win'+(def.app?' app':'');el.setAttribute('role','dialog');el.setAttribute('aria-label',def.t);
- el.innerHTML='<div class="tb"><span class="lights"><button data-a="x" aria-label="Close">×</button><button data-a="min" aria-label="Minimize">–</button><button data-a="max" aria-label="Maximize">+</button></span><span class="tt">'+esc(def.t)+'</span>'+(def.app?'':'<button class="tbs" data-share="'+id+'" aria-label="Share" title="Share">⇪</button>')+'</div><div class="bd"'+(def.flush?' style="padding:0"':'')+'>'+def.h+'</div>';
+ el.innerHTML='<div class="tb"><span class="lights"><button data-a="x" aria-label="Close" title="Close">×</button><button data-a="min" aria-label="Minimize" title="Minimize">–</button><button data-a="max" aria-label="Maximize" title="Maximize">+</button></span><span class="tt">'+esc(def.t)+'</span>'+(def.app?'':'<button class="tbs" data-share="'+id+'" aria-label="Share" title="Share a link to this"><b>⇪</b>Share</button>')+'</div><div class="bd"'+(def.flush?' style="padding:0"':'')+'>'+def.h+'</div>';
  const dr=desk.getBoundingClientRect(),ww=Math.min(def.w||540,dr.width-40),hh=Math.min(def.hh||420,dr.height-90),k=cnt++%6;
  const base=(root.classList.contains('side-off')?24:sideW+40)+(root.dataset.os==='pc'?110:0);
  if(!narrow()){el.style.width=ww+'px';el.style.height=hh+'px';el.style.left=(opt.x!=null?opt.x:Math.max(10,Math.min(base+k*28,dr.width-ww-10)))+'px';el.style.top=(opt.y!=null?opt.y:Math.min(16+k*26,Math.max(4,dr.height-hh-70)))+'px'}
@@ -519,7 +534,13 @@ const openWin=(id,opt={})=>{
  drag(el);focus(id);
  if(def.view){el.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>showPhoto(id,open[id].i+ +b.dataset.v)));showPhoto(id,opt.i||0)}
  if(id==='map'){const s=el.querySelector('#mapsvg'),ro=new ResizeObserver(()=>drawMap(s));ro.observe(s);open[id].ro=ro}
- const f=el.querySelector('#cf');if(f)f.addEventListener('submit',e=>{e.preventDefault();el.querySelector('#cfm').textContent='Prototype: nothing was sent. The real form will post to a Worker.'});
+ const f=el.querySelector('#cf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.submitter.dataset.via)||'email',fd=new FormData(f),n=(fd.get('n')||'').trim(),sub=(fd.get('s')||'').trim(),m=(fd.get('m')||'').trim(),er=el.querySelector('#cferr');
+  if(!n||!m){er.textContent=!n?'Please add your name.':'Please write a message.';(f.querySelector(!n?'[name=n]':'[name=m]')).focus();return}
+  const subject=sub||('Hello from '+n),text=(sub?sub+'\n\n':'')+m+'\n\n— '+n;
+  const url=via==='wa'?'https://wa.me/amer.habib?text='+encodeURIComponent(text):'mailto:hello@amerhabib.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(m+'\n\n— '+n);
+  const a=document.createElement('a');a.href=url;if(via==='wa'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
+  el.querySelector('#cbox').innerHTML='<div class="sent"><div class="ok">✓</div><h1>Message ready</h1><p>'+(via==='wa'?'WhatsApp opened with your message filled in. Press send there to deliver it.':'Your email app opened with the message addressed to hello@amerhabib.com. Press send there to deliver it.')+'</p><p class="m">Nothing opened? <a href="'+esc(url)+'"'+(via==='wa'?' target="_blank" rel="noopener"':'')+'>Try again</a></p><button class="go" data-again>Write another</button></div>'});
+ el.addEventListener('click',e=>{if(e.target.closest('[data-again]')){el.querySelector('.bd').innerHTML=W.contact.h;close(id);openWin('contact')}});
 };
 const drag=el=>{const tb=el.querySelector('.tb');let sx,sy,ox,oy,on=false;
  tb.addEventListener('pointerdown',e=>{if(e.target.closest('button')||narrow()||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
@@ -527,14 +548,14 @@ const drag=el=>{const tb=el.querySelector('.tb');let sx,sy,ox,oy,on=false;
   el.style.left=Math.max(-el.offsetWidth+80,Math.min(r.width-80,ox+e.clientX-sx))+'px';el.style.top=Math.max(0,Math.min(r.height-30,oy+e.clientY-sy))+'px'});
  tb.addEventListener('pointerup',()=>{on=false;tb.style.cursor=''})};
 const tasksEl=document.getElementById('tasks');
-const drawDock=()=>{const ks=Object.keys(open);tasksEl.innerHTML=ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join('');dock.innerHTML=ks.length?ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join(''):'<span class="lb">no windows open</span>'};
+const drawDock=()=>{const ks=Object.keys(open);tasksEl.innerHTML=ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join('');dock.innerHTML=ks.length?ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join(''):'';dock.style.display=ks.length?'':'none'};
 const markOn=()=>treeEl.querySelectorAll('.nm').forEach(b=>b.classList.toggle('on',b.dataset.open===top));
 
 // ---------- mind map ----------
 const drawMap=s=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const cx=Wd/2,cy=H/2,R=Math.min(Wd,H);
  const r1=R*.2,r2=R*.4,lv=(n,d)=>n.c&&n.c.length&&d<1?n.c.reduce((a,c)=>a+lv(c,d+1),0):n.dir&&d<1?1:1.8;
  const tot=T.c.reduce((a,c)=>a+lv(c,0),0);let a0=-Math.PI/2,fi=0,out='',nodes='';
- const node=(x,y,n,lab,anch)=>'<g class="nd'+(n.dir?' dir':'')+'" data-open="'+(n.dir?n.id:n.o)+'"><circle cx="'+x+'" cy="'+y+'" r="'+(n.dir?6:4)+'"/><text x="'+(x+(anch==='end'?-10:anch==='start'?10:0))+'" y="'+(y+(anch==='middle'?-12:4))+'" text-anchor="'+anch+'">'+lab+'</text></g>';
+ const node=(x,y,n,lab,anch)=>'<g class="nd'+(n.dir?' dir':'')+'" data-open="'+(n.dir?n.id:n.o)+'"><title>'+esc(n.n)+' — click to open</title><circle cx="'+x+'" cy="'+y+'" r="'+(n.dir?6:4)+'"/><text x="'+(x+(anch==='end'?-10:anch==='start'?10:0))+'" y="'+(y+(anch==='middle'?-12:4))+'" text-anchor="'+anch+'">'+lab+'</text></g>';
  T.c.forEach(c=>{const span=lv(c,0)/tot*Math.PI*2,am=a0+span/2;
   if(c.dir){const x=cx+Math.cos(am)*r1,y=cy+Math.sin(am)*r1;out+='<path d="M'+cx+' '+cy+' L'+x+' '+y+'"/>';
    c.c.forEach((g,i)=>{const ag=a0+span*(i+.5)/c.c.length,gx=cx+Math.cos(ag)*r2,gy=cy+Math.sin(ag)*r2;
@@ -543,7 +564,7 @@ const drawMap=s=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const cx
    nodes+=node(x,y,c,esc(c.n+'/'),'middle')}
   else{const fr=r1*(fi++%2?1.75:1.2),fx=cx+Math.cos(am)*fr,fy=cy+Math.sin(am)*fr;out+='<path d="M'+cx+' '+cy+' L'+fx+' '+fy+'"/>';nodes+=node(fx,fy,c,esc(c.n),Math.cos(am)<-.2?'end':Math.cos(am)>.2?'start':'middle')}
   a0+=span});
- nodes+='<g class="nd" data-open="about"><circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--acc);stroke:var(--acc)"/><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" style="font-weight:700">~/amer</text></g>';
+ nodes+='<g class="nd" data-open="about"><circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--acc);stroke:var(--acc)"/><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" style="font-weight:700">amerhabib</text></g>';
  s.innerHTML=out+nodes};
 
 // ---------- spotlight ----------
@@ -604,6 +625,9 @@ tog.addEventListener('click',()=>setT(root.dataset.theme==='dark'?'light':'dark'
 
 
 
+// ---------- hover descriptions ----------
+const addTips=()=>document.querySelectorAll('button[aria-label]:not([title]),[data-task]:not([title])').forEach(b=>{b.title=b.getAttribute('aria-label')||(b.dataset.task?'Show or minimize '+b.textContent.trim():'')});
+new MutationObserver(addTips).observe(document.body,{childList:true,subtree:true});
 // ---------- device detection ----------
 const ua=navigator.userAgent,plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
 const detect=()=>{if(/Android|iPhone|iPod|Mobile/i.test(ua)||(/Mac/i.test(plat)&&navigator.maxTouchPoints>1&&innerWidth<1100)||innerWidth<=700)return'mob';
@@ -611,7 +635,6 @@ const detect=()=>{if(/Android|iPhone|iPod|Mobile/i.test(ua)||(/Mac/i.test(plat)&
 const applyOS=()=>{const os=detect();const was=root.dataset.os;root.dataset.os=os;
  root.classList.remove('os-mac','os-pc','os-mob');root.classList.add('os-'+os);
  document.querySelectorAll('.kk').forEach(k=>k.textContent=os==='mac'?'⌘K':'Ctrl K');
- document.getElementById('hint').innerHTML=os==='mob'?'tap a folder to open it':'double-click a folder to open it · '+(os==='mac'?'⌘K':'Ctrl K')+' to search';
  if(was&&was!==os&&os==='mob')setSide(false);return os};
 addEventListener('resize',()=>{if(detect()!==root.dataset.os){applyOS();layoutApps(true)}});
 
@@ -619,8 +642,8 @@ addEventListener('resize',()=>{if(detect()!==root.dataset.os){applyOS();layoutAp
 let sideW=232;try{sideW=+localStorage.getItem('ah-sw')||232}catch(_){}
 const setW=w=>{sideW=Math.max(180,Math.min(480,w));root.style.setProperty('--sw',sideW+'px')};
 const sbt=document.getElementById('sbt');
-const setSide=on=>{root.classList.toggle('side-off',!on);sbt.setAttribute('aria-pressed',on?'true':'false');if(!narrow())try{localStorage.setItem('ah-side',on?'1':'0')}catch(_){}};
-sbt.addEventListener('click',()=>setSide(root.classList.contains('side-off')));
+const setSide=on=>{root.classList.toggle('side-off',!on);if(!narrow())try{localStorage.setItem('ah-side',on?'1':'0')}catch(_){}};
+sbt.addEventListener('click',()=>setSide(true));
 document.getElementById('sbc').addEventListener('click',()=>setSide(false));
 const rz=document.getElementById('rz');let rzOn=false;
 rz.addEventListener('pointerdown',e=>{rzOn=true;rz.classList.add('on');rz.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -642,11 +665,11 @@ const CITIES=[['dhaka','Dhaka','Asia/Dhaka'],['sanjose','San Jose','America/Los_
 const parts=(tz,d)=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d).forEach(p=>{if(p.type!=='literal')o[p.type]=+p.value});return o};
 const offMin=(tz,d)=>{const p=parts(tz,d);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(d.getTime()/6e4)*6e4)/6e4)};
 const ckEl=document.getElementById('clocks');
-let hidden=[];try{hidden=JSON.parse(localStorage.getItem('ah-clocks')||'[]').filter(k=>CITIES.some(c=>c[0]===k))}catch(_){}
+let hidden=[];
 const saveCk=()=>{try{localStorage.setItem('ah-clocks',JSON.stringify(hidden))}catch(_){}};
 const face='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="var(--solid)" stroke="currentColor" stroke-width="6" opacity=".9"/><line class="hh" x1="50" y1="50" x2="50" y2="28" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><line class="mm" x1="50" y1="50" x2="50" y2="16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line class="ss" x1="50" y1="50" x2="50" y2="14" stroke="#e8322a" stroke-width="3" stroke-linecap="round"/></svg>';
 const drawClocks=()=>{const shown=CITIES.filter(c=>!hidden.includes(c[0]));
- ckEl.innerHTML=shown.map(c=>'<div class="ck" data-ck="'+c[0]+'"><button class="x" data-ckx="'+c[0]+'" aria-label="Remove '+c[1]+' clock">×</button>'+face+'<span class="cn">'+c[1]+'</span><span class="ct"></span></div>').join('')+(hidden.length?'<button class="ck add" id="ckadd" aria-label="Add a clock">+ '+hidden.length+' clock'+(hidden.length>1?'s':'')+'</button>':'');tickClocks()};
+ ckEl.innerHTML=shown.map(c=>'<div class="ck" data-ck="'+c[0]+'" title="'+c[1]+' local time">'+face+'<span class="cn">'+c[1]+'</span><span class="ct"></span></div>').join('')+'';tickClocks()};
 const tickClocks=()=>{const d=new Date(),lo=offMin(LTZ,d);
  ckEl.querySelectorAll('[data-ck]').forEach(el=>{const c=CITIES.find(x=>x[0]===el.dataset.ck),p=parts(c[2],d),diff=(offMin(c[2],d)-lo)/60;
   el.querySelector('.hh').setAttribute('transform','rotate('+((p.hour%12)*30+p.minute*.5)+' 50 50)');
@@ -677,6 +700,20 @@ menu.addEventListener('click',e=>{e.stopPropagation();const cx=e.target.closest(
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#start,#ckadd,[data-fmore]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();e.stopPropagation()}},true);
 drawClocks();setInterval(tickClocks,1000);
+
+// ---------- wallpaper: subtle falling code ----------
+{const cv=document.getElementById('rain'),cx=cv.getContext('2d'),CH='アイウエオカキクケコサシスセソタチツテトナニヌネノ01<>{}[]/=+*#$amerhabib'.split(''),FS=15;let fa=1,cols=[],W0=0,H0=0,bg='#000',fg='#0f0',last=0;
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
+ const colours=()=>{const dark=root.dataset.theme==='dark';bg=getComputedStyle(root).getPropertyValue('--bg').trim()||(dark?'#0d0e0e':'#e9e8e3');bg=dark?'#0d0e0e':'#e9e8e3';fg=dark?'rgba(120,210,150,':'rgba(40,40,36,';fa=dark?1:.75};
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W0=r.width;H0=r.height;cv.width=W0*d;cv.height=H0*d;cx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(W0/FS)},()=>Math.random()*-H0/FS);cx.fillStyle=bg;cx.fillRect(0,0,W0,H0)};
+ const step=t=>{requestAnimationFrame(step);if(document.hidden||t-last<70)return;last=t;
+  cx.fillStyle=bg;cx.globalAlpha=.09;cx.fillRect(0,0,W0,H0);cx.globalAlpha=1;cx.font=FS-2+'px "JetBrains Mono",monospace';
+  for(let i=0;i<cols.length;i++){const y=cols[i]*FS;if(y>0){cx.fillStyle=fg+((Math.random()<.05?.32:.13)*fa).toFixed(3)+')';cx.fillText(CH[Math.random()*CH.length|0],i*FS,y)}
+   cols[i]+=1;if(y>H0&&Math.random()>.975)cols[i]=Math.random()*-20}};
+ const staticFrame=()=>{cx.fillStyle=bg;cx.fillRect(0,0,W0,H0);cx.font=FS-2+'px "JetBrains Mono",monospace';for(let i=0;i<cols.length;i++)for(let y=FS;y<H0;y+=FS)if(Math.random()<.08){cx.fillStyle=fg+(.08*fa).toFixed(3)+')';cx.fillText(CH[Math.random()*CH.length|0],i*FS,y)}};
+ colours();size();const rro=new ResizeObserver(()=>{size();if(still.matches)staticFrame()});rro.observe(cv);
+ new MutationObserver(()=>{colours();cx.fillStyle=bg;cx.fillRect(0,0,W0,H0);if(still.matches)staticFrame()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ if(still.matches)staticFrame();else requestAnimationFrame(step)}
 
 let sideSaved=null;try{sideSaved=localStorage.getItem('ah-side')}catch(_){}
 setSide(narrow()?false:sideSaved!=='0');
