@@ -270,6 +270,7 @@ html.os-mob .icons{flex:none;position:relative;inset:auto;z-index:2;display:grid
 .lst .row:nth-of-type(even){background:light-dark(rgba(0,0,0,.03),rgba(255,255,255,.03))}
 .row.sel{background:var(--fb)!important;color:#fff}.row.sel .c,.row.sel small{color:rgba(255,255,255,.85)!important}
 .row .n{display:flex;gap:8px;align-items:flex-start}
+.row .lth{width:64px;aspect-ratio:4/3;flex:none;border-radius:5px;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--line)}.row .lth svg{position:absolute;inset:0;width:100%;height:100%}.row.hasth .n{align-items:center}.row.hasth{padding-top:6px;padding-bottom:6px}
 .row .n .mi{width:16px;height:14px;flex:none;margin-top:2px}.row .n .mi svg{width:100%;height:100%}
 .row .n span{min-width:0}
 .row .n b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -573,7 +574,7 @@ const renderFinder=id=>{const w=open[id];if(!w)return;const d=W[id].dir,st=fvGet
  let body;
  if(st.view==='icons')body='<div class="grid">'+items.map(icon).join('')+'</div>';
  else if(st.view==='list')body='<div class="lst" style="--gc:'+gc+'" role="table"><div class="lh" role="row">'+[['name','Name']].concat(cols).map(c=>'<button data-fsortby="'+c[0]+'" class="'+(st.sort===c[0]?'on':'')+'">'+c[1]+(st.sort===c[0]?(st.desc?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
-  items.map(n=>{const m=n.m;return'<button class="row it"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
+  items.map(n=>{const m=n.m;return'<button class="row it'+(n.pic?' hasth':'')+'"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n">'+(n.pic?'<span class="lth">'+pic(n.pic[0],n.pic[1])+'</span>':'<span class="mi">'+mini(n)+'</span>')+'<span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
  else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+' title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
  bd.innerHTML='<div class="fd" style="--isz:'+st.size+'px"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'amerhabib':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
   '<span class="seg" role="group" aria-label="View">'+[['icons','▦','Icons'],['list','☰','List'],['compact','≡','Text']].map(v=>'<button data-fv="'+v[0]+'" aria-pressed="'+(st.view===v[0])+'" title="'+v[2]+'" aria-label="'+v[2]+' view">'+v[1]+'</button>').join('')+'</span>'+
