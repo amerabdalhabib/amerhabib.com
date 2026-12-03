@@ -177,8 +177,6 @@ html.os-mob .desk{overflow:auto}html.os-mob .side{position:fixed;left:0;top:30px
 html.os-mob .icons{flex:none;position:relative;inset:auto;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;padding:14px 6px 10px;gap:12px 2px}html.os-mob .ic{width:100%}html.os-mob .ic .lb{font-size:11px;word-break:normal;overflow-wrap:anywhere}html.os-mob .side footer>span{display:none}html.os-mob:not(.side-off) .dock{display:none}html.os-mob .ic .gl{width:60px;height:56px}
 </style>
 <main class="desk" id="desk">
-<pre class="wall notranslate" aria-hidden="true">▄▀█ █▀▄▀█ █▀▀ █▀█   █ █ ▄▀█ █▄▄ █ █▄▄
-█▀█ █ ▀ █ ██▄ █▀▄   █▀█ █▀█ █▄█ █ █▄█<small>architect · designer · entrepreneur</small></pre>
 <nav class="side" aria-label="Site map">
   <div class="mh2"><button class="bg" id="sbb" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 20 16" aria-hidden="true"><circle cx="3" cy="8" r="2.2" fill="currentColor"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/><circle cx="17" cy="8" r="2.2" fill="currentColor"/></svg></button><b>Menu</b></div>
   <div class="acc">
@@ -826,7 +824,7 @@ desk.addEventListener('click',e=>{if(narrow()&&!root.classList.contains('side-of
 
 // ---------- floating apps ----------
 const layoutApps=re=>{if(narrow()){['music','videos','now'].forEach(k=>{if(open[k]&&re)close(k)});return}
- const dr=desk.getBoundingClientRect(),pc=root.dataset.os==='pc',x=pc?dr.width-W.videos.w-24:dr.width-W.videos.w-206;
+ const dr=desk.getBoundingClientRect(),pc=root.dataset.os==='pc',ils=[...document.querySelectorAll('#icons>.ic')].map(b=>b.getBoundingClientRect().left-dr.left).filter(v=>v>dr.width/2),edge=ils.length?Math.min(...ils):dr.width-200,x=Math.max(0,pc?dr.width-W.videos.w-110:Math.min(dr.width-W.videos.w-206,edge-W.videos.w-14));
  const nx=(root.classList.contains('side-off')?24:sideW+40)+(pc?200:0),ny=pc?58:52;
  [['now',nx,ny],['videos',x,14],['music',x,14+W.videos.hh+12]].forEach(([k,xx,y])=>{if(open[k]){if(re&&!open[k].el.dataset.moved){open[k].el.style.left=xx+'px';open[k].el.style.top=y+'px'}}else openWin(k,{x:xx,y})})};
 addEventListener('resize',()=>{clearTimeout(window._lr);window._lr=setTimeout(()=>{if(!narrow())layoutApps(true);layoutDesk()},150)});
@@ -1006,7 +1004,7 @@ pill.addEventListener('click',()=>openWin('timer'));
 let sideSaved=null;try{sideSaved=localStorage.getItem('ah-side')}catch(_){}
 setSide(narrow()?false:sideSaved!=='0');
 drawTree();drawDock();
-if(!narrow()&&innerWidth>1000){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash('')}
+if(!narrow()&&innerWidth>1100){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash('')}
 fromHash();
 }
 </script>
