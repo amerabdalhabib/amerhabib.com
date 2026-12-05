@@ -40,6 +40,8 @@ svg{display:block}
 .bbtn:hover{background:var(--hl)}
 .bbtn kbd{font:inherit;color:var(--dim)}
 #tasks{display:none}
+.dock button .dx,#tasks button .dx{font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;margin-left:2px;opacity:0;transition:opacity .12s;color:var(--dim)}.dock button:hover .dx,#tasks button:hover .dx,.dock button.on .dx,#tasks button.on .dx{opacity:1}.dock button .dx:hover,#tasks button .dx:hover{background:#e8322a;color:#fff}html.os-mob .dock button .dx{opacity:1}
+.sbopen,#sbc,.ach,#acS{display:none!important}.mh2{justify-content:space-between}.mh2 .x2{width:24px;height:24px;border-radius:6px;font-size:16px;color:var(--dim)}.mh2 .x2:hover{background:var(--hl);color:var(--ink)}
 .pim{display:block;width:100%;height:100%;object-fit:cover;background:var(--hl)}.pim.fit{object-fit:contain}
 .cover .pim,.gal button .pim,.vw .ph .pim,.lth .pim,.pc .th .pim,.th2 .pim,.mb .ph .pim,.vt .pim,.cv .pim,.hero .pim{position:absolute;inset:0}
 .vw .ph .pim{object-fit:contain;background:#000}
@@ -158,6 +160,7 @@ html.os-pc .start{width:40px;height:34px}html.os-pc .start svg,html.os-pc .start
 .menu button .mi{width:16px;height:14px;flex:none}.menu button .mi svg{width:100%;height:100%}
 .menu button .k{margin-left:auto;color:var(--dim);font-size:11px}.menu button:hover .k{color:inherit}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+html.os-mob .bar{gap:4px;padding:0 6px}html.os-mob .bar>*{flex:none}html.os-mob .bar .home{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;margin:0}html.os-mob .bar .home #hdr{overflow:hidden;text-overflow:ellipsis}html.os-mob .bar .sp{flex:1 1 0;min-width:0}html.os-mob .wx span{display:none}html.os-mob .lang span{padding:0 4px}html.os-mob .bbtn.ico{width:26px}
 html.os-mob .bar .clk span,html.os-mob .bbtn kbd,html.os-mob .bbtn .t{display:none}@media(max-width:440px){.bar .clk{display:none}}
 html.os-pc .bar{top:auto;bottom:0;height:40px;border-top:1px solid var(--line);border-bottom:0;gap:6px}
 html.os-pc .bar .clk{order:9;padding-left:6px}
@@ -199,7 +202,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 #schem .go{width:100%;margin-top:8px}
 .side footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .side footer .cl{border-radius:7px;background:#111;color:#fff;border:1px solid light-dark(#111,#3a3a3a);padding:4px 10px;font-size:11.5px;font-weight:500}.side footer .cl:hover{background:#333}
-.sbopen{position:fixed;left:0;bottom:80px;z-index:9050;height:36px;padding:0 12px 0 10px;border-radius:0 10px 10px 0;background:#111;border:1px solid light-dark(#111,#3a3a3a);border-left:0;color:#fff;font-size:12px;font-weight:500;box-shadow:var(--shadow);display:none;align-items:center;gap:8px}.sbopen svg{width:16px;height:13px}html.os-pc .sbopen{bottom:54px}.sbopen:hover{background:#333}html.side-off .sbopen{display:flex}html.os-mob .sbopen{position:fixed;top:0;bottom:auto;left:0;height:30px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none;z-index:9100}html.os-mob .sbopen span{display:none}html.os-mob .sbopen svg{width:18px;height:15px}html.os-mob.side-off .bar{padding-left:42px}
+.sbopen{position:fixed;left:0;bottom:80px;z-index:9050;height:36px;padding:0 12px 0 10px;border-radius:0 10px 10px 0;background:#111;border:1px solid light-dark(#111,#3a3a3a);border-left:0;color:#fff;font-size:12px;font-weight:500;box-shadow:var(--shadow);display:none;align-items:center;gap:8px}.sbopen svg{width:16px;height:13px}html.os-pc .sbopen{bottom:54px}.sbopen:hover{background:#333}html.side-off .sbopen{display:flex}html.os-mob .sbopen{position:fixed;top:0;bottom:auto;left:0;height:30px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none;z-index:9100}html.os-mob .sbopen span{display:none}html.os-mob .sbopen svg{width:18px;height:15px}
 .rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}html.os-mob .rain{position:fixed;top:30px;height:calc(100% - 30px)}.side .hd .cl:hover{background:var(--hl)}
 .rz{position:absolute;top:0;bottom:0;right:0;width:7px;cursor:col-resize;touch-action:none}.rz:hover,.rz.on{background:linear-gradient(90deg,transparent 3px,var(--fb) 3px,var(--fb) 4px,transparent 4px)}
 .side .hd button{flex:1;padding:3px 0;border-radius:6px;font-size:12px;color:var(--dim)}
@@ -230,7 +233,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 .ck:hover .x,.ck .x:focus-visible{opacity:1}
 .ck.add{padding:5px 12px;background:transparent;border-style:dashed;color:var(--dim);font-size:12px;cursor:pointer}
 .ck.add:hover{border-color:var(--fb);color:var(--ink)}
-html.os-mob .desk{display:flex;flex-direction:column}html.os-mob .icons{order:1}html.os-mob .clocks{order:2;margin-top:auto;position:relative;left:auto!important;right:auto!important;top:auto;z-index:3;flex-wrap:wrap;justify-content:center;padding:10px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:wrap;justify-content:center;overflow:visible}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
+html.os-mob .desk{display:flex;flex-direction:column}html.os-mob .icons{order:1}html.os-mob .clocks{order:2;margin-top:auto;position:relative;left:auto!important;right:auto!important;top:auto;z-index:3;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;justify-content:flex-start;padding:10px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
 .trashd{position:absolute;right:14px;bottom:78px;z-index:2}html.os-pc .trashd{bottom:14px}html.os-mob .trashd{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:0 10px 84px 0;order:3}
 .icons>.ic{position:absolute;touch-action:none}.icons>.ic.drag{opacity:.75;z-index:5}html.os-mob .icons>.ic{position:static}
 .icons{position:absolute;right:10px;top:12px;bottom:170px;left:calc(var(--sw) + 30px);display:block;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
@@ -241,7 +244,7 @@ html.os-mob .icons{flex:none;position:relative;inset:auto;z-index:2;display:grid
 </style>
 <main class="desk" id="desk">
 <nav class="side" aria-label="Site map">
-  <div class="mh2"><button class="bg" id="sbb" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 20 16" aria-hidden="true"><circle cx="3" cy="8" r="2.2" fill="currentColor"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/><circle cx="17" cy="8" r="2.2" fill="currentColor"/></svg></button><b>Menu</b></div>
+  <div class="mh2"><b>Folders</b><button class="x2" id="sbb" aria-label="Close folders" title="Close folders">×</button></div>
   <div class="acc">
     <section class="ac open" id="acF"><button class="ach" data-acc="F" aria-expanded="true" title="Browse the site as folders"><span class="chev">▾</span>Folders</button><div class="acb root" id="tree"></div></section>
     <section class="ac" id="acS"><button class="ach" data-acc="S" aria-expanded="false" title="See the site as a mind map"><span class="chev">▸</span>Mind map</button><div class="acb" id="schem"></div></section>
@@ -321,7 +324,7 @@ html.os-mob .icons{flex:none;position:relative;inset:auto;z-index:2;display:grid
 .fd .ic{width:calc(var(--isz) + 28px)}
 .fd .ic .gl{width:var(--isz);height:calc(var(--isz) * .86)}
 .fd .ic .th{width:calc(var(--isz) * .86);height:calc(var(--isz) * .86)}
-.fd .ic .th.img{width:var(--isz);height:auto;aspect-ratio:4/3}
+.fd .ic .gl{height:var(--isz)!important}.fd .ic .th.img{width:var(--isz);height:var(--isz);aspect-ratio:auto;padding:0;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;overflow:visible}.fd .ic .th.img .pim,.fd .ic .th.img svg{width:auto;height:auto;max-width:var(--isz);max-height:var(--isz);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:2px}.fd .ic .th.img svg{width:100%;height:auto}.fd .grid{align-items:start}
 .fd .ic .th.doc{width:calc(var(--isz) * .7);height:calc(var(--isz) * .86)}
 .tbtn{height:26px;min-width:26px;border:1px solid var(--line);border-radius:7px;padding:0 7px;font-size:12px;color:var(--dim)}
 .tbtn[aria-pressed=true]{background:var(--hl);color:var(--ink)}
@@ -481,7 +484,7 @@ html.os-mob .spot input{font-size:16px}
 </style>
 
 <style>
-.dock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);max-width:calc(100% - 16px);display:flex;gap:4px;align-items:center;padding:5px;border-radius:14px;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow);z-index:9000;overflow-x:auto}
+.dock{flex-wrap:nowrap;scrollbar-width:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);max-width:calc(100% - 16px);display:flex;gap:4px;align-items:center;padding:5px;border-radius:14px;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow);z-index:9000;overflow-x:auto}
 .dock .lb{color:var(--dim);padding:0 8px;white-space:nowrap;font-size:12px}
 .dock button{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:9px;white-space:nowrap;flex:none;font-size:12px;position:relative}
 .dock button:hover{background:var(--hl)}
@@ -559,8 +562,9 @@ let posts=[
  {s:'the-role-of-an-architect',t:'The Role of an Architect',d:'2016-05-07',k:'model',imp:'https://amerhabib.com/2016/05/the-role-of-an-architect/',b:''},
  {s:'into-the-nothingness',t:'Into the Nothingness that is Everything',d:'2014-07-09',k:'hills',imp:'https://amerhabib.com/2014/07/into-the-nothingness-that-is-everything/',b:''}
 ];
+const cleanWP=h=>String(h||'').replace(/<a\b[^>]*href=["']https?:\/\/(?:www\.)?amerhabib\.com([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi,(m,path,inner)=>{const slug=(path.split('?')[0].split('/').filter(Boolean).pop()||'');return(window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===slug))?'<a href="#post-'+slug+'" data-open="post-'+slug+'">'+inner+'</a>':inner}).replace(/https?:\/\/(?:www\.)?amerhabib\.com\/wp-content\/[^"' )]+/gi,'');
 const decodeH=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
-if(window.IMPORTED&&IMPORTED.posts&&IMPORTED.posts.length)posts=IMPORTED.posts.map(p=>({s:p.slug,t:decodeH(p.title),d:p.date,k:p.cover||'model',noCover:!p.cover,b:p.html,ex:decodeH(p.excerpt||''),g:p.images&&p.images.length>1?p.images:undefined,link:p.link,real:1,tags:p.tags||[]}));
+if(window.IMPORTED&&IMPORTED.posts&&IMPORTED.posts.length)posts=IMPORTED.posts.map(p=>({s:p.slug,t:decodeH(p.title),d:p.date,k:p.cover||'model',noCover:!p.cover,b:cleanWP(p.html),ex:decodeH(p.excerpt||''),g:p.images&&p.images.length>1?p.images:undefined,link:p.link,real:1,tags:p.tags||[]}));
 const projects=[
  {id:'proj-amer-news',n:'amer.news',st:'live',t:'AmerNews',sub:'news.amerhabib.com',b:'<p>A personal news aggregator with a wire-desk look. Cloudflare Worker API, ⌘K command palette with live search, multi-select filters, swipe-to-remove bookmarks.</p>'},
  {id:'proj-family-tree',n:'family-tree',st:'building',t:'Open Family Tree',sub:'tree.amerhabib.com',b:'<p>A free hosted, collaborative family tree for families across Bangladesh, India and Pakistan. GEDCOM import and export.</p>'},
@@ -577,15 +581,15 @@ const live=/amerhabib\.com$/.test(location.hostname); // real embeds only on the
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 const galGrid=p=>'<div class="gal">'+p.g.map((k,i)=>'<button data-open="photos-'+p.s+'" data-i="'+i+'" aria-label="Photo '+(i+1)+'">'+pic(k,p.s+i)+'</button>').join('')+'</div>';
-const postBody=p=>p.real?((p.noCover?'':'<div class="cover">'+pic(p.k,p.s)+'</div>')+'<p class="m">'+new Date(p.d+'T00:00').toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'})+(p.tags&&p.tags.length?' · '+esc(p.tags.slice(0,3).join(', ')):'')+'</p><h1>'+esc(p.t)+'</h1><div class="post" data-post="'+p.s+'">'+(p.b||'<p class="m">(This post is mostly pictures.)</p>')+'</div>'+(p.b?'':(p.g?galGrid(p):''))+(p.link?'<p class="m" style="margin-top:16px">Originally published on <a href="'+p.link+'">amerhabib.com</a></p>':'')):'<div class="cover">'+pic(p.k,p.s)+'</div><p class="m">'+p.d+(p.sample?' · sample post':' · from the current blog')+'</p><h1>'+esc(p.t)+'</h1>'+(p.b||'')+(p.imp?'<p class="m">Excerpt only. Full text imports from the WordPress blog. <a href="'+p.imp+'">Read the original ↗</a></p>':'')+(p.g?'<h3>Gallery · '+p.g.length+' photos</h3>'+galGrid(p):'')+'<p class="m">Pictures are placeholders.</p>';
+const postBody=p=>p.real?((p.noCover?'':'<div class="cover">'+pic(p.k,p.s)+'</div>')+'<p class="m">'+new Date(p.d+'T00:00').toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'})+(p.tags&&p.tags.length?' · '+esc(p.tags.slice(0,3).join(', ')):'')+'</p><h1>'+esc(p.t)+'</h1><div class="post" data-post="'+p.s+'">'+(p.b||'<p class="m">(This post is mostly pictures.)</p>')+'</div>'+(p.b?'':(p.g?galGrid(p):''))):'<div class="cover">'+pic(p.k,p.s)+'</div><p class="m">'+p.d+(p.sample?' · sample post':' · from the current blog')+'</p><h1>'+esc(p.t)+'</h1>'+(p.b||'')+(p.imp?'<p class="m">Excerpt only. Full text imports from the WordPress blog. <a href="'+p.imp+'">Read the original ↗</a></p>':'')+(p.g?'<h3>Gallery · '+p.g.length+' photos</h3>'+galGrid(p):'')+'<p class="m">Pictures are placeholders.</p>';
 const W={
- about:window.IMPORTED&&IMPORTED.about?{t:'aboutme.txt',h:'<div class="post">'+IMPORTED.about.html.replace(/^\s*<h\d[^>]*>\s*About\s*<\/h\d>/i,'')+'</div><p class="m" style="margin-top:14px"><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-portfolio">portfolio</button> <button class="go" data-open="contact">contact</button></p>'}:{t:'aboutme.txt',h:'<h1>Amer Abdal Habib</h1><p class="m">Architect · designer · entrepreneur</p><p>I see thoughtful design as a way through almost any problem. I studied architecture, run CREO (since 2014), and build my own software on the side.</p><p>This desk is where the personal work lives: writing, photos, music and side projects. Open a folder, or press ⌘K.</p><p><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-photos">photos</button> <button class="go" data-open="dir-projects">projects</button></p>'},
+ about:window.IMPORTED&&IMPORTED.about?{t:'aboutme.txt',h:'<div class="post">'+cleanWP(IMPORTED.about.html).replace(/^\s*<h\d[^>]*>\s*About\s*<\/h\d>/i,'')+'</div><p class="m" style="margin-top:14px"><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-portfolio">portfolio</button> <button class="go" data-open="contact">contact</button></p>'}:{t:'aboutme.txt',h:'<h1>Amer Abdal Habib</h1><p class="m">Architect · designer · entrepreneur</p><p>I see thoughtful design as a way through almost any problem. I studied architecture, run CREO (since 2014), and build my own software on the side.</p><p>This desk is where the personal work lives: writing, photos, music and side projects. Open a folder, or press ⌘K.</p><p><button class="go" data-open="dir-blog">blog</button> <button class="go" data-open="dir-photos">photos</button> <button class="go" data-open="dir-projects">projects</button></p>'},
  now:{t:'now.log',app:1,note:1,w:230,hh:236,flush:0,h:'<div class="pi"><b>Now</b><ul>'+[['Rebuilding creo.com.bd off WordPress','Nov'],['Property management dashboard','Dec'],['Open Family Tree','Nov'],['This site','Dec']].map(r=>'<li><span>'+r[0]+'</span><em>'+r[1]+'</em></li>').join('')+'</ul><small>updated Dec 2026</small></div>'},
  music:{t:'Spotify',app:1,cls:'sp',w:340,hh:live?400:236,flush:1,h:live?'<iframe class="emb" style="height:352px;margin:30px 0 0" src="'+SPOT+'" loading="lazy" allow="encrypted-media" title="My playlist on Spotify"></iframe>':'<div class="spw"><div class="spt"><div class="cv">'+pic('tower','playlist')+'</div><div class="mi2"><span class="k">Playlist</span><b>My Playlist</b><span class="by">Amer Habib</span></div></div><div class="bar2"><span style="width:38%"></span></div><div class="ctl2"><span class="eq2">'+Array.from({length:10},(_,i)=>'<i style="animation-delay:-'+(i*.15).toFixed(2)+'s"></i>').join('')+'</span><a class="pl" href="'+SPOTURL+'" title="Play on Spotify (opens in a new tab)" aria-label="Play on Spotify"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#000"/></svg></a></div><a class="op" href="'+SPOTURL+'">Open in Spotify ↗</a></div>'},
  videos:{t:'YouTube',app:1,cls:'yt',w:340,hh:430,flush:1,h:'<div class="ytw"><div class="yth"><span class="lg"><svg viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>YouTube</span><span class="m">My Playlist · '+videos.length+' videos</span></div><a class="big" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(videos[0].k,videos[0].t)+'<i class="pb"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></i></span><b>'+esc(videos[0].t)+'</b></a>'+videos.slice(1).map(v=>'<a class="sm" href="'+YT+'" title="Watch on YouTube (new tab)"><span class="th2">'+pic(v.k,v.t)+'</span><b>'+esc(v.t)+'</b></a>').join('')+'<a class="sub" href="'+YT+'">View channel</a></div>'},
  links:{t:'links.url',w:400,hh:660,h:'<div class="lt"><img class="av" src="assets/icons/logo.png" alt=""><h1>Amer Abdal Habib</h1><p class="m">architect · designer · entrepreneur</p><div class="soc">'+links.map(l=>'<a href="'+l[2]+'" title="'+l[0]+' — '+l[1]+'" aria-label="'+l[0]+'">'+l[4]+'</a>').join('')+'</div><div class="ltl">'+links.map(l=>'<a href="'+l[2]+'" title="Open '+l[0]+'"><i>'+l[4]+'</i><span>'+l[0]+'</span><span class="m">'+l[1]+'</span></a>').join('')+'<a href="#contact" data-mail title="Email Amer"><i>@</i><span>Email</span><span class="m" data-em></span></a><a href="#contact" data-open="contact" title="Open the contact form"><i>✆</i><span>Message me</span><span class="m">email or WhatsApp</span></a></div><div class="vc"><div class="qr" id="qr" aria-label="QR code with my contact card"></div><div><b>Save my contact</b><p class="m">Scan with your phone camera to add me to your contacts.</p><a class="go" id="vcf" download="Amer-Habib.vcf" title="Download contact card (.vcf)">Download .vcf</a></div></div></div>'},
  creo:{t:'creo/about.txt',h:'<h1>CREO</h1><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><p><a href="https://creo.com.bd">creo.com.bd ↗</a></p>'},
- contact:{t:'contact.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label>'+HCM+'<p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app with your message ready"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div></form></div>'},
+ contact:{t:'contactme.sh',w:440,hh:470,h:'<div id="cbox"><h1>Say hello</h1><p class="m">Pick how you\'d like to send it. Your message opens ready to go, you just press send.</p><form id="cf" class="cf" novalidate><label>Name<input name="n" required autocomplete="name" placeholder="Your name"></label><label><span>Subject <span style="opacity:.7">(optional)</span></span><input name="s" placeholder="Project, collaboration, hello…"></label><label>Message<textarea name="m" rows="5" required placeholder="What\'s on your mind?"></textarea></label>'+HCM+'<p class="err" id="cferr" role="alert"></p><div class="cfb"><button type="submit" class="send em" data-via="email" title="Opens your email app with your message ready"><b>✉</b>Send by email</button><button type="submit" class="send wa" data-via="wa" title="Opens WhatsApp with your message filled in"><b>✆</b>Send on WhatsApp</button></div></form></div>'},
  timer:{t:'timer',w:380,hh:440,h:''},
  map:{t:'amerhabib — mind map',h:'<div class="mapw"><svg id="mapsvg" role="img" aria-label="Mind map of the site"></svg></div>',w:820,hh:580,flush:1}
 };
@@ -638,7 +642,7 @@ W['cad-vvh-sec']={t:'section-A.svg',w:860,hh:580,flush:1,cad:{svg:cadSection,uni
 W['cad-vvh-sketch']={t:'sketch-01.jpg',w:760,hh:560,flush:1,cad:{svg:()=>pic('model','sketch1').replace('<svg ','<svg class="dwg img" '),unit:'px'}};
 W['3d-vvh']={t:'massing.glb',w:860,hh:600,flush:1,three:{sample:1}};
 W['mood-vvh']={t:'moodboard',w:760,hh:600,flush:1,mood:MOOD};
-W.books={t:'bookshelf',w:760,hh:480,flush:1,shelf:1};
+
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
 W.snake={t:'snake.exe',w:420,hh:470,flush:1,snake:1};
@@ -650,8 +654,7 @@ const T=D('amerhabib',[
  D('media',posts.filter(p=>p.g).flatMap(p=>p.g.map((k,i)=>({n:p.s.split('-').slice(0,2).join('-')+'-'+String(i+1).padStart(2,'0')+'.jpg',kind:'img',o:'photos-'+p.s,i,pic:[k,p.s+i]})))),
  D('creo',[{n:'about.txt',kind:'txt',o:'creo'}],{creo:1}),
  D('portfolio',[D('vertical-village-habitat',[{n:'plan-level-01.svg',kind:'cad',o:'cad-vvh-plan'},{n:'section-A.svg',kind:'cad',o:'cad-vvh-sec'},{n:'sketch-01.jpg',kind:'cad',o:'cad-vvh-sketch'},{n:'massing.glb',kind:'3d',o:'3d-vvh'},{n:'moodboard',kind:'mood',o:'mood-vvh'}])],{folio:1}),
- {n:'bookshelf',kind:'books',o:'books'},
- {n:'now.log',kind:'log',o:'now'},{n:'links.url',kind:'url',o:'links'},{n:'contact.sh',kind:'sh',o:'contact'},
+ {n:'now.log',kind:'log',o:'now'},{n:'links.url',kind:'url',o:'links'},{n:'contactme.sh',kind:'sh',o:'contact'},
  D('Trash',TRASH.map(t=>t.img?{n:t.n,kind:'img',o:'photos-trash',i:t.i,pic:[t.k,'trash'+t.i]}:{n:t.n,kind:'txt',o:'trash-'+t.id}),{trash:1})],{open:1});
 const walk=(n,path,par)=>{n.path=path;n.par=par;if(n.dir){n.id='dir-'+(path.length?path.join('-'):'home');n.c.forEach(c=>walk(c,path.concat(c.n.replace(/\./g,'-')),n))}};walk(T,[],null);
 const byId={};const index=n=>{if(n.dir)byId[n.id]=n;(n.c||[]).forEach(index)};index(T);
@@ -723,7 +726,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,
  if(it){selectIt(it);list=itemItems(it);if(fid)list=list.concat(['-'],viewItems(fid));else if(it.closest('#icons'))list=list.concat(['-'],arrangeItems())}
  else if(fid)list=viewItems(fid).concat(['-',{t:'Share this folder…',f:()=>shareOpen(fid)},{t:'Get info',f:()=>openInfo(fid)}]);
  else if(win){const id=win.dataset.id;list=[{t:'Share…',f:()=>shareOpen(id)},{t:'Copy link',f:()=>copyText(linkOf(id))},'-',{t:'Close window',f:()=>close(id)}]}
- else if(e.target.closest('.desk')&&!e.target.closest('.side'))list=arrangeItems().concat(['-']).concat([{t:'Search…',k:root.dataset.os==='mac'?'⌘K':'Ctrl K',f:()=>spotOn(true)},{t:root.dataset.theme==='dark'?'Light mode':'Dark mode',f:()=>setT(root.dataset.theme==='dark'?'light':'dark')},{t:root.classList.contains('side-off')?'Show menu':'Hide menu',f:()=>setSide(root.classList.contains('side-off'))},'-',{t:'Change wallpaper…',f:()=>openWin('wallpaper')},{t:'Open terminal',f:()=>openWin('terminal')},'-',{t:'About Amer',f:()=>openWin('about')}]);
+ else if(e.target.closest('.desk')&&!e.target.closest('.side'))list=arrangeItems().concat(['-']).concat([{t:'Search…',k:root.dataset.os==='mac'?'⌘K':'Ctrl K',f:()=>spotOn(true)},{t:root.dataset.theme==='dark'?'Light mode':'Dark mode',f:()=>setT(root.dataset.theme==='dark'?'light':'dark')},{t:root.classList.contains('side-off')?'Show folders':'Hide folders',f:()=>setSide(root.classList.contains('side-off'))},'-',{t:'Change wallpaper…',f:()=>openWin('wallpaper')},{t:'Open terminal',f:()=>openWin('terminal')},'-',{t:'About Amer',f:()=>openWin('about')}]);
  if(!list)return;e.preventDefault();ctxOpen(e.clientX,e.clientY,list)});
 
 // ---------- info + share ----------
@@ -811,7 +814,7 @@ const drag=el=>{const tb=el.classList.contains('note')?el:el.querySelector('.tb'
  tb.addEventListener('pointermove',e=>{if(on&&(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy))>3)el.dataset.moved=1},true);
  tb.addEventListener('pointerup',()=>{on=false;tb.style.cursor=''})};
 const tasksEl=document.getElementById('tasks');
-const drawDock=()=>{const ks=Object.keys(open);tasksEl.innerHTML=ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join('');dock.innerHTML=ks.length?ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'</button>').join(''):'';dock.style.display=ks.length?'':'none'};
+const drawDock=()=>{const ks=Object.keys(open);tasksEl.innerHTML=ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'" title="'+esc(open[k].t)+' — click to show/minimise, double-click or × to close"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'<i class="dx" data-dx="'+k+'" aria-label="Close '+esc(open[k].t)+'">×</i></button>').join('');dock.innerHTML=ks.length?ks.map(k=>'<button data-task="'+k+'" class="'+(k===top?'on':'')+(open[k].el.classList.contains('min')?' mn':'')+'" title="'+esc(open[k].t)+' — click to show/minimise, double-click or × to close"><span class="mi">'+icOf(k)+'</span>'+esc(open[k].t)+'<i class="dx" data-dx="'+k+'" aria-label="Close '+esc(open[k].t)+'">×</i></button>').join(''):'';dock.style.display=ks.length?'':'none'};
 const markOn=()=>treeEl.querySelectorAll('.nm').forEach(b=>b.classList.toggle('on',b.dataset.open===top));
 
 // ---------- mind map ----------
@@ -870,10 +873,11 @@ document.addEventListener('click',e=>{
  if(ic){if(coarse.matches)openIc(ic);return}
  const t=e.target.closest('[data-tog]');if(t){const d=byId[t.dataset.tog];d.open=!d.open;drawTree();return}
  const o=e.target.closest('[data-open]');if(o&&o.dataset.open){e.preventDefault();openWin(o.dataset.open,{i:o.dataset.i!=null?+o.dataset.i:null});return}
- const k=e.target.closest('[data-task]');if(k){const id=k.dataset.task;if(id===top&&!open[id].el.classList.contains('min'))minimize(id);else focus(id)}});
+ const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();close(dx.dataset.dx);return}
+ const k=e.target.closest('[data-task]');if(k&&e.detail>=2&&open[k.dataset.task]){close(k.dataset.task);return}if(k){const id=k.dataset.task;if(id===top&&!open[id].el.classList.contains('min'))minimize(id);else focus(id)}});
 document.addEventListener('input',e=>{const z=e.target.closest('[data-fsz]');if(z){const w=z.closest('.win'),fid=w.dataset.id;fvGet(fid).size=+z.value;w.querySelector('.fd').style.setProperty('--isz',z.value+'px');fvSave()}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-fsort]');if(s){const fid=s.closest('.win').dataset.id;finderAct(fid,st=>{st.sort=s.value;st.desc=s.value==='date'})}});
-document.addEventListener('dblclick',e=>{const ic=e.target.closest('.ic,.it');if(ic&&!coarse.matches)openIc(ic)});
+document.addEventListener('dblclick',e=>{const tk=e.target.closest('[data-task]');if(tk&&open[tk.dataset.task]){close(tk.dataset.task);return}const ic=e.target.closest('.ic,.it');if(ic&&!coarse.matches)openIc(ic)});
 document.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();spotOn(!spot.classList.contains('on'));return}
  if(spot.classList.contains('on')){if(e.key==='Escape')spotOn(false);return}
@@ -890,9 +894,9 @@ addEventListener('hashchange',fromHash);
 
 // theme
 const tog=document.getElementById('tog');
-const setT=m=>{root.dataset.theme=m;tog.textContent=m==='dark'?'☀':'☾';tog.title=m==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('ah-theme',m)}catch(_){}};
-let saved=null;try{saved=localStorage.getItem('ah-theme')}catch(_){}
-setT(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+const setT=(m,auto)=>{root.dataset.theme=m;tog.textContent=m==='dark'?'☀':'☾';tog.title=m==='dark'?'Light mode':'Dark mode';if(!auto)try{localStorage.setItem('ah-theme2',m)}catch(_){}};
+let saved=null;try{saved=localStorage.getItem('ah-theme2')}catch(_){}
+const mq=matchMedia('(prefers-color-scheme: dark)');if(saved)setT(saved);else setT(mq.matches?'dark':'light',1);mq.addEventListener&&mq.addEventListener('change',e=>{let s2=null;try{s2=localStorage.getItem('ah-theme2')}catch(_){}if(!s2)setT(e.matches?'dark':'light',1)});
 tog.addEventListener('click',()=>setT(root.dataset.theme==='dark'?'light':'dark'));
 
 
@@ -942,7 +946,7 @@ const setW=w=>{sideW=Math.max(180,Math.min(480,w));root.style.setProperty('--sw'
 const sbt=document.getElementById('sbt');
 const setSide=on=>{root.classList.toggle('side-off',!on);requestAnimationFrame(()=>{if(typeof layoutDesk==='function')layoutDesk()});if(!narrow())try{localStorage.setItem('ah-side',on?'1':'0')}catch(_){}};
 sbt.addEventListener('click',()=>setSide(true));
-document.getElementById('sbc').addEventListener('click',()=>setSide(false));document.getElementById('sbb').addEventListener('click',()=>setSide(false));
+document.getElementById('sbb').addEventListener('click',()=>setSide(false));
 const rz=document.getElementById('rz');let rzOn=false;
 rz.addEventListener('pointerdown',e=>{rzOn=true;rz.classList.add('on');rz.setPointerCapture(e.pointerId);e.preventDefault()});
 rz.addEventListener('pointermove',e=>{if(rzOn)setW(e.clientX-10)});
@@ -1006,10 +1010,10 @@ const tickClocks=()=>{const d=new Date(),lo=offMin(LTZ,d);
 const LOGO='<img src="assets/icons/logo.png" alt="">';
 const startB=document.getElementById('start'),menu=document.getElementById('menu');startB.innerHTML=LOGO;
 const MI=[['about','About Amer'],['contact','Contact'],['links','Links & contact card']];
-const APPM=[['terminal','Terminal','$'],['books','Bookshelf','▥'],['dir-portfolio','Portfolio','⌂'],['cal','Calendar','◫'],['pomo','Pomodoro','◷'],['sw','Stopwatch','⏱'],['wallpaper','Wallpaper','◩']];
+const APPM=[['terminal','Terminal','$'],['dir-portfolio','Portfolio','⌂'],['cal','Calendar','◫'],['pomo','Pomodoro','◷'],['sw','Stopwatch','⏱'],['wallpaper','Wallpaper','◩']];
 const openMenu=(anchor,kind)=>{const os=root.dataset.os;
  menu.innerHTML=kind==='clocks'?'<div class="m" style="padding:4px 8px">add a clock</div>'+hidden.map(k=>'<button data-ckadd="'+k+'" role="menuitem"><span>'+CITIES.find(c=>c[0]===k)[1]+'</span></button>').join(''):
-  '<div class="mh">'+LOGO+'<div><b>Amer Abdal Habib</b></div></div>'+MI.map(m=>'<button data-mopen="'+m[0]+'" role="menuitem"><span class="mi">'+icOf(m[0])+'</span><span>'+m[1]+'</span></button>').join('')+'<hr><div class="mhd">Apps</div>'+APPM.map(a=>'<button data-mact="'+a[0]+'" role="menuitem"><span class="mi">'+a[2]+'</span><span>'+a[1]+'</span></button>').join('')+'<hr>'+'<button data-mact="share" role="menuitem"><span class="mi">⇪</span><span>Share this site</span></button><hr><button data-mact="home" role="menuitem"><span>Go to amerhabib (home)</span></button><button data-mact="search" role="menuitem"><span>Search…</span><span class="k">'+(os==='mac'?'⌘K':'Ctrl K')+'</span></button><button data-mact="theme" role="menuitem"><span>'+(root.dataset.theme==='dark'?'Light mode':'Dark mode')+'</span></button><button data-mact="side" role="menuitem"><span>'+(root.classList.contains('side-off')?'Show menu':'Hide menu')+'</span></button>';
+  '<div class="mh">'+LOGO+'<div><b>Amer Abdal Habib</b></div></div>'+MI.map(m=>'<button data-mopen="'+m[0]+'" role="menuitem"><span class="mi">'+icOf(m[0])+'</span><span>'+m[1]+'</span></button>').join('')+'<hr><button data-mact="folders" role="menuitem"><span class="mi">'+FOLDER+'</span><span>Folders</span><span class="k">'+(root.classList.contains('side-off')?'':'✓')+'</span></button><button data-mact="mindmap" role="menuitem"><span class="mi">◉</span><span>Mind map</span></button><hr><div class="mhd">Apps</div>'+APPM.map(a=>'<button data-mact="'+a[0]+'" role="menuitem"><span class="mi">'+a[2]+'</span><span>'+a[1]+'</span></button>').join('')+'<hr>'+'<button data-mact="share" role="menuitem"><span class="mi">⇪</span><span>Share this site</span></button><hr><button data-mact="home" role="menuitem"><span>Go to amerhabib (home)</span></button><button data-mact="search" role="menuitem"><span>Search…</span><span class="k">'+(os==='mac'?'⌘K':'Ctrl K')+'</span></button><button data-mact="theme" role="menuitem"><span>'+(root.dataset.theme==='dark'?'Light mode':'Dark mode')+'</span></button>';
  menu.classList.add('on');const r=anchor.getBoundingClientRect(),mh=menu.offsetHeight;
  menu.style.left=Math.max(6,Math.min(r.left,innerWidth-menu.offsetWidth-6))+'px';
  menu.style.top=(os==='pc'&&kind!=='clocks'?r.top-mh-6:r.bottom+6)+'px';
@@ -1020,7 +1024,7 @@ ckEl.addEventListener('click',e=>{const x=e.target.closest('[data-ckx]');if(x){h
  const a=e.target.closest('#ckadd');if(a){e.stopPropagation();openMenu(a,'clocks')}});
 menu.addEventListener('click',e=>{e.stopPropagation();const cx=e.target.closest('[data-cx]');if(cx){closeMenu();CX[+cx.dataset.cx]();return}const o=e.target.closest('[data-mopen]'),a=e.target.closest('[data-mact]'),c=e.target.closest('[data-ckadd]');closeMenu();
  if(o)openWin(o.dataset.mopen);else if(c){hidden=hidden.filter(k=>k!==c.dataset.ckadd);saveCk();drawClocks()}
- else if(a){const v=a.dataset.mact;if(W[v]&&!['pomo','sw','cal'].includes(v))openWin(v);else if(v==='cal')setTimeout(()=>document.getElementById('clk').click(),0);else if(v==='pomo'||v==='sw'){TM.tab=v==='pomo'?'pomo':'sw';if(open.timer){renderTimer(open.timer.el);focus('timer')}else openWin('timer')}else if(v==='share')shareOpenRaw(BASE,'Amer Habib');else if(v==='home')openWin('dir-home');else if(v==='lang')document.getElementById('lang').click();else if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
+ else if(a){const v=a.dataset.mact;if(v==='folders'){setSide(root.classList.contains('side-off'));return}if(v==='mindmap'){openWin('map');return}if(W[v]&&!['pomo','sw','cal'].includes(v))openWin(v);else if(v==='cal')setTimeout(()=>document.getElementById('clk').click(),0);else if(v==='pomo'||v==='sw'){TM.tab=v==='pomo'?'pomo':'sw';if(open.timer){renderTimer(open.timer.el);focus('timer')}else openWin('timer')}else if(v==='share')shareOpenRaw(BASE,'Amer Habib');else if(v==='home')openWin('dir-home');else if(v==='lang')document.getElementById('lang').click();else if(v==='search')spotOn(true);else if(v==='theme')setT(root.dataset.theme==='dark'?'light':'dark');else setSide(root.classList.contains('side-off'))}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,#start,#ckadd,[data-fmore]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){closeMenu();e.stopPropagation()}},true);
 drawClocks();setInterval(tickClocks,1000);
@@ -1315,7 +1319,7 @@ const renderSnake=el=>{const bd=el.querySelector('.bd');bd.innerHTML='<div class
 
 
 let sideSaved=null;try{sideSaved=localStorage.getItem('ah-side')}catch(_){}
-setSide(narrow()?false:sideSaved!=='0');
+setSide(!narrow()&&sideSaved==='1');
 drawTree();drawDock();
 if(!narrow()&&innerWidth>1100){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash('')}
 fromHash();
