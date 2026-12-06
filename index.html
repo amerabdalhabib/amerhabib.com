@@ -71,12 +71,13 @@ svg{display:block}
 .snapv{position:absolute;z-index:9;pointer-events:none;border-radius:12px;background:color-mix(in srgb,var(--fb) 18%,transparent);border:2px solid var(--fb);opacity:0;transition:all .12s}
 .snapv.on{opacity:1}
 .wpl{position:absolute;inset:0;z-index:0;pointer-events:none}
+.star{font-style:normal;color:var(--acc);margin-right:6px}
 .wname{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink);user-select:none}
 .wname pre{margin:0;font:700 clamp(7px,1.05vw,15px)/1.02 "JetBrains Mono",ui-monospace,monospace;opacity:.075;letter-spacing:0}
 .wname span{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);opacity:.6}
 html.os-mob .wname{top:48.5%;transform:none;gap:6px}html.os-mob .wname pre{font-size:clamp(5px,1.9vw,10px);opacity:.1}html.os-mob .wname span{font-size:9px;letter-spacing:.1em}
 .welc{display:flex;flex-direction:column;gap:12px}.welc .hd{display:flex;gap:14px;align-items:center}.welc img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;box-shadow:0 0 0 1px var(--line)}
-.welc h1{font-size:17px;margin:0}.welc p{margin:0}.welc .go{margin:0 6px 6px 0}
+.welc h1{font-size:17px;margin:0}.wpj b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500}.wpj ul{list-style:none;margin:6px 0 0;padding:0}.wpj li button{display:grid;grid-template-columns:12px auto;column-gap:8px;width:100%;text-align:left;padding:5px 6px;margin:0 -6px;border-radius:6px}.wpj li button:hover{background:var(--hl)}.wpj small{grid-column:2;color:var(--dim);font-size:11.5px;line-height:1.4}.wpj .ps{width:8px;height:8px;border-radius:50%;margin-top:6px;background:#9aa1a8}.wpj .ps.live{background:#28c840}.wpj .ps.building{background:#febc2e}.welc p{margin:0}.welc .go{margin:0 6px 6px 0}
 html.wp-grid .desk{background:light-dark(#eef3f8,#0e1620) linear-gradient(light-dark(rgba(40,110,200,.10),rgba(90,160,240,.08)) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,light-dark(rgba(40,110,200,.10),rgba(90,160,240,.08)) 1px,transparent 1px) 0 0/24px 24px}
 html.wp-dusk .desk{background:linear-gradient(170deg,light-dark(#f3c6a5,#1d1b33),light-dark(#e8a0a8,#3a2340) 55%,light-dark(#b9a6d6,#0d0e14))}
 html.wp-skyline .desk{background:linear-gradient(180deg,light-dark(#dfe7ee,#121820),light-dark(#f2efe8,#1d2129))}
@@ -599,7 +600,7 @@ let posts=[
 ];
 const cleanWP=h=>String(h||'').replace(/<a\b[^>]*href=["']https?:\/\/(?:www\.)?amerhabib\.com([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi,(m,path,inner)=>{const slug=(path.split('?')[0].split('/').filter(Boolean).pop()||'');return(window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===slug))?'<a href="#post-'+slug+'" data-open="post-'+slug+'">'+inner+'</a>':inner}).replace(/https?:\/\/(?:www\.)?amerhabib\.com\/wp-content\/[^"' )]+/gi,'');
 const decodeH=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
-if(window.IMPORTED&&IMPORTED.posts&&IMPORTED.posts.length)posts=IMPORTED.posts.map(p=>({s:p.slug,t:decodeH(p.title),d:p.date,k:p.cover||'model',noCover:!p.cover,b:cleanWP(p.html),ex:decodeH(p.excerpt||''),g:p.images&&p.images.length>1?p.images:undefined,link:p.link,real:1,tags:p.tags||[]}));
+if(window.IMPORTED&&IMPORTED.posts&&IMPORTED.posts.length)posts=IMPORTED.posts.map(p=>({s:p.slug,t:decodeH(p.title),d:p.date,k:p.cover||'model',noCover:!p.cover,b:cleanWP(p.html),ex:decodeH(p.excerpt||''),g:p.images&&p.images.length>1?p.images:undefined,link:p.link,real:1,tags:p.tags||[],f:!!p.featured}));
 const SD=window.SITE||{};
 const projects=SD.projects&&SD.projects.length?SD.projects:[
  {id:'proj-amer-news',n:'amer.news',st:'live',t:'AmerNews',sub:'news.amerhabib.com',b:'<p>A personal news aggregator with a wire-desk look. Cloudflare Worker API, ⌘K command palette with live search, multi-select filters, swipe-to-remove bookmarks.</p>'},
@@ -699,11 +700,11 @@ const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length)return null;const
   return D(ps,kids)})};
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
-W.welcome={t:'welcome.txt',w:400,hh:330,h:'<div class="welc"><div class="hd"><img src="media/about/amer-habib.jpg" alt="Amer Habib"><div><h1>Hi, I\'m Amer.</h1><p class="m">'+esc(SD.tagline||'architect · designer · entrepreneur')+' · Dhaka</p></div></div><p>I founded <a href="https://creo.com.bd/" target="_blank" rel="noopener">CREO</a> in 2014 and build my own software on the side. This site works like a computer: open the folders, read the blog, play with the terminal.</p><p><button class="go" data-open="about">about me</button><button class="go" data-open="dir-projects">projects</button><button class="go" data-open="dir-blog">blog</button><button class="go" data-open="contact">say hello</button></p></div>'};
+W.welcome={t:'welcome.txt',w:420,hh:545,h:'<div class="welc"><div class="hd"><img src="media/about/amer-habib.jpg" alt="Amer Habib"><div><h1>Hi, I\'m Amer.</h1><p class="m">'+esc(SD.tagline||'architect · designer · entrepreneur')+' · Dhaka</p></div></div><p>I founded <a href="https://creo.com.bd/" target="_blank" rel="noopener">CREO</a> in 2014 and build my own software on the side. This site works like a computer: open the folders, read the blog, play with the terminal.</p>'+(()=>{const L=projects.filter(p=>p.st==='live'||p.st==='building').slice(0,4);return L.length?'<div class="wpj"><b>Working on</b><ul>'+L.map(p=>'<li><button data-open="'+p.id+'"><i class="ps '+esc(p.st)+'"></i><span>'+esc(p.t)+'</span><small>'+esc(p.sum||p.sub||'')+'</small></button></li>').join('')+'</ul></div>':''})()+'<p><button class="go" data-open="about">about me</button><button class="go" data-open="dir-projects">projects</button><button class="go" data-open="dir-blog">blog</button><button class="go" data-open="contact">say hello</button></p></div>'};
 W.snake={t:'snake.exe',w:420,hh:470,flush:1,snake:1};
 const T=D('amerhabib',[
  {n:'aboutme.txt',kind:'txt',o:'about'},
- D('blog',posts.map(p=>({n:p.s+'.md',kind:'post',o:'post-'+p.s,pic:[p.k,p.s],sub:p.d.slice(0,4)})),{open:1}),
+ D('blog',posts.map(p=>({n:p.s+'.md',kind:'post',o:'post-'+p.s,pic:[p.k,p.s],sub:p.d.slice(0,4),feat:p.f})),{open:1}),
  D('projects',projects.map(p=>({n:p.n,kind:'app',o:p.id,sub:p.st}))),
  D('media',MEDIA.map((x,i)=>({n:mediaName(x),kind:'img',o:'photos-all',i,pic:[x.k,'m'+i],tags:x.tags,src:x.t,d:x.d}))),
  D('creo',[{n:'about.txt',kind:'txt',o:'creo'}],{creo:1}),
@@ -740,6 +741,7 @@ Object.values(byId).forEach(d=>{W[d.id]={t:d===T?'amerhabib':d.n,dir:d,flush:1,w
 const hasPosts=d=>d.c.some(c=>c.kind==='post');
 const sorted=(d,st)=>{const k=st.sort,arr=d.c.slice();arr.forEach(meta);
  arr.sort((a,b)=>{const A=a.m,B=b.m;let r;
+  if(k==='date'&&!a.feat!==!b.feat)return a.feat?-1:1; // featured posts stay on top
   if(k==='date'||k==='size'){const x=A[k],y=B[k];if(!x&&x!==0)return 1;if(!y&&y!==0)return -1;r=x<y?-1:x>y?1:0}
   else r=String(A[k==='name'?'label':'kind']).localeCompare(String(B[k==='name'?'label':'kind']),undefined,{numeric:true});
   return st.desc?-r:r});return arr};
@@ -757,8 +759,8 @@ const renderFinder=id=>{const w=open[id];if(!w)return;const d=W[id].dir,st=fvGet
  let body;
  if(st.view==='icons')body='<div class="grid">'+items.map(icon).join('')+'</div>';
  else if(st.view==='list')body='<div class="lst" style="--gc:'+gc+'" role="table"><div class="lh" role="row">'+[['name','Name']].concat(cols).map(c=>'<button data-fsortby="'+c[0]+'" class="'+(st.sort===c[0]?'on':'')+'">'+c[1]+(st.sort===c[0]?(st.desc?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
-  items.map(n=>{const m=n.m;return'<button class="row it'+(n.pic?' hasth':'')+'"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n">'+(n.pic?'<span class="lth">'+pic(n.pic[0],n.pic[1])+'</span>':'<span class="mi">'+mini(n)+'</span>')+'<span><b>'+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
- else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+' title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
+  items.map(n=>{const m=n.m;return'<button class="row it'+(n.pic?' hasth':'')+'"'+di(n)+' role="row" title="'+esc(tip(n))+'"><span class="n">'+(n.pic?'<span class="lth">'+pic(n.pic[0],n.pic[1])+'</span>':'<span class="mi">'+mini(n)+'</span>')+'<span><b>'+(n.feat?'<i class="star" title="Featured">★</i>':'')+esc(m.label)+'</b>'+(ex&&m.ex?'<small>'+esc(m.ex)+'</small>':'')+'</span></span>'+cols.map(c=>'<span class="c">'+esc(c[0]==='date'?(m.date||'—'):c[0]==='size'?m.sizeL:m.kind)+'</span>').join('')+'</button>'}).join('')+'</div>';
+ else body='<div class="cmp">'+items.map(n=>'<button class="row it"'+di(n)+' title="'+esc(tip(n))+'"><span class="n"><span class="mi">'+mini(n)+'</span><span><b>'+(n.feat?'<i class="star" title="Featured">★</i>':'')+esc(n.m.label)+'</b></span></span><span class="c">'+esc(st.sort==='size'?n.m.sizeL:st.sort==='kind'?n.m.kind:(n.m.date||''))+'</span></button>').join('')+'</div>';
  bd.innerHTML='<div class="fd" style="--isz:'+st.size+'px"><div class="fbar"><div class="path">'+crumbs.map((c,i)=>'<button data-open="'+c.id+'">'+(i?'':'⌂ ')+esc(c===T?'amerhabib':c.n)+'</button>').join('<span>›</span>')+'</div><div class="ftools">'+
   '<span class="seg" role="group" aria-label="View">'+[['icons','▦','Icons'],['list','☰','List'],['compact','≡','Text']].map(v=>'<button data-fv="'+v[0]+'" aria-pressed="'+(st.view===v[0])+'" title="'+v[2]+'" aria-label="'+v[2]+' view">'+v[1]+'</button>').join('')+'</span>'+
   (st.view==='icons'?'<label class="zs" title="Icon and photo size"><span>▫</span><input type="range" min="40" max="200" step="4" value="'+st.size+'" data-fsz aria-label="Icon size"><span>◻</span></label>':'')+'<select data-fsort aria-label="Sort by">'+SORTS.map(o=>'<option value="'+o[0]+'"'+(st.sort===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
@@ -1419,7 +1421,7 @@ if(!narrow()&&innerWidth>1100){layoutApps(false);['videos','music'].forEach(k=>{
 fromHash();
 // first visit: a short hello (not when arriving on a deep link)
 {let seen=1;try{seen=localStorage.getItem('ah-welcome');if(!seen)localStorage.setItem('ah-welcome',1)}catch(_){}
- if(!seen&&!location.hash){const dr=desk.getBoundingClientRect();openWin('welcome',{x:Math.max(12,(dr.width-W.welcome.w)/2),y:Math.max(12,dr.height*.16)})}}
+ if(!seen&&!location.hash){const dr=desk.getBoundingClientRect();openWin('welcome',{x:Math.max(12,(dr.width-W.welcome.w)/2),y:Math.max(12,Math.min(dr.height*.14,dr.height-W.welcome.hh-12))})}}
 }
 </script>
 </body>

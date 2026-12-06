@@ -16,12 +16,12 @@ builds the content files here, and pushes. Notion is never connected to GitHub: 
 | About | page `42deec2cf1d3810087b2ee163033347b` | |
 | CREO | page `42deec2cf1d3817e8534ed223cde9c9e` | |
 
-Only rows with **Published** ticked reach the site.
+Only rows with **Published** ticked reach the site. Posts with **Featured** ticked are pinned to the top of the blog.
 
 ## Steps (same for a manual or scheduled run)
 
 1. **Read rows** with SQL (one query per data source):
-   - Posts: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, "Last edited" AS le`
+   - Posts: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, "Last edited" AS le`
    - Projects: `url, Name, Published, Status, Slug, Link, Subdomain, Summary, "Order", "Last edited" AS le`
    - Links / Now / Settings / Portfolio: all columns.
 2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, projects, links, now, settings, portfolio`

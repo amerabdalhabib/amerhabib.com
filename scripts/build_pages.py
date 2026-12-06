@@ -111,7 +111,7 @@ h1{font-size:clamp(20px,4vw,26px);line-height:1.3;margin:0 0 8px}
 .list ul{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--line)}.list li:first-child{border-top:0}
 .list li a{display:flex;gap:14px;align-items:center;padding:12px 0;color:inherit;text-decoration:none}.list li a:hover b{color:var(--acc)}
 .list .th{flex:none;width:72px;height:54px;border-radius:6px;object-fit:cover;background:var(--line)}
-.list b{display:block;font-weight:600}.list small{color:var(--dim)}
+.list b{display:block;font-weight:600}.star{font-style:normal;color:var(--acc)}.list small{color:var(--dim)}
 footer{text-align:center;color:var(--dim);font-size:12px;margin:-36px 0 40px}
 '''
 
@@ -211,8 +211,8 @@ def main():
     lis = ''.join(
         f'<li><a href="/blog/{p["slug"]}/">'
         + (f'<img class="th" loading="lazy" src="/{esc(p["cover"])}" alt="">' if p.get('cover') else '<span class="th"></span>')
-        + f'<span><b>{esc(t)}</b><small>{fmt_date(p["date"])}{" · " + esc(", ".join(p.get("tags") or [])) if p.get("tags") else ""}</small></span></a></li>'
-        for p, t, d, o, b in items)
+        + f'<span><b>{"<i class=star>★</i> " if p.get("featured") else ""}{esc(t)}</b><small>{fmt_date(p["date"])}{" · " + esc(", ".join(p.get("tags") or [])) if p.get("tags") else ""}</small></span></a></li>'
+        for p, t, d, o, b in sorted(items, key=lambda x: not x[0].get('featured')))
     with open(os.path.join(bdir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(f'Blog | {NAME}', f'Writing on architecture, design, travel and life by {NAME}.', '/blog/', None,
                      f'<div class="list"><h1>Blog</h1><div class="meta">{len(items)} posts · <a class="desk" href="/#dir-blog">open on the desktop ↗</a></div><ul>{lis}</ul></div>'))

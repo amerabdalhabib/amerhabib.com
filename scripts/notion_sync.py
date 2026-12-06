@@ -256,7 +256,8 @@ def build(dump):
             pass
         excerpt = (r.get('Excerpt') or '').strip() or plain(h)
         posts.append({'slug': slug, 'title': title, 'date': date + 'T00:00:00', 'link': '', 'excerpt': excerpt,
-                      'cover': cover or None, 'images': images, 'html': h, 'tags': tags_of(r.get('Tags'))})
+                      'cover': cover or None, 'images': images, 'html': h, 'tags': tags_of(r.get('Tags')),
+                      'featured': yes(r.get('Featured'))})
 
     # ---------- simple pages ----------
     def page_html(key, sub):
