@@ -73,6 +73,7 @@ svg{display:block}
 .snapv.on{opacity:1}
 .wpl{position:absolute;inset:0;z-index:0;pointer-events:none}
 .star{font-style:normal;color:var(--acc);margin-right:6px}
+.cv h3{font-size:13px;margin:20px 0 6px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:500}.cvt{border-collapse:collapse;width:100%}.cvt td{padding:5px 0;vertical-align:top;border-top:1px solid var(--line)}.cvt td.m{text-align:right;white-space:nowrap;padding-left:14px}.tl2{color:var(--acc);font-weight:600;text-align:left}
 .wk .wkc{width:100%;max-height:300px;object-fit:cover;border-radius:10px;margin:0 0 14px;cursor:default}.wk h1{font-size:19px;margin:0 0 4px}.wkm{border-collapse:collapse;margin:12px 0 4px;font-size:12px}.wkm th{text-align:left;color:var(--dim);font-weight:400;padding:2px 16px 2px 0;vertical-align:top;white-space:nowrap}.wkm td{padding:2px 0}
 .wkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.wkg button{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--hl)}.wkg img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;cursor:pointer}
 .wname{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink);user-select:none}
@@ -699,6 +700,7 @@ W['3d-vvh']={t:'massing.glb',w:860,hh:600,flush:1,three:{sample:1}};
 W['mood-vvh']={t:'moodboard',w:760,hh:600,flush:1,mood:MOOD};
 
 // ---------- portfolio from Notion (content/site.js); falls back to the sample ----------
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]:(d||'')};
 const WORKS=SD.works||[];
 const workWin=(w,list,kids)=>{const ims=list.filter(x=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(x.src)),cov=w.cover||(ims.find(x=>x.type!=='Moodboard')||ims[0]||{}).src,
   row=(k,v)=>v?'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>':'',gal=kids.filter(k=>k.kind==='cad'&&W[k.o]&&W[k.o].cad&&!W[k.o].cad.pdf).map(k=>'<button data-open="'+k.o+'" title="'+esc(k.n)+'"><img loading="lazy" src="'+esc(W[k.o].cad.src)+'" alt="'+esc(k.n.replace(/\.[a-z0-9]+$/i,''))+'"></button>').join('');
@@ -715,10 +717,20 @@ const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length&&!WORKS.length)re
   return D(ps,kids)})};
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
+if(SD.cv){const C=SD.cv,sec=(h,rows)=>rows&&rows.length?'<h3>'+h+'</h3><table class="cvt">'+rows.join('')+'</table>':'',r=(a,b,y)=>'<tr><td>'+a+'</td><td class="m">'+esc(y||'')+'</td></tr>',
+  bp=sl=>posts.find(p=>p.s===sl);
+ W.cv={t:'cv.txt',w:600,hh:600,h:'<div class="post cv"><h1>Amer Abdal Habib</h1><p class="m">'+esc(C.summary||'')+'</p>'+
+  sec('Experience',(C.experience||[]).map(x=>r('<b>'+esc(x[0])+'</b><br><span class="m">'+esc(x[1])+'</span>','',x[2])))+
+  sec('Education',(C.education||[]).map(x=>r('<b>'+esc(x[0])+'</b><br><span class="m">'+esc(x[1])+'</span>','',x[2])))+
+  sec('Selected work',WORKS.map(w=>r('<button class="tl2" data-open="work-'+esc(w.slug)+'">'+esc(w.name)+'</button><br><span class="m">'+esc([w.kind,w.location].filter(Boolean).join(' · '))+'</span>','',w.year)))+
+  sec('Software',projects.map(p=>r('<button class="tl2" data-open="'+esc(p.id)+'">'+esc(p.t)+'</button><br><span class="m">'+esc(p.sum||'')+'</span>','',p.st)))+
+  sec('Writing &amp; talks',(C.writing||[]).map(bp).filter(Boolean).map(p=>r('<button class="tl2" data-open="post-'+esc(p.s)+'">'+esc(p.t)+'</button>','',fmtD(p.d))))+
+  '<p class="m" style="margin-top:16px"><a href="/cv/" target="_blank" rel="noopener">printable version ↗</a> · <button class="go" data-open="contact">get in touch</button></p></div>'}}
 W.welcome={t:'welcome.txt',w:420,hh:545,h:'<div class="welc"><div class="hd"><img src="media/about/amer-habib.jpg" alt="Amer Habib"><div><h1>Hi, I\'m Amer.</h1><p class="m">'+esc(SD.tagline||'architect · designer · entrepreneur')+' · Dhaka</p></div></div><p>I founded <a href="https://creo.com.bd/" target="_blank" rel="noopener">CREO</a> in 2014 and build my own software on the side. This site works like a computer: open the folders, read the blog, play with the terminal.</p>'+(()=>{const L=projects.filter(p=>p.st==='live'||p.st==='building').slice(0,4);return L.length?'<div class="wpj"><b>Working on</b><ul>'+L.map(p=>'<li><button data-open="'+p.id+'"><i class="ps '+esc(p.st)+'"></i><span>'+esc(p.t)+'</span><small>'+esc(p.sum||p.sub||'')+'</small></button></li>').join('')+'</ul></div>':''})()+'<p><button class="go" data-open="about">about me</button><button class="go" data-open="dir-projects">projects</button><button class="go" data-open="dir-blog">blog</button><button class="go" data-open="contact">say hello</button></p></div>'};
 W.snake={t:'snake.exe',w:420,hh:470,flush:1,snake:1};
 const T=D('amerhabib',[
  {n:'aboutme.txt',kind:'txt',o:'about'},
+ ...(W.cv?[{n:'cv.txt',kind:'txt',o:'cv'}]:[]),
  D('blog',posts.map(p=>({n:p.s+'.md',kind:'post',o:'post-'+p.s,pic:[p.k,p.s],sub:p.d.slice(0,4),feat:p.f})),{open:1}),
  D('projects',projects.map(p=>({n:p.n,kind:'app',o:p.id,sub:p.st}))),
  D('media',MEDIA.map((x,i)=>({n:mediaName(x),kind:'img',o:'photos-all',i,pic:[x.k,'m'+i],tags:x.tags,src:x.t,d:x.d}))),
@@ -731,7 +743,6 @@ const byId={};const index=n=>{if(n.dir)byId[n.id]=n;(n.c||[]).forEach(index)};in
 // ---------- metadata ----------
 const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim();
 const fmtB=b=>b<1024?b+' B':(b/1024).toFixed(1)+' KB';
-const fmtD=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]:(d||'')};
 const KINDS={cad:'Drawing','3d':'3D model',mood:'Moodboard',books:'App',term:'App',post:'Blog post',img:'JPEG image',app:'Project',txt:'Text document',log:'Log file',sh:'Shell script',url:'Web links',music:'Spotify playlist',video:'YouTube playlist'};
 const meta=n=>{if(n.m)return n.m;let m;
  if(n.dir){n.c.forEach(meta);const ds=n.c.map(c=>c.m.date).filter(Boolean).sort();m={label:n.n,date:ds[ds.length-1]||'',size:n.c.length,sizeL:n.c.length+' item'+(n.c.length===1?'':'s'),kind:'Folder',ex:''}}
@@ -813,7 +824,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,
 
 // ---------- info + share ----------
 const BASE=/amerhabib\.com$|github\.io$|^localhost$/.test(location.hostname)?location.origin+location.pathname:'https://amerhabib.com/';
-const linkOf=id=>{id=id.split('#')[0];const m=/^post-(.+)$/.exec(id),w=/^work-(.+)$/.exec(id),root=BASE.replace(/[^/]*$/,'');return m&&window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===m[1])?root+'blog/'+m[1]+'/':w&&WORKS.some(x=>x.slug===w[1])?root+'work/'+w[1]+'/':BASE+'#'+id};
+const linkOf=id=>{id=id.split('#')[0];const m=/^post-(.+)$/.exec(id),w=/^work-(.+)$/.exec(id),root=BASE.replace(/[^/]*$/,'');return m&&window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===m[1])?root+'blog/'+m[1]+'/':w&&WORKS.some(x=>x.slug===w[1])?root+'work/'+w[1]+'/':id==='cv'&&SD.cv?root+'cv/':BASE+'#'+id};
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>shareOpenRaw(t))}catch(_){shareOpenRaw(t)}};
 const toast=msg=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:16px;font-size:12px;z-index:9800';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)};
 const openInfo=k=>{const n=nodeFor(k);if(!n)return;const m=meta(n),id='info-'+k.replace(/#/g,'-');
@@ -845,7 +856,7 @@ const desk=document.getElementById('desk'),dock=document.getElementById('dock');
 const open={};let z=10,cnt=0,top=null;
 const root=document.documentElement,narrow=()=>root.classList.contains('os-mob');
 const setHash=id=>{try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(_){}};
-const icOf=id=>W[id]&&W[id].cad?GL.cad:W[id]&&W[id].three?GL['3d']:W[id]&&W[id].mood?GL.mood:id==='books'?GL.books:id==='terminal'?GL.term:W[id].dir?FOLDER:GL[id.startsWith('post-')?'md':id.startsWith('photos-')?'txt':id.startsWith('proj-')?'app':({about:'txt',now:'log',music:'music',videos:'video',links:'url',contact:'sh',creo:'txt',map:'url'})[id]]||GL.txt;
+const icOf=id=>W[id]&&W[id].cad?GL.cad:W[id]&&W[id].three?GL['3d']:W[id]&&W[id].mood?GL.mood:id==='books'?GL.books:id==='terminal'?GL.term:W[id].dir?FOLDER:GL[id.startsWith('post-')?'md':id.startsWith('photos-')?'txt':id.startsWith('proj-')?'app':({about:'txt',cv:'txt',now:'log',music:'music',videos:'video',links:'url',contact:'sh',creo:'txt',map:'url'})[id]]||GL.txt;
 const focus=id=>{const w=open[id];if(!w)return;setTimeout(()=>{const ti=w.el.querySelector('.term input');if(ti&&document.activeElement!==ti)ti.focus({preventScroll:true})},0);w.el.classList.remove('min');w.el.style.zIndex=++z;top=id;
  for(const k in open)open[k].el.classList.toggle('top',k===id);drawDock();markOn();setHash(id)};
 const refocus=()=>{top=Object.keys(open).filter(k=>!open[k].el.classList.contains('min')).sort((a,b)=>open[b].el.style.zIndex-open[a].el.style.zIndex)[0]||null;
@@ -1290,7 +1301,7 @@ const nodePath=n=>{const a=[];let p=n;while(p&&p!==T){a.unshift(p.n);p=p.par}ret
 const resolve=(arg,cwd)=>{if(!arg||arg==='~')return T;let n=arg.startsWith('~')?T:cwd;const parts=arg.replace(/^~\/?/,'').split('/').filter(Boolean);
  for(const p of parts){if(p==='.')continue;if(p==='..'){n=n.par||T;continue}if(!n.dir)return null;const c=n.c.find(x=>x.n.toLowerCase()===p.toLowerCase()||(x.n+'/').toLowerCase()===p.toLowerCase());if(!c)return null;n=c}return n};
 const NEOFETCH=()=>{const os=root.dataset.os==='pc'?'Windows-ish':root.dataset.os==='mob'?'Pocket':'macOS-ish';return['<span class="g">       ▄▀█ █▀▄▀█</span>   <b>'+esc(EM)+'</b>','<span class="g">       █▀█ █ ▀ █</span>   ─────────────────────','<span class="g">      ▄▄▄▄▄▄▄▄▄▄</span>   <b>OS</b>: amerhabib OS ('+os+')','<span class="r">      █  ▄▄▄▄  █</span>   <b>Shell</b>: zsh-lite 1.0','<span class="y">      █  █  █  █</span>   <b>Uptime</b>: '+Math.round(performance.now()/60000)+' min','<span class="b">      █▄▄█▄▄█▄▄█</span>   <b>Resolution</b>: '+innerWidth+'×'+innerHeight,'                      <b>Theme</b>: '+root.dataset.theme+' · <b>Status</b>: '+esc(STATUS.text)].join('\n')};
-const HELP=[['help','this list'],['blog [n]','latest posts (★ = featured)'],['work','architecture case studies'],['projects','what I\'m building'],['now','what I\'m doing this month'],['search <words>','find posts, projects, work'],['links','where to find me'],['contact','send me a message'],['ls [-a] [path]','list files'],['cd <path>','change folder (.., ~)'],['pwd','where am I'],['cat <file>','print a text file'],['open <path>','open a file or folder in a window'],['whoami','about me (also: whois amer)'],['status','what I\'m up to'],['date','date and time'],['weather','local weather'],['theme dark|light','switch theme'],['wallpaper','pick a wallpaper'],['neofetch','system info'],['clear','clear the screen'],['history','past commands'],['exit','close the terminal']];
+const HELP=[['help','this list'],['blog [n]','latest posts (★ = featured)'],['work','architecture case studies'],['projects','what I\'m building'],['now','what I\'m doing this month'],['search <words>','find posts, projects, work'],['links','where to find me'],['cv','my résumé'],['contact','send me a message'],['ls [-a] [path]','list files'],['cd <path>','change folder (.., ~)'],['pwd','where am I'],['cat <file>','print a text file'],['open <path>','open a file or folder in a window'],['whoami','about me (also: whois amer)'],['status','what I\'m up to'],['date','date and time'],['weather','local weather'],['theme dark|light','switch theme'],['wallpaper','pick a wallpaper'],['neofetch','system info'],['clear','clear the screen'],['history','past commands'],['exit','close the terminal']];
 const lnk=h=>'<button class="tl" data-open="'+esc(h.id)+'">'+esc(h.t)+'</button>';
 const find=q=>{const ws=q.toLowerCase().split(/\s+/).filter(Boolean),out=[];if(!ws.length)return out;
  const add=(id,t,body,kind)=>{const T=t.toLowerCase(),B=(body||'').toLowerCase();if(ws.every(w=>T.includes(w)||B.includes(w)))out.push({id,t:t+'  ('+kind+')',exact:T===q.toLowerCase(),score:ws.filter(w=>T.includes(w)).length})};
@@ -1315,6 +1326,7 @@ const runCmd=(el,line)=>{const [cmd,...args]=line.trim().split(/\s+/),a=args.joi
   case'projects':out(projects.map(p=>'<span class="dot '+(p.st==='live'?'available':p.st==='building'?'busy':'away')+'"></span>'+lnk({id:p.id,t:p.t})+' <span class="m">· '+esc(p.st)+(p.sub?' · '+esc(p.sub):'')+'</span>').join('\n'));break;
   case'now':out((SD.now||[]).map(r=>'<span class="m">'+esc(String(r[1]).padEnd(5))+'</span>'+esc(r[0])).join('\n')||'nothing logged right now');break;
   case'links':case'social':out((SD.links||[]).map(l=>esc(String(l[0]).padEnd(13))+'<a href="'+esc(l[2])+'" target="_blank" rel="noopener">'+esc(l[1])+'</a>').join('\n'));break;
+  case'cv':case'resume':if(W.cv){openWin('cv');out('<span class="m">opened cv.txt</span>')}else out('cv: not found');break;
   case'contact':case'mail':openWin('contact');out('<span class="m">opened contactme.sh</span>');break;
   case'search':case'grep':case'find':{if(!a){out('usage: search &lt;words&gt;');break}const hits=find(a);out(hits.length?hits.slice(0,12).map(lnk).join('\n')+(hits.length>12?'\n<span class="m">…and '+(hits.length-12)+' more</span>':''):'no matches for “'+esc(a)+'”');break}
   case'whois':out(/amer|habib|^$/i.test(a)?'Amer Abdal Habib — architect, designer, entrepreneur in Dhaka.\nB.Arch North South University · MS.Arch Pratt Institute (2017) · trained at Studio Mumbai.\nFounded CREO in 2014. '+lnk({id:'about',t:'more in aboutme.txt'}):'whois: no record for '+esc(a));break;

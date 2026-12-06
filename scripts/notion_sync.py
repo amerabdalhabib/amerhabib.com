@@ -353,6 +353,7 @@ def build(dump):
         'em': enc(st['contact email']) if st.get('contact email') else None,
         'wa': enc(st['whatsapp']) if st.get('whatsapp') else None,
         'links': links, 'projects': projects, 'now': now, 'about': about, 'creo': creo, 'portfolio': folio, 'works': works,
+        'cv': old_site.get('cv'),  # edited in content/site.js, kept across syncs
     }
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
     old_blog['posts'] = posts

@@ -18,6 +18,7 @@ blog/<slug>/index.html     readable page per post, with link previews           
 blog/index.html            list of posts                                                       (generated)
 work/<slug>/index.html     case-study page per project                                         (generated)
 work/index.html            list of case studies                                                (generated)
+cv/index.html              printable CV                                                        (generated)
 sitemap.xml, feed.xml, robots.txt                                                              (generated)
 
 assets/icons/              logo, favicons, touch icon, CREO icon
@@ -44,6 +45,9 @@ Everything lives in the Notion page **amerhabib.com — site**:
 | Works | a `case-study.txt` in each portfolio folder and `/work/` |
 | Portfolio | the drawings, photos, 3D models and moodboards in each portfolio folder |
 | Links, Now, Settings | links.url, the now.log sticky note, status / tagline / Spotify / YouTube |
+
+The CV's experience, education and writing list live in `content/site.js` under `cv` (edit there; syncs keep it).
+Selected work, software and post titles come from Works, Projects and Posts automatically.
 
 Then ask Claude to sync: it follows [docs/SYNC.md](docs/SYNC.md), rebuilds the files and pushes.
 

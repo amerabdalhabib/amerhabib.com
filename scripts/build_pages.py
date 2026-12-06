@@ -113,7 +113,9 @@ h1{font-size:clamp(20px,4vw,26px);line-height:1.3;margin:0 0 8px}
 .list li a{display:flex;gap:14px;align-items:center;padding:12px 0;color:inherit;text-decoration:none}.list li a:hover b{color:var(--acc)}
 .list .th{flex:none;width:72px;height:54px;border-radius:6px;object-fit:cover;background:var(--line)}
 .wkm{border-collapse:collapse;margin:0 0 22px;font-size:12.5px}.wkm th{text-align:left;color:var(--dim);font-weight:400;padding:2px 18px 2px 0;vertical-align:top;white-space:nowrap}.wkm td{padding:2px 0}
-.lede{color:var(--dim);margin:-2px 0 18px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px}.cards a{color:inherit;text-decoration:none}.cards img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--line)}.cards b{display:block}.cards small{color:var(--dim)}
+.lede{color:var(--dim);margin:-2px 0 18px}
+.cv h2{font-size:12px;margin:26px 0 6px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);font-weight:500}.cvt{border-collapse:collapse;width:100%}.cvt td{padding:7px 0;vertical-align:top;border-top:1px solid var(--line)}.cvt td.y{text-align:right;white-space:nowrap;padding-left:16px;color:var(--dim)}.cvt small{color:var(--dim);display:block}
+@media print{.bar,footer,.desk{display:none!important}body{background:#fff;color:#000}main{margin:0}article{border:0;padding:0}a{color:#000;text-decoration:none}}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px}.cards a{color:inherit;text-decoration:none}.cards img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--line)}.cards b{display:block}.cards small{color:var(--dim)}
 .gal figure{margin:0}.gal figcaption{font-size:11.5px;color:var(--dim);margin-top:3px}
 .list b{display:block;font-weight:600}.star{font-style:normal;color:var(--acc)}.list small{color:var(--dim)}
 footer{text-align:center;color:var(--dim);font-size:12px;margin:-36px 0 40px}
@@ -147,7 +149,7 @@ def page(title, desc, path, og, body, kind='website', extra_head=''):
 {extra_head}<style>{CSS}</style>
 </head>
 <body>
-<header class="bar"><a class="home" href="/"><img src="/assets/icons/logo.png" alt="">amerhabib.com</a><span class="sp"></span><nav><a href="/work/">work</a><a href="/blog/">blog</a><a href="/#about">about</a></nav></header>
+<header class="bar"><a class="home" href="/"><img src="/assets/icons/logo.png" alt="">amerhabib.com</a><span class="sp"></span><nav><a href="/work/">work</a><a href="/blog/">blog</a><a href="/cv/">cv</a><a href="/#about">about</a></nav></header>
 <main>
 {body}
 </main>
@@ -263,10 +265,30 @@ def main():
     elif os.path.exists(os.path.join(wdir, 'index.html')):
         os.remove(os.path.join(wdir, 'index.html'))
 
+    # cv
+    cv = site.get('cv')
+    if cv:
+        def sec(h, rows):
+            return f'<h2>{h}</h2><table class="cvt">' + ''.join(rows) + '</table>' if rows else ''
+        row = lambda a, b, y: f'<tr><td>{a}{f"<small>{esc(b)}</small>" if b else ""}</td><td class="y">{esc(y)}</td></tr>'
+        by = {p['slug']: p for p in posts}
+        body = (f'<article class="cv"><h1>Amer Abdal Habib</h1><p class="lede">{esc(cv.get("summary"))}</p>'
+                + sec('Experience', [row(f'<b>{esc(x[0])}</b>', x[1], x[2]) for x in cv.get('experience') or []])
+                + sec('Education', [row(f'<b>{esc(x[0])}</b>', x[1], x[2]) for x in cv.get('education') or []])
+                + sec('Selected work', [row(f'<a href="/work/{w["slug"]}/"><b>{esc(w["name"])}</b></a>', ' · '.join(x for x in [w.get('kind'), w.get('location')] if x), w.get('year') or '') for w in works])
+                + sec('Software', [row(f'<a href="{esc(p["url"])}"><b>{esc(p["t"])}</b></a>' if p.get('url') else f'<b>{esc(p["t"])}</b>', p.get('sum') or '', p.get('st') or '') for p in site.get('projects') or []])
+                + sec('Writing &amp; talks', [row(f'<a href="/blog/{s}/"><b>{esc(html.unescape(by[s]["title"]))}</b></a>', '', datetime.strptime(by[s]['date'][:10], '%Y-%m-%d').strftime('%b %Y')) for s in cv.get('writing') or [] if s in by])
+                + '<div class="meta desk-row" style="margin-top:22px"><a href="/#contact">get in touch</a> · <a class="desk" href="/#cv">open on the desktop ↗</a></div></article>')
+        os.makedirs(os.path.join(ROOT, 'cv'), exist_ok=True)
+        with open(os.path.join(ROOT, 'cv', 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page(f'CV | {NAME}', clip(cv.get('summary') or f'CV of {NAME}'), '/cv/', None, body))
+
     # sitemap
     today = (site.get('updated') or datetime.now(timezone.utc).strftime('%Y-%m-%d'))[:10]
     urls = [(SITE + '/', today), (SITE + '/blog/', items[0][0]['date'][:10] if items else today)]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'][:10]) for p, *_ in items]
+    if cv:
+        urls.append((SITE + '/cv/', today))
     if works:
         urls += [(SITE + '/work/', today)] + [(f'{SITE}/work/{w["slug"]}/', today) for w in works]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
