@@ -71,6 +71,12 @@ svg{display:block}
 .snapv{position:absolute;z-index:9;pointer-events:none;border-radius:12px;background:color-mix(in srgb,var(--fb) 18%,transparent);border:2px solid var(--fb);opacity:0;transition:all .12s}
 .snapv.on{opacity:1}
 .wpl{position:absolute;inset:0;z-index:0;pointer-events:none}
+.wname{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink);user-select:none}
+.wname pre{margin:0;font:700 clamp(7px,1.05vw,15px)/1.02 "JetBrains Mono",ui-monospace,monospace;opacity:.075;letter-spacing:0}
+.wname span{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);opacity:.6}
+html.os-mob .wname{top:48.5%;transform:none;gap:6px}html.os-mob .wname pre{font-size:clamp(5px,1.9vw,10px);opacity:.1}html.os-mob .wname span{font-size:9px;letter-spacing:.1em}
+.welc{display:flex;flex-direction:column;gap:12px}.welc .hd{display:flex;gap:14px;align-items:center}.welc img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none;box-shadow:0 0 0 1px var(--line)}
+.welc h1{font-size:17px;margin:0}.welc p{margin:0}.welc .go{margin:0 6px 6px 0}
 html.wp-grid .desk{background:light-dark(#eef3f8,#0e1620) linear-gradient(light-dark(rgba(40,110,200,.10),rgba(90,160,240,.08)) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,light-dark(rgba(40,110,200,.10),rgba(90,160,240,.08)) 1px,transparent 1px) 0 0/24px 24px}
 html.wp-dusk .desk{background:linear-gradient(170deg,light-dark(#f3c6a5,#1d1b33),light-dark(#e8a0a8,#3a2340) 55%,light-dark(#b9a6d6,#0d0e14))}
 html.wp-skyline .desk{background:linear-gradient(180deg,light-dark(#dfe7ee,#121820),light-dark(#f2efe8,#1d2129))}
@@ -268,6 +274,19 @@ html.os-mob .icons{flex:none;position:relative;inset:auto;z-index:2;display:grid
   <div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
 </nav>
 <div class="wpl" id="wpl" aria-hidden="true"></div>
+<div class="wname" aria-hidden="true"><pre> █████╗ ███╗   ███╗███████╗██████╗ 
+██╔══██╗████╗ ████║██╔════╝██╔══██╗
+███████║██╔████╔██║█████╗  ██████╔╝
+██╔══██║██║╚██╔╝██║██╔══╝  ██╔══██╗
+██║  ██║██║ ╚═╝ ██║███████╗██║  ██║
+╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝
+
+██╗  ██╗ █████╗ ██████╗ ██╗██████╗ 
+██║  ██║██╔══██╗██╔══██╗██║██╔══██╗
+███████║███████║██████╔╝██║██████╔╝
+██╔══██║██╔══██║██╔══██╗██║██╔══██╗
+██║  ██║██║  ██║██████╔╝██║██████╔╝
+╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝╚═════╝ </pre><span id="wntag">architect · designer · entrepreneur</span></div>
 <canvas class="rain" id="rain" aria-hidden="true"></canvas>
 <div class="snapv" id="snapv" aria-hidden="true"></div>
 <section class="clocks" id="clocks" aria-label="World clocks"></section>
@@ -680,6 +699,7 @@ const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length)return null;const
   return D(ps,kids)})};
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
+W.welcome={t:'welcome.txt',w:400,hh:330,h:'<div class="welc"><div class="hd"><img src="media/about/amer-habib.jpg" alt="Amer Habib"><div><h1>Hi, I\'m Amer.</h1><p class="m">'+esc(SD.tagline||'architect · designer · entrepreneur')+' · Dhaka</p></div></div><p>I founded <a href="https://creo.com.bd/" target="_blank" rel="noopener">CREO</a> in 2014 and build my own software on the side. This site works like a computer: open the folders, read the blog, play with the terminal.</p><p><button class="go" data-open="about">about me</button><button class="go" data-open="dir-projects">projects</button><button class="go" data-open="dir-blog">blog</button><button class="go" data-open="contact">say hello</button></p></div>'};
 W.snake={t:'snake.exe',w:420,hh:470,flush:1,snake:1};
 const T=D('amerhabib',[
  {n:'aboutme.txt',kind:'txt',o:'about'},
@@ -1395,8 +1415,11 @@ let sideSaved=null;try{sideSaved=localStorage.getItem('ah-side')}catch(_){}
 setSide(!narrow()&&sideSaved==='1');
 drawTree();drawDock();
 {const h0=location.hash; // keep a deep link (#post-…) that arrived with the page
-if(!narrow()&&innerWidth>1100){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash(h0.slice(1))}}
+if(!narrow()&&innerWidth>1100){layoutApps(false);['videos','music'].forEach(k=>{if(open[k])minimize(k)});top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash(h0.slice(1))}}
 fromHash();
+// first visit: a short hello (not when arriving on a deep link)
+{let seen=1;try{seen=localStorage.getItem('ah-welcome');if(!seen)localStorage.setItem('ah-welcome',1)}catch(_){}
+ if(!seen&&!location.hash){const dr=desk.getBoundingClientRect();openWin('welcome',{x:Math.max(12,(dr.width-W.welcome.w)/2),y:Math.max(12,dr.height*.16)})}}
 }
 </script>
 </body>
