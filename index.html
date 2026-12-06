@@ -92,7 +92,9 @@ html.wp-skyline .wpl svg{position:absolute;left:0;right:0;bottom:0;width:100%;he
 .term{position:absolute;inset:0;background:#0c0f0d;color:#d6e2d9;font:12.5px/1.55 "JetBrains Mono",monospace;display:flex;flex-direction:column;padding:10px 12px}
 .tout{flex:1;overflow:auto;white-space:pre-wrap;word-break:break-word}.tout .m{color:#7d877f}
 .tin{display:flex;gap:0;align-items:center;flex-wrap:nowrap}.tin .tp{white-space:nowrap;flex:none}.term .tin input{flex:1;min-width:40px;background:none!important;border:0!important;outline:0;color:#fff;font:inherit;padding:0!important;font-size:16px;border-radius:0}@media(min-width:701px){.term .tin input{font-size:12.5px!important;line-height:1.55;height:auto}}
-.term .pu{color:#7ee787}.term .pd{color:#79c0ff}.term .g{color:#7ee787}.term .r{color:#ff7b72}.term .y{color:#f2cc60}.term .b{color:#79c0ff}.term b{color:#fff}
+.term .pu{color:#7ee787}.term .pd{color:#79c0ff}
+.term form.tin{display:flex!important;align-items:baseline;gap:0;margin:0}.term .tin .tp{flex:none;width:auto;white-space:pre}
+.term .tl{color:#79c0ff;text-decoration:underline;text-decoration-color:rgba(121,192,255,.4);text-underline-offset:2px;font:inherit;padding:0}.term .tl:hover{color:#fff}.term .r{color:#ff7b72}.term a{color:#79c0ff}.term .g{color:#7ee787}.term .r{color:#ff7b72}.term .y{color:#f2cc60}.term .b{color:#79c0ff}.term b{color:#fff}
 .cad,.t3{position:absolute;inset:0;display:flex;flex-direction:column;background:#1e2430;color:#cfd8e3}
 .cad.light{background:#f4f6f8;color:#1b2530}
 .ctb{display:flex;gap:2px;align-items:center;padding:4px 6px;background:#2a3140;border-bottom:1px solid #11151c;flex-wrap:wrap;flex:none}
@@ -1288,7 +1290,13 @@ const nodePath=n=>{const a=[];let p=n;while(p&&p!==T){a.unshift(p.n);p=p.par}ret
 const resolve=(arg,cwd)=>{if(!arg||arg==='~')return T;let n=arg.startsWith('~')?T:cwd;const parts=arg.replace(/^~\/?/,'').split('/').filter(Boolean);
  for(const p of parts){if(p==='.')continue;if(p==='..'){n=n.par||T;continue}if(!n.dir)return null;const c=n.c.find(x=>x.n.toLowerCase()===p.toLowerCase()||(x.n+'/').toLowerCase()===p.toLowerCase());if(!c)return null;n=c}return n};
 const NEOFETCH=()=>{const os=root.dataset.os==='pc'?'Windows-ish':root.dataset.os==='mob'?'Pocket':'macOS-ish';return['<span class="g">       ▄▀█ █▀▄▀█</span>   <b>'+esc(EM)+'</b>','<span class="g">       █▀█ █ ▀ █</span>   ─────────────────────','<span class="g">      ▄▄▄▄▄▄▄▄▄▄</span>   <b>OS</b>: amerhabib OS ('+os+')','<span class="r">      █  ▄▄▄▄  █</span>   <b>Shell</b>: zsh-lite 1.0','<span class="y">      █  █  █  █</span>   <b>Uptime</b>: '+Math.round(performance.now()/60000)+' min','<span class="b">      █▄▄█▄▄█▄▄█</span>   <b>Resolution</b>: '+innerWidth+'×'+innerHeight,'                      <b>Theme</b>: '+root.dataset.theme+' · <b>Status</b>: '+esc(STATUS.text)].join('\n')};
-const HELP=[['help','this list'],['ls [-a] [path]','list files'],['cd <path>','change folder (.., ~)'],['pwd','where am I'],['cat <file>','print a text file'],['open <path>','open a file or folder in a window'],['whoami','about me'],['status','what I\'m up to'],['date','date and time'],['weather','local weather'],['theme dark|light','switch theme'],['wallpaper','pick a wallpaper'],['neofetch','system info'],['clear','clear the screen'],['history','past commands'],['exit','close the terminal']];
+const HELP=[['help','this list'],['blog [n]','latest posts (★ = featured)'],['work','architecture case studies'],['projects','what I\'m building'],['now','what I\'m doing this month'],['search <words>','find posts, projects, work'],['links','where to find me'],['contact','send me a message'],['ls [-a] [path]','list files'],['cd <path>','change folder (.., ~)'],['pwd','where am I'],['cat <file>','print a text file'],['open <path>','open a file or folder in a window'],['whoami','about me (also: whois amer)'],['status','what I\'m up to'],['date','date and time'],['weather','local weather'],['theme dark|light','switch theme'],['wallpaper','pick a wallpaper'],['neofetch','system info'],['clear','clear the screen'],['history','past commands'],['exit','close the terminal']];
+const lnk=h=>'<button class="tl" data-open="'+esc(h.id)+'">'+esc(h.t)+'</button>';
+const find=q=>{const ws=q.toLowerCase().split(/\s+/).filter(Boolean),out=[];if(!ws.length)return out;
+ const add=(id,t,body,kind)=>{const T=t.toLowerCase(),B=(body||'').toLowerCase();if(ws.every(w=>T.includes(w)||B.includes(w)))out.push({id,t:t+'  ('+kind+')',exact:T===q.toLowerCase(),score:ws.filter(w=>T.includes(w)).length})};
+ posts.forEach(p=>add('post-'+p.s,p.t,strip(p.b)+' '+(p.tags||[]).join(' '),'post'));WORKS.forEach(w=>add('work-'+w.slug,w.name,w.brief+' '+strip(w.html),'work'));
+ projects.forEach(p=>add(p.id,p.t,(p.sum||'')+' '+p.sub,'project'));[['about','aboutme.txt'],['contact','contactme.sh'],['links','links.url'],['creo','creo']].forEach(([id,t])=>W[id]&&add(id,t,strip(W[id].h),'file'));
+ return out.sort((a,b)=>b.exact-a.exact||b.score-a.score)};
 const termOut=(el,html,cls)=>{const o=el.querySelector('.tout');o.insertAdjacentHTML('beforeend','<div class="'+(cls||'')+'">'+html+'</div>');o.scrollTop=o.scrollHeight};
 const prompt=()=>'<span class="pu">'+esc(EM)+'</span>:<span class="pd">'+esc(nodePath(TERM.cwd))+'</span>$ ';
 const runCmd=(el,line)=>{const [cmd,...args]=line.trim().split(/\s+/),a=args.join(' ');termOut(el,prompt()+esc(line));if(!cmd)return;TERM.hist.push(line);TERM.hi=TERM.hist.length;
@@ -1300,7 +1308,16 @@ const runCmd=(el,line)=>{const [cmd,...args]=line.trim().split(/\s+/),a=args.joi
   case'cd':{const t=resolve(a||'~',TERM.cwd);if(!t)out('cd: no such folder: '+esc(a));else if(!t.dir)out('cd: not a folder: '+esc(a));else TERM.cwd=t;break}
   case'pwd':out(esc(nodePath(TERM.cwd)));break;
   case'cat':{if(/\.secret/.test(a)){out('You found the secret file. The secret is: good design is mostly patience. ✦');break}const t=resolve(a,TERM.cwd);if(!t)out('cat: '+esc(a)+': no such file');else if(t.dir)out('cat: '+esc(a)+': is a folder');else{const w=W[t.o],txt=strip(w&&w.h);out(esc(txt?txt.slice(0,900)+(txt.length>900?'…':''):'(binary file — try: open '+a+')'))}break}
-  case'open':{const t=resolve(a,TERM.cwd);if(!t)out('open: '+esc(a)+': not found');else{openWin(t.dir?t.id:t.o,{i:t.i});out('<span class="m">opened '+esc(t.n)+'</span>')}break}
+  case'open':{const t=resolve(a,TERM.cwd);if(t){openWin(t.dir?t.id:t.o,{i:t.i});out('<span class="m">opened '+esc(t.n)+'</span>');break}
+   const hits=find(a);if(hits.length===1||(hits.length&&hits[0].exact)){openWin(hits[0].id);out('<span class="m">opened '+esc(hits[0].t)+'</span>')}else if(hits.length)out('open: which one?\n'+hits.slice(0,8).map(lnk).join('\n'));else out('open: '+esc(a)+': not found — try <span class="pu">search '+esc(a)+'</span>');break}
+  case'blog':case'posts':{const n=Math.max(1,Math.min(50,parseInt(a)||8)),L=posts.filter(p=>p.real!==0).slice().sort((x,y)=>(!!y.f-!!x.f)||(y.d>x.d?1:-1)).slice(0,n);out(L.map(p=>(p.f?'<span class="r">★</span> ':'  ')+'<span class="m">'+esc(fmtD(p.d).padEnd(9))+'</span>'+lnk({id:'post-'+p.s,t:p.t})).join('\n')+'\n<span class="m">'+posts.length+' posts · click one, or: open &lt;name&gt; · blog 20</span>');break}
+  case'work':case'portfolio':{const L=WORKS;out(L.length?L.map(w=>'<span class="m">'+esc((w.year||'').padEnd(15))+'</span>'+lnk({id:'work-'+w.slug,t:w.name})+(w.kind?' <span class="m">· '+esc(w.kind)+'</span>':'')).join('\n'):'no case studies yet — try <span class="pu">open portfolio</span>');break}
+  case'projects':out(projects.map(p=>'<span class="dot '+(p.st==='live'?'available':p.st==='building'?'busy':'away')+'"></span>'+lnk({id:p.id,t:p.t})+' <span class="m">· '+esc(p.st)+(p.sub?' · '+esc(p.sub):'')+'</span>').join('\n'));break;
+  case'now':out((SD.now||[]).map(r=>'<span class="m">'+esc(String(r[1]).padEnd(5))+'</span>'+esc(r[0])).join('\n')||'nothing logged right now');break;
+  case'links':case'social':out((SD.links||[]).map(l=>esc(String(l[0]).padEnd(13))+'<a href="'+esc(l[2])+'" target="_blank" rel="noopener">'+esc(l[1])+'</a>').join('\n'));break;
+  case'contact':case'mail':openWin('contact');out('<span class="m">opened contactme.sh</span>');break;
+  case'search':case'grep':case'find':{if(!a){out('usage: search &lt;words&gt;');break}const hits=find(a);out(hits.length?hits.slice(0,12).map(lnk).join('\n')+(hits.length>12?'\n<span class="m">…and '+(hits.length-12)+' more</span>':''):'no matches for “'+esc(a)+'”');break}
+  case'whois':out(/amer|habib|^$/i.test(a)?'Amer Abdal Habib — architect, designer, entrepreneur in Dhaka.\nB.Arch North South University · MS.Arch Pratt Institute (2017) · trained at Studio Mumbai.\nFounded CREO in 2014. '+lnk({id:'about',t:'more in aboutme.txt'}):'whois: no record for '+esc(a));break;
   case'whoami':out('Amer Abdal Habib — architect, designer, entrepreneur. Founder of CREO (2014). Builds things on the side.');break;
   case'status':out('<span class="dot '+STATUS.state+'"></span> '+esc(STATUS.text));break;
   case'date':out(esc(new Date().toString()));break;
@@ -1329,6 +1346,7 @@ const renderTerm=el=>{TERM.cwd=TERM.cwd||T;const bd=el.querySelector('.bd');
  bd.querySelector('form').addEventListener('submit',e=>{e.preventDefault();runCmd(el,inp.value);inp.value='';upd()});
  inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();TERM.hi=Math.max(0,TERM.hi-1);inp.value=TERM.hist[TERM.hi]||''}
   else if(e.key==='ArrowDown'){e.preventDefault();TERM.hi=Math.min(TERM.hist.length,TERM.hi+1);inp.value=TERM.hist[TERM.hi]||''}
+  else if(e.key==='Tab'&&!inp.value.includes(' ')){e.preventDefault();const f=inp.value.toLowerCase(),C=[...new Set(HELP.map(h=>h[0].split(' ')[0]))].filter(c=>c.startsWith(f));if(C.length===1)inp.value=C[0]+' ';else if(C.length>1)termOut(el,C.join('   '),'m')}
   else if(e.key==='Tab'){e.preventDefault();const parts=inp.value.split(' '),last=parts.pop(),base=last.includes('/')?last.slice(0,last.lastIndexOf('/')+1):'',frag=last.slice(base.length).toLowerCase(),dir=resolve(base||'.',TERM.cwd);
    if(dir&&dir.dir){const m=dir.c.filter(c=>c.n.toLowerCase().startsWith(frag));if(m.length===1){parts.push(base+m[0].n+(m[0].dir?'/':''));inp.value=parts.join(' ')}else if(m.length>1)termOut(el,m.map(c=>esc(c.n)).join('   '),'m')}}
   else if(e.key==='l'&&e.ctrlKey){e.preventDefault();bd.querySelector('.tout').innerHTML=''}
