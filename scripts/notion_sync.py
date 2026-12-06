@@ -286,9 +286,13 @@ def build(dump):
             b = oldp['b']
         else:
             b = '<p>%s</p>' % html.escape(r.get('Summary') or '')
+        shot = r.get('Screenshot') or ''
+        if is_notion_file(shot):
+            shot = fetch_file(shot, 'media/projects/' + slug, files) or ''
         pages[k] = {'kind': 'project', 'slug': slug, 'le': r.get('Last edited') or r.get('le')}
         projects.append({'id': 'proj-' + slug, 'n': slug, 'st': (r.get('Status') or 'Idea').lower(), 't': name,
-                         'sub': r.get('Subdomain') or '', 'url': r.get('Link') or '', 'sum': r.get('Summary') or '', 'b': b})
+                         'sub': r.get('Subdomain') or '', 'url': r.get('Link') or '', 'sum': r.get('Summary') or '',
+                         'shot': local_url(shot) or None, 'b': b})
 
     # ---------- works (case studies) ----------
     works = []

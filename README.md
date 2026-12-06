@@ -41,7 +41,7 @@ Everything lives in the Notion page **amerhabib.com — site**:
 | Notion database | Shows up as |
 |---|---|
 | Posts | the blog folder and `/blog/` (tick **Published**; **Featured** pins to the top) |
-| Projects | the projects folder and the "Working on" list in welcome.txt |
+| Projects | the project tiles in the projects folder and the "Working on" list in welcome.txt (**Screenshot**: an image link for the tile; empty = a generated card) |
 | Works | a `case-study.txt` in each portfolio folder and `/work/` |
 | Portfolio | the drawings, photos, 3D models and moodboards in each portfolio folder |
 | Links, Now, Settings | links.url, the now.log sticky note, status / tagline / Spotify / YouTube |

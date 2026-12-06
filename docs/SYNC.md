@@ -23,7 +23,7 @@ Only rows with **Published** ticked reach the site. Posts with **Featured** tick
 
 1. **Read rows** with SQL (one query per data source):
    - Posts: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, "Last edited" AS le`
-   - Projects: `url, Name, Published, Status, Slug, Link, Subdomain, Summary, "Order", "Last edited" AS le`
+   - Projects: `url, Name, Published, Status, Slug, Link, Subdomain, Summary, Screenshot, "Order", "Last edited" AS le`
    - Works: `url, Name, Published, Slug, Year, Kind, Role, Location, Credits, Brief, Cover, Post, "Order", "Last edited" AS le`
    - Links / Now / Settings / Portfolio: all columns.
 2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, projects, works, links, now, settings, portfolio`
