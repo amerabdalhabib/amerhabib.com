@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amer Habib | architect, designer, entrepreneur</title>
+<meta name="description" content="Amer Habib is an architect, designer and entrepreneur in Dhaka, founder of CREO. Projects, writing on architecture and design, and a desktop to poke around in.">
+<link rel="canonical" href="https://amerhabib.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amer Habib">
+<meta property="og:title" content="Amer Habib | architect, designer, entrepreneur">
+<meta property="og:description" content="Amer Habib is an architect, designer and entrepreneur in Dhaka, founder of CREO. Projects, writing on architecture and design, and a desktop to poke around in.">
+<meta property="og:url" content="https://amerhabib.com/">
+<meta property="og:image" content="https://amerhabib.com/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@amer_habib">
+<link rel="alternate" type="application/rss+xml" title="Amer Habib" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Amer Habib", "alternateName": "Amer Abdal Habib", "url": "https://amerhabib.com/", "image": "https://amerhabib.com/media/about/amer-habib.jpg", "jobTitle": "Architect, designer, entrepreneur", "homeLocation": {"@type": "Place", "name": "Dhaka, Bangladesh"}, "alumniOf": ["North South University", "Pratt Institute"], "worksFor": {"@type": "Organization", "name": "CREO", "url": "https://creo.com.bd/"}, "sameAs": ["https://instagram.com/amer.habib", "https://x.com/amer_habib", "https://www.linkedin.com/in/amerhabib/", "https://www.youtube.com/channel/UC1cABmCbtB_HzS_ki-nhvkg", "https://facebook.com/amerabdalhabib"]}</script>
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -30,6 +44,7 @@ svg{display:block}
 </style>
 </head>
 <body>
+<noscript><div style="max-width:640px;margin:60px auto;padding:0 16px"><h1>Amer Habib</h1><p>Architect, designer and entrepreneur in Dhaka, founder of <a href="https://creo.com.bd/">CREO</a>. This site is a desktop that needs JavaScript; the <a href="/blog/">blog</a> and <a href="/feed.xml">RSS feed</a> work without it.</p></div></noscript>
 
 <style>
 .bar{position:fixed;inset:0 0 auto 0;height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:9000;font-size:12px}
@@ -760,7 +775,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,
 
 // ---------- info + share ----------
 const BASE=/amerhabib\.com$|github\.io$|^localhost$/.test(location.hostname)?location.origin+location.pathname:'https://amerhabib.com/';
-const linkOf=id=>BASE+'#'+id.split('#')[0];
+const linkOf=id=>{id=id.split('#')[0];const m=/^post-(.+)$/.exec(id);return m&&window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===m[1])?BASE.replace(/[^/]*$/,'')+'blog/'+m[1]+'/':BASE+'#'+id};
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>shareOpenRaw(t))}catch(_){shareOpenRaw(t)}};
 const toast=msg=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:16px;font-size:12px;z-index:9800';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)};
 const openInfo=k=>{const n=nodeFor(k);if(!n)return;const m=meta(n),id='info-'+k.replace(/#/g,'-');
@@ -1379,7 +1394,8 @@ const renderSnake=el=>{const bd=el.querySelector('.bd');bd.innerHTML='<div class
 let sideSaved=null;try{sideSaved=localStorage.getItem('ah-side')}catch(_){}
 setSide(!narrow()&&sideSaved==='1');
 drawTree();drawDock();
-if(!narrow()&&innerWidth>1100){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash('')}
+{const h0=location.hash; // keep a deep link (#post-…) that arrived with the page
+if(!narrow()&&innerWidth>1100){layoutApps(false);top=null;for(const k in open)open[k].el.classList.remove('top');drawDock();setHash(h0.slice(1))}}
 fromHash();
 }
 </script>

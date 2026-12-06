@@ -31,8 +31,9 @@ Only rows with **Published** ticked reach the site.
    `bodies[url]` and its `references` map in `files`. Fetch About and CREO only if edited; put them in
    `about_md` / `creo_md` (leave the keys out to keep the current text).
 4. **Build**: `python3 scripts/notion_sync.py build /tmp/sync/dump.json`.
-   It writes `content/site.js`, `content/blog.js`, `content/sync-state.json` and copies Notion-hosted
-   images into `media/` (their Notion links expire after an hour, so this runs right after the fetch).
+   It writes `content/site.js`, `content/blog.js`, `content/sync-state.json`, copies Notion-hosted
+   images into `media/` (their Notion links expire after an hour, so this runs right after the fetch), and runs `scripts/build_pages.py` (per-post pages under `blog/`, preview
+   images in `assets/og/`, `sitemap.xml`, `feed.xml`, `robots.txt`).
 5. **Check** the report: every `WARN` line is either fixed or told to Amer. Spot-check the site
    (headless browser) for script errors; confirm post count matches Notion.
 6. **Tidy in Notion, only if asked**: fill a missing Slug or Excerpt back into Notion so both sides match.

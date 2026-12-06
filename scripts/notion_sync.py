@@ -335,6 +335,9 @@ def build(dump):
     state['synced'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     json.dump(state, open(STATE_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
+    import build_pages  # crawlable post pages, sitemap, RSS (scripts/build_pages.py)
+    build_pages.main()
+
     print('posts %d published, %d hidden · projects %d · links %d · now %d · portfolio %d' %
           (len(posts), hidden, len(projects), len(links), len(now), len(folio)))
     for w in warnings:
