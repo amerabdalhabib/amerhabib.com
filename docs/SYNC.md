@@ -9,7 +9,8 @@ builds the content files here, and pushes. Notion is never connected to GitHub: 
 |---|---|---|
 | Posts | Posts database (body = post) | `collection://42deec2c-f1d3-816a-82e1-000baec105ba` |
 | Projects | Projects database (body = description) | `collection://42deec2c-f1d3-8115-9df7-000b3f75b0b7` |
-| Portfolio | Portfolio database | `collection://42deec2c-f1d3-8115-9c12-000be132047e` |
+| Portfolio | Portfolio database (one row per drawing/photo) | `collection://42deec2c-f1d3-8115-9c12-000be132047e` |
+| Works | Works database (one row per project; body = case study) | `collection://42eeec2c-f1d3-810e-aa98-000b3b5c3f36` |
 | Links | Links database | `collection://42deec2c-f1d3-8192-adb0-000b78d6134f` |
 | Now (sticky note) | Now database | `collection://42deec2c-f1d3-814c-90bd-000bfea2fe34` |
 | Settings | Settings database (Key/Value) | `collection://42deec2c-f1d3-819c-8b1b-000b353a83e7` |
@@ -23,8 +24,9 @@ Only rows with **Published** ticked reach the site. Posts with **Featured** tick
 1. **Read rows** with SQL (one query per data source):
    - Posts: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, "Last edited" AS le`
    - Projects: `url, Name, Published, Status, Slug, Link, Subdomain, Summary, "Order", "Last edited" AS le`
+   - Works: `url, Name, Published, Slug, Year, Kind, Role, Location, Credits, Brief, Cover, Post, "Order", "Last edited" AS le`
    - Links / Now / Settings / Portfolio: all columns.
-2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, projects, links, now, settings, portfolio`
+2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, projects, works, links, now, settings, portfolio`
    (rows as returned) plus `bodies: {}`.
 3. **Find changed pages**: `python3 scripts/notion_sync.py stale /tmp/sync/dump.json`.
    Fetch each listed page (`include_file_urls: true`), put its `<content>` markdown in

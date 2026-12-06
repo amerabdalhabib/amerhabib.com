@@ -9,7 +9,7 @@ changed page bodies to a dump JSON, then runs:
 
 Nothing here talks to Notion. The dump format is documented in docs/SYNC.md.
 Outputs:
-    content/site.js        window.SITE   (settings, links, projects, now, about, creo, portfolio)
+    content/site.js        window.SITE   (settings, links, projects, now, about, creo, portfolio, works)
     content/blog.js        window.IMPORTED (posts with html)
     content/sync-state.json  last-edited times + source markdown per page
     media/...              images copied out of Notion (Notion links expire after an hour)
@@ -182,7 +182,7 @@ def load_state():
 def stale(dump):
     state = load_state()['pages']
     need = []
-    for kind in ('posts', 'projects'):
+    for kind in ('posts', 'projects', 'works'):
         for r in dump.get(kind, []):
             k = page_key(r['url'])
             if not yes(r.get('Published')):
@@ -290,6 +290,31 @@ def build(dump):
         projects.append({'id': 'proj-' + slug, 'n': slug, 'st': (r.get('Status') or 'Idea').lower(), 't': name,
                          'sub': r.get('Subdomain') or '', 'url': r.get('Link') or '', 'sum': r.get('Summary') or '', 'b': b})
 
+    # ---------- works (case studies) ----------
+    works = []
+    for r in sorted(dump.get('works', []), key=lambda r: (r.get('Order') is None, r.get('Order') or 0)):
+        if not yes(r.get('Published')):
+            continue
+        name = (r.get('Name') or '').strip()
+        slug = slugify(r.get('Slug') or name)
+        k = page_key(r['url'])
+        mdtext, fresh = body_for(r['url'])
+        oldw = next((w for w in old_site.get('works', []) if w['slug'] == slug), None)
+        if fresh:
+            b = notion_md_to_html(mdtext, 'media/works/' + slug, files, [])
+        elif oldw:
+            b = oldw['html']
+        else:
+            b = ''
+            warn('work "%s" has no body in the dump: fetch it and run again' % name)
+        cover = r.get('Cover') or ''
+        if is_notion_file(cover):
+            cover = fetch_file(cover, 'media/works/' + slug, files) or ''
+        pages[k] = {'kind': 'work', 'slug': slug, 'le': r.get('Last edited') or r.get('le')}
+        works.append({'slug': slug, 'name': name, 'year': r.get('Year') or '', 'kind': r.get('Kind') or '',
+                      'role': r.get('Role') or '', 'location': r.get('Location') or '', 'credits': r.get('Credits') or '',
+                      'brief': r.get('Brief') or '', 'cover': local_url(cover) or None, 'post': r.get('Post') or '', 'html': b})
+
     links = [[r.get('Label') or '', r.get('Handle') or '', r.get('Link') or '', r.get('Icon') or '•']
              for r in sorted(dump.get('links', []), key=lambda r: r.get('Order') or 0) if yes(r.get('Published')) and r.get('Link')]
     now = [[r.get('Item') or '', r.get('When') or '']
@@ -327,7 +352,7 @@ def build(dump):
         'tagline': st.get('tagline') or None,
         'em': enc(st['contact email']) if st.get('contact email') else None,
         'wa': enc(st['whatsapp']) if st.get('whatsapp') else None,
-        'links': links, 'projects': projects, 'now': now, 'about': about, 'creo': creo, 'portfolio': folio,
+        'links': links, 'projects': projects, 'now': now, 'about': about, 'creo': creo, 'portfolio': folio, 'works': works,
     }
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
     old_blog['posts'] = posts
@@ -339,8 +364,8 @@ def build(dump):
     import build_pages  # crawlable post pages, sitemap, RSS (scripts/build_pages.py)
     build_pages.main()
 
-    print('posts %d published, %d hidden · projects %d · links %d · now %d · portfolio %d' %
-          (len(posts), hidden, len(projects), len(links), len(now), len(folio)))
+    print('posts %d published, %d hidden · projects %d · links %d · now %d · portfolio %d · works %d' %
+          (len(posts), hidden, len(projects), len(links), len(now), len(folio), len(works)))
     for w in warnings:
         print('WARN', w)
 

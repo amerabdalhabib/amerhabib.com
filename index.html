@@ -72,6 +72,8 @@ svg{display:block}
 .snapv.on{opacity:1}
 .wpl{position:absolute;inset:0;z-index:0;pointer-events:none}
 .star{font-style:normal;color:var(--acc);margin-right:6px}
+.wk .wkc{width:100%;max-height:300px;object-fit:cover;border-radius:10px;margin:0 0 14px;cursor:default}.wk h1{font-size:19px;margin:0 0 4px}.wkm{border-collapse:collapse;margin:12px 0 4px;font-size:12px}.wkm th{text-align:left;color:var(--dim);font-weight:400;padding:2px 16px 2px 0;vertical-align:top;white-space:nowrap}.wkm td{padding:2px 0}
+.wkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.wkg button{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--hl)}.wkg img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;cursor:pointer}
 .wname{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink);user-select:none}
 .wname pre{margin:0;font:700 clamp(7px,1.05vw,15px)/1.02 "JetBrains Mono",ui-monospace,monospace;opacity:.075;letter-spacing:0}
 .wname span{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);opacity:.6}
@@ -692,11 +694,19 @@ W['3d-vvh']={t:'massing.glb',w:860,hh:600,flush:1,three:{sample:1}};
 W['mood-vvh']={t:'moodboard',w:760,hh:600,flush:1,mood:MOOD};
 
 // ---------- portfolio from Notion (content/site.js); falls back to the sample ----------
-const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length)return null;const by={};items.forEach(it=>(by[it.project]=by[it.project]||[]).push(it));
+const WORKS=SD.works||[];
+const workWin=(w,list,kids)=>{const ims=list.filter(x=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(x.src)),cov=w.cover||(ims.find(x=>x.type!=='Moodboard')||ims[0]||{}).src,
+  row=(k,v)=>v?'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>':'',gal=kids.filter(k=>k.kind==='cad'&&W[k.o]&&W[k.o].cad&&!W[k.o].cad.pdf).map(k=>'<button data-open="'+k.o+'" title="'+esc(k.n)+'"><img loading="lazy" src="'+esc(W[k.o].cad.src)+'" alt="'+esc(k.n.replace(/\.[a-z0-9]+$/i,''))+'"></button>').join('');
+ W['work-'+w.slug]={t:'case-study.txt',w:680,hh:600,h:'<div class="post wk">'+(cov?'<img class="wkc" src="'+esc(cov)+'" alt="'+esc(w.name)+'">':'')+'<h1>'+esc(w.name)+'</h1>'+(w.brief?'<p class="m">'+esc(w.brief)+'</p>':'')+
+  '<table class="wkm">'+row('Year',w.year)+row('Kind',w.kind)+row('Role',w.role)+row('Location',w.location)+row('Credits',w.credits)+'</table>'+(w.html||'')+
+  (gal?'<h3>Drawings &amp; photos</h3><div class="wkg">'+gal+'</div>':'')+(w.post&&posts.some(p=>p.s===w.post)?'<p><button class="go" data-open="post-'+w.post+'">read the full post</button></p>':'')+'</div>'};
+ kids.unshift({n:'case-study.txt',kind:'txt',o:'work-'+w.slug})};
+const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length&&!WORKS.length)return null;const by={};WORKS.forEach(w=>by[w.name]=[]);items.forEach(it=>(by[it.project]=by[it.project]||[]).push(it));
  return Object.entries(by).map(([proj,list])=>{const ps=proj.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),kids=[],mood=list.filter(x=>x.type==='Moodboard');
   list.filter(x=>x.type!=='Moodboard').forEach((x,i)=>{const ext=(x.src.split('?')[0].match(/\.([a-z0-9]+)$/i)||[,'jpg'])[1].toLowerCase(),is3=/^(glb|gltf|obj|stl)$/.test(ext),isPdf=ext==='pdf',id=(is3?'3d-':'cad-')+ps+'-'+i,nm=x.name.replace(/[\/]/g,'-')+'.'+ext;
    W[id]=is3?{t:nm,w:860,hh:600,flush:1,three:{src:x.src}}:{t:nm,w:860,hh:600,flush:1,cad:isPdf?{pdf:1,src:x.src,unit:'px'}:{src:x.src,unit:'px'}};kids.push({n:nm,kind:is3?'3d':'cad',o:id,cap:x.caption})});
   if(mood.length){const id='mood-'+ps;W[id]={t:'moodboard',w:760,hh:600,flush:1,mood:{t:proj+' — moodboard',real:1,sw:[],items:mood.map(x=>({src:x.src,cap:x.caption||x.name}))}};kids.push({n:'moodboard',kind:'mood',o:id})}
+  const wk=WORKS.find(w=>w.name===proj);if(wk)workWin(wk,list,kids);
   return D(ps,kids)})};
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
@@ -797,7 +807,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,
 
 // ---------- info + share ----------
 const BASE=/amerhabib\.com$|github\.io$|^localhost$/.test(location.hostname)?location.origin+location.pathname:'https://amerhabib.com/';
-const linkOf=id=>{id=id.split('#')[0];const m=/^post-(.+)$/.exec(id);return m&&window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===m[1])?BASE.replace(/[^/]*$/,'')+'blog/'+m[1]+'/':BASE+'#'+id};
+const linkOf=id=>{id=id.split('#')[0];const m=/^post-(.+)$/.exec(id),w=/^work-(.+)$/.exec(id),root=BASE.replace(/[^/]*$/,'');return m&&window.IMPORTED&&IMPORTED.posts.some(p=>p.slug===m[1])?root+'blog/'+m[1]+'/':w&&WORKS.some(x=>x.slug===w[1])?root+'work/'+w[1]+'/':BASE+'#'+id};
 const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast('Link copied'),()=>shareOpenRaw(t))}catch(_){shareOpenRaw(t)}};
 const toast=msg=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:16px;font-size:12px;z-index:9800';document.body.appendChild(t)}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1600)};
 const openInfo=k=>{const n=nodeFor(k);if(!n)return;const m=meta(n),id='info-'+k.replace(/#/g,'-');

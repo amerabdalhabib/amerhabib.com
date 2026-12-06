@@ -8,6 +8,7 @@ content files it writes:
     blog/<slug>/index.html   one readable page per post, with preview tags,
                              and a button that opens the post on the desktop
     blog/index.html          list of all posts
+    work/<slug>/index.html   one case-study page per project (Works + Portfolio), work/index.html
     assets/og/<slug>.jpg     preview images (JPEG: not every app shows WebP)
     sitemap.xml, feed.xml (RSS), robots.txt
 
@@ -111,6 +112,9 @@ h1{font-size:clamp(20px,4vw,26px);line-height:1.3;margin:0 0 8px}
 .list ul{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--line)}.list li:first-child{border-top:0}
 .list li a{display:flex;gap:14px;align-items:center;padding:12px 0;color:inherit;text-decoration:none}.list li a:hover b{color:var(--acc)}
 .list .th{flex:none;width:72px;height:54px;border-radius:6px;object-fit:cover;background:var(--line)}
+.wkm{border-collapse:collapse;margin:0 0 22px;font-size:12.5px}.wkm th{text-align:left;color:var(--dim);font-weight:400;padding:2px 18px 2px 0;vertical-align:top;white-space:nowrap}.wkm td{padding:2px 0}
+.lede{color:var(--dim);margin:-2px 0 18px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px}.cards a{color:inherit;text-decoration:none}.cards img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--line)}.cards b{display:block}.cards small{color:var(--dim)}
+.gal figure{margin:0}.gal figcaption{font-size:11.5px;color:var(--dim);margin-top:3px}
 .list b{display:block;font-weight:600}.star{font-style:normal;color:var(--acc)}.list small{color:var(--dim)}
 footer{text-align:center;color:var(--dim);font-size:12px;margin:-36px 0 40px}
 '''
@@ -143,7 +147,7 @@ def page(title, desc, path, og, body, kind='website', extra_head=''):
 {extra_head}<style>{CSS}</style>
 </head>
 <body>
-<header class="bar"><a class="home" href="/"><img src="/assets/icons/logo.png" alt="">amerhabib.com</a><span class="sp"></span><nav><a href="/blog/">blog</a><a href="/#about">about</a></nav></header>
+<header class="bar"><a class="home" href="/"><img src="/assets/icons/logo.png" alt="">amerhabib.com</a><span class="sp"></span><nav><a href="/work/">work</a><a href="/blog/">blog</a><a href="/#about">about</a></nav></header>
 <main>
 {body}
 </main>
@@ -171,7 +175,7 @@ def main():
                 shutil.rmtree(os.path.join(bdir, name))
     if os.path.isdir(OG_DIR):
         for name in os.listdir(OG_DIR):
-            if name.endswith('.jpg') and name[:-4] not in slugs:
+            if name.endswith('.jpg') and name[:-4] not in slugs and not name.startswith('work-'):
                 os.remove(os.path.join(OG_DIR, name))
 
     items = []
@@ -217,10 +221,54 @@ def main():
         f.write(page(f'Blog | {NAME}', f'Writing on architecture, design, travel and life by {NAME}.', '/blog/', None,
                      f'<div class="list"><h1>Blog</h1><div class="meta">{len(items)} posts · <a class="desk" href="/#dir-blog">open on the desktop ↗</a></div><ul>{lis}</ul></div>'))
 
+    # works (case studies)
+    wdir = os.path.join(ROOT, 'work')
+    works = site.get('works') or []
+    wslugs = {w['slug'] for w in works}
+    if os.path.isdir(wdir):
+        for name in os.listdir(wdir):
+            if os.path.isdir(os.path.join(wdir, name)) and name not in wslugs:
+                shutil.rmtree(os.path.join(wdir, name))
+    folio = site.get('portfolio') or []
+    is_img = lambda u: re.search(r'\.(jpe?g|png|webp|gif)(\?|$)', u or '', re.I)
+    for w in works:
+        witems = [x for x in folio if x.get('project') == w['name']]
+        imgs = [x for x in witems if is_img(x.get('src'))]
+        cover = w.get('cover') or next((x['src'] for x in imgs if x.get('type') != 'Moodboard'), imgs[0]['src'] if imgs else None)
+        og = og_image({'slug': 'work-' + w['slug'], 'cover': cover}) if cover else None
+        rows = ''.join(f'<tr><th>{k}</th><td>{esc(w.get(f))}</td></tr>' for k, f in
+                       [('Year', 'year'), ('Kind', 'kind'), ('Role', 'role'), ('Location', 'location'), ('Credits', 'credits')] if w.get(f))
+        gal = ''.join(f'<figure><img loading="lazy" src="/{esc(x["src"])}" alt="{esc(x.get("name"))}"><figcaption>{esc(x.get("name"))}</figcaption></figure>'
+                      for x in imgs if x['src'] != cover)
+        post = w.get('post') if w.get('post') in slugs else ''
+        body = f'''<article>
+<h1>{esc(w['name'])}</h1>
+{f'<p class="lede">{esc(w.get("brief"))}</p>' if w.get('brief') else ''}
+{f'<img class="cover" src="/{esc(cover)}" alt="{esc(w["name"])}">' if cover else ''}
+{f'<table class="wkm">{rows}</table>' if rows else ''}
+<div class="body">{clean_body(w.get('html', ''), slugs)}</div>
+{f'<h2 style="font-size:16px;margin:26px 0 10px">Drawings &amp; photos</h2><div class="gal">{gal}</div>' if gal else ''}
+<div class="meta" style="margin:22px 0 0">{f'<a href="/blog/{post}/">read the full post</a> · ' if post else ''}<a class="desk" href="/#work-{w['slug']}">open on the desktop ↗</a></div>
+</article>'''
+        os.makedirs(os.path.join(wdir, w['slug']), exist_ok=True)
+        with open(os.path.join(wdir, w['slug'], 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page(f"{w['name']} | {NAME}", clip(w.get('brief') or text(w.get('html')) or w['name']), f"/work/{w['slug']}/", og, body, 'article'))
+        w['_cover'] = cover
+    if works:
+        cards = ''.join(f'<a href="/work/{w["slug"]}/">' + (f'<img loading="lazy" src="/{esc(w["_cover"])}" alt="">' if w.get('_cover') else '<img alt="">')
+                        + f'<b>{esc(w["name"])}</b><small>{esc(" · ".join(x for x in [w.get("year"), w.get("kind")] if x))}</small></a>' for w in works)
+        with open(os.path.join(wdir, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page(f'Work | {NAME}', f'Architecture and design work by {NAME}.', '/work/', None,
+                         f'<div class="list"><h1>Work</h1><div class="meta">architecture and design · <a class="desk" href="/#dir-portfolio">open on the desktop ↗</a></div><div class="cards">{cards}</div></div>'))
+    elif os.path.exists(os.path.join(wdir, 'index.html')):
+        os.remove(os.path.join(wdir, 'index.html'))
+
     # sitemap
     today = (site.get('updated') or datetime.now(timezone.utc).strftime('%Y-%m-%d'))[:10]
     urls = [(SITE + '/', today), (SITE + '/blog/', items[0][0]['date'][:10] if items else today)]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'][:10]) for p, *_ in items]
+    if works:
+        urls += [(SITE + '/work/', today)] + [(f'{SITE}/work/{w["slug"]}/', today) for w in works]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.write(''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls))
