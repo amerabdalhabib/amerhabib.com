@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /newsletter/
 
 Sitemap: https://amerhabib.com/sitemap.xml

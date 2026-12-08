@@ -275,7 +275,9 @@ def build(dump):
         excerpt = (r.get('Excerpt') or '').strip() or plain(h)
         posts.append({'slug': slug, 'title': title, 'date': date + 'T00:00:00', 'link': '', 'excerpt': excerpt,
                       'cover': cover or None, 'images': images, 'html': h, 'tags': tags_of(r.get('Tags')),
-                      'featured': yes(r.get('Featured')), 'type': (r.get('Type') or 'Post')})
+                      'featured': yes(r.get('Featured')), 'type': (r.get('Type') or 'Post'),
+                      'media': r.get('Media link') or '', 'duration': r.get('Duration') or '',
+                      'episode': r.get('Episode'), 'newsletter': yes(r.get('Newsletter'))})
 
     # ---------- simple pages ----------
     def page_html(key, sub):
@@ -406,6 +408,8 @@ def build(dump):
 
     import build_pages  # crawlable post pages, sitemap, RSS (scripts/build_pages.py)
     build_pages.main()
+    import newsletter  # newsletter/<slug>.json for posts ticked Newsletter (sent from /admin)
+    print('newsletter issues:', newsletter.build(posts))
 
     print('posts %d published, %d hidden · projects %d · links %d · now %d · portfolio %d · works %d' %
           (len(posts), hidden, len(projects), len(links), len(now), len(folio), len(works)))

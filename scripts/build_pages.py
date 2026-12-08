@@ -312,7 +312,7 @@ def main():
                 f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>' + ''.join(rss) + '</channel></rss>\n')
 
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+        f.write(f'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /newsletter/\n\nSitemap: {SITE}/sitemap.xml\n')
 
     print('pages: %d posts, blog index, sitemap (%d urls), feed, robots' % (len(items), len(urls)))
 

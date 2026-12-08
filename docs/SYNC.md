@@ -20,13 +20,16 @@ Works, Work files and Writing are **shared with creo.com.bd** and live on the pa
 | About | page `42deec2cf1d3810087b2ee163033347b` | |
 | CREO | page `42deec2cf1d3817e8534ed223cde9c9e` | |
 
-Posts with **Featured** ticked are pinned to the top of the blog. Works with amerhabib.com in **Featured on** are highlighted.
+Posts with **Featured** ticked are pinned to the top of the blog.
+Writing `Type` is Post, News, Podcast or Video. Podcasts and videos set **Media link** (a YouTube link),
+**Duration** and **Episode**; the page body is the show notes (timestamps like 12:34 become chapter links in the Journal).
+Rows with **Newsletter** ticked become issues in `newsletter/` on the next sync; Amer sends them from `/admin`. Works with amerhabib.com in **Featured on** are highlighted.
 Notion's plan allows SQL on one data source per query, so query each source separately.
 
 ## Steps (same for a manual or scheduled run)
 
 1. **Read rows** with SQL (one query per data source):
-   - Writing → `posts`: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, Type, "Show on", "Last edited" AS le`
+   - Writing → `posts`: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, Type, "Show on", "Media link", Duration, Episode, Newsletter, "Last edited" AS le`
    - Works → `works`: `url, Name, Published, Slug, Year, Kind, Role, Location, Credits, Brief, Cover, Post, "Order", Discipline, Unit, "Show on", "Featured on", Status, Link, Subdomain, Screenshot, Client, Area, Sector, "Last edited" AS le`
    - Work files → `portfolio`; Links / Now / Settings: all columns.
 2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, works, links, now, settings, portfolio`
