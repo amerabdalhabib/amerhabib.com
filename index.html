@@ -264,7 +264,7 @@ html.os-pc #tasks{display:flex;gap:2px;overflow-x:auto;min-width:0}
 html.os-mob .desk{display:flex;flex-direction:column}html.os-mob .icons{order:1}html.os-mob .clocks{order:2;margin-top:auto;position:relative;left:auto!important;right:auto!important;top:auto;z-index:3;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;justify-content:flex-start;padding:10px 10px 4px}@media(max-width:1000px){.clocks{right:120px}}html.os-pc .clocks{right:380px}html.os-mob .desk{overflow-x:hidden;overflow-y:auto}html.os-mob .dock{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}html.os-mob .ck{flex:none}html.os-mob .ck .x{opacity:1}
 .trashd{position:absolute;right:14px;bottom:78px;z-index:2}html.os-pc .trashd{bottom:14px}html.os-mob .trashd{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:0 10px 84px 0;order:3}
 .icons>.ic{position:absolute;touch-action:none}.icons>.ic.drag{opacity:.75;z-index:5}html.os-mob .icons>.ic{position:static}
-.icons{position:absolute;right:10px;top:12px;bottom:170px;left:calc(var(--sw) + 30px);display:block;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
+.icons{position:absolute;right:10px;top:12px;bottom:170px;left:12px;display:block;flex-direction:column;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;z-index:2}
 html.side-off .side{display:none}html.side-off .icons{left:12px}html.side-off .clocks{left:12px}
 html.os-pc .desk{inset:0 0 40px 0}html.os-pc .side{bottom:12px}html.os-pc .icons{flex-wrap:wrap;bottom:12px}html.os-pc .wall{bottom:40px}html.os-pc .clocks{left:calc(var(--sw) + 220px)}html.os-pc.side-off .clocks{left:200px}html.os-pc .dock{display:none}
 html.os-mob .desk{overflow:auto}html.os-mob .side{position:fixed;left:0;top:30px;bottom:0;width:min(86vw,320px);border-radius:0 14px 14px 0;z-index:9200}html.os-mob .rz{display:none}html.os-mob .wall{display:none}
@@ -718,16 +718,18 @@ const WORKS=SD.works||[];
 const workWin=(w,list,kids)=>{const ims=list.filter(x=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(x.src)),cov=w.cover||(ims.find(x=>x.type!=='Moodboard')||ims[0]||{}).src,
   row=(k,v)=>v?'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>':'',gal=kids.filter(k=>k.kind==='cad'&&W[k.o]&&W[k.o].cad&&!W[k.o].cad.pdf).map(k=>'<button data-open="'+k.o+'" title="'+esc(k.n)+'"><img loading="lazy" src="'+esc(W[k.o].cad.src)+'" alt="'+esc(k.n.replace(/\.[a-z0-9]+$/i,''))+'"></button>').join('');
  W['work-'+w.slug]={t:'case-study.txt',w:680,hh:600,h:'<div class="post wk">'+(cov?'<img class="wkc" src="'+esc(cov)+'" alt="'+esc(w.name)+'">':'')+'<h1>'+esc(w.name)+'</h1>'+(w.brief?'<p class="m">'+esc(w.brief)+'</p>':'')+
-  '<table class="wkm">'+row('Year',w.year)+row('Kind',w.kind)+row('Role',w.role)+row('Location',w.location)+row('Credits',w.credits)+'</table>'+(w.html||'')+
+  '<table class="wkm">'+row('Year',w.year)+row('Kind',w.kind)+row('Discipline',(w.discipline||[]).join(', '))+row('Role',w.role)+row('Client',w.client)+row('Location',w.location)+row('Area',w.area)+row('Credits',w.credits)+'</table>'+(w.html||'')+
   (gal?'<h3>Drawings &amp; photos</h3><div class="wkg">'+gal+'</div>':'')+(w.post&&posts.some(p=>p.s===w.post)?'<p><button class="go" data-open="post-'+w.post+'">read the full post</button></p>':'')+'</div>'};
  kids.unshift({n:'case-study.txt',kind:'txt',o:'work-'+w.slug})};
 const FOLIO=()=>{const items=SD.portfolio||[];if(!items.length&&!WORKS.length)return null;const by={};WORKS.forEach(w=>by[w.name]=[]);items.forEach(it=>(by[it.project]=by[it.project]||[]).push(it));
- return Object.entries(by).map(([proj,list])=>{const ps=proj.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),kids=[],mood=list.filter(x=>x.type==='Moodboard');
+ const FOLIO0=()=>Object.entries(by).map(([proj,list])=>{const ps=proj.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),kids=[],mood=list.filter(x=>x.type==='Moodboard');
   list.filter(x=>x.type!=='Moodboard').forEach((x,i)=>{const ext=(x.src.split('?')[0].match(/\.([a-z0-9]+)$/i)||[,'jpg'])[1].toLowerCase(),is3=/^(glb|gltf|obj|stl)$/.test(ext),isPdf=ext==='pdf',id=(is3?'3d-':'cad-')+ps+'-'+i,nm=x.name.replace(/[\/]/g,'-')+'.'+ext;
    W[id]=is3?{t:nm,w:860,hh:600,flush:1,three:{src:x.src}}:{t:nm,w:860,hh:600,flush:1,cad:isPdf?{pdf:1,src:x.src,unit:'px'}:{src:x.src,unit:'px'}};kids.push({n:nm,kind:is3?'3d':'cad',o:id,cap:x.caption})});
   if(mood.length){const id='mood-'+ps;W[id]={t:'moodboard',w:760,hh:600,flush:1,mood:{t:proj+' — moodboard',real:1,sw:[],items:mood.map(x=>({src:x.src,cap:x.caption||x.name}))}};kids.push({n:'moodboard',kind:'mood',o:id})}
   const wk=WORKS.find(w=>w.name===proj);if(wk)workWin(wk,list,kids);
-  return D(ps,kids)})};
+  const dn=D(ps,kids);dn.disc=(wk&&wk.discipline&&wk.discipline[0])||'Other';return dn});
+ const nodes=FOLIO0(),order=['Architecture','Interior','Product','Furniture','Other'],groups=order.map(g=>[g,nodes.filter(n=>n.disc===g)]).filter(g=>g[1].length);
+ return groups.map(([g,ns])=>D(g.toLowerCase(),ns,{sub:ns.length+' project'+(ns.length===1?'':'s')}))};
 W.terminal={t:'terminal — zsh',w:640,hh:420,flush:1,term:1};
 W.wallpaper={t:'wallpaper',w:520,hh:330,wp:1};
 if(SD.cv){const C=SD.cv,sec=(h,rows)=>rows&&rows.length?'<h3>'+h+'</h3><table class="cvt">'+rows.join('')+'</table>':'',r=(a,b,y)=>'<tr><td>'+a+'</td><td class="m">'+esc(y||'')+'</td></tr>',
@@ -1080,7 +1082,8 @@ const dSave=()=>{try{localStorage.setItem('ah-dpos2',JSON.stringify(DPOS));local
 const layoutDesk=reset=>{const items=[...DK.querySelectorAll(':scope>.ic')];if(narrow()){items.forEach(b=>{b.style.left=b.style.top=''});return}
  const W2=DK.clientWidth,H2=DK.clientHeight,cw=92,ch=100,rows=Math.max(1,Math.floor(H2/ch)),mac=root.dataset.os!=='pc';
  if(reset)DPOS={};
- items.forEach((b,i)=>{const k=keyOf(b),col=Math.floor(i/rows),row=i%rows;let x=mac?W2-(col+1)*cw:col*cw,y=row*ch;
+ const off=!mac&&!root.classList.contains('side-off')?sideW+20:0;
+ items.forEach((b,i)=>{const k=keyOf(b),col=Math.floor(i/rows),row=i%rows;let x=mac?W2-(col+1)*cw:off+col*cw,y=row*ch;
   if(DPOS[k]){x=Math.max(0,Math.min(W2-cw,mac?W2-DPOS[k][0]:DPOS[k][0]));y=Math.max(0,Math.min(H2-ch,DPOS[k][1]))}
   b.style.left=x+'px';b.style.top=y+'px'});if(reset)dSave()};
 const sortDesk=by=>{const items=[...DK.querySelectorAll(':scope>.ic')];DSORT=by;

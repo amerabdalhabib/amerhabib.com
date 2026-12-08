@@ -5,29 +5,33 @@ builds the content files here, and pushes. Notion is never connected to GitHub: 
 
 ## Notion sources
 
+Works, Work files and Writing are **shared with creo.com.bd** and live on the page
+**Works & Writing — shared** (`430eec2cf1d38198a4ffec4d1e87268a`). This site only takes rows that are
+**Published** and have **amerhabib.com** in **Show on**.
+
 | What | Notion | Data source |
 |---|---|---|
-| Posts | Posts database (body = post) | `collection://42deec2c-f1d3-816a-82e1-000baec105ba` |
-| Projects | Projects database (body = description) | `collection://42deec2c-f1d3-8115-9df7-000b3f75b0b7` |
-| Portfolio | Portfolio database (one row per drawing/photo) | `collection://42deec2c-f1d3-8115-9c12-000be132047e` |
-| Works | Works database (one row per project; body = case study) | `collection://42eeec2c-f1d3-810e-aa98-000b3b5c3f36` |
+| Writing (posts + news) | Writing database; `Type` = Post or News; body = article | `collection://42deec2c-f1d3-816a-82e1-000baec105ba` |
+| Works | Works database; one row per project; body = case study. `Discipline` = Digital → projects folder, anything else → portfolio/<discipline>/ | `collection://42eeec2c-f1d3-810e-aa98-000b3b5c3f36` |
+| Work files | Work files database; one row per drawing/photo/model, linked to its Work | `collection://42deec2c-f1d3-8115-9c12-000be132047e` |
 | Links | Links database | `collection://42deec2c-f1d3-8192-adb0-000b78d6134f` |
 | Now (sticky note) | Now database | `collection://42deec2c-f1d3-814c-90bd-000bfea2fe34` |
 | Settings | Settings database (Key/Value) | `collection://42deec2c-f1d3-819c-8b1b-000b353a83e7` |
 | About | page `42deec2cf1d3810087b2ee163033347b` | |
 | CREO | page `42deec2cf1d3817e8534ed223cde9c9e` | |
 
-Only rows with **Published** ticked reach the site. Posts with **Featured** ticked are pinned to the top of the blog.
+Posts with **Featured** ticked are pinned to the top of the blog. Works with amerhabib.com in **Featured on** are highlighted.
+Notion's plan allows SQL on one data source per query, so query each source separately.
 
 ## Steps (same for a manual or scheduled run)
 
 1. **Read rows** with SQL (one query per data source):
-   - Posts: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, "Last edited" AS le`
-   - Projects: `url, Name, Published, Status, Slug, Link, Subdomain, Summary, Screenshot, "Order", "Last edited" AS le`
-   - Works: `url, Name, Published, Slug, Year, Kind, Role, Location, Credits, Brief, Cover, Post, "Order", "Last edited" AS le`
-   - Links / Now / Settings / Portfolio: all columns.
-2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, projects, works, links, now, settings, portfolio`
-   (rows as returned) plus `bodies: {}`.
+   - Writing → `posts`: `url, Title, Slug, Published, "date:Date:start" AS d, Tags, Excerpt, Cover, Featured, Type, "Show on", "Last edited" AS le`
+   - Works → `works`: `url, Name, Published, Slug, Year, Kind, Role, Location, Credits, Brief, Cover, Post, "Order", Discipline, Unit, "Show on", "Featured on", Status, Link, Subdomain, Screenshot, Client, Area, Sector, "Last edited" AS le`
+   - Work files → `portfolio`; Links / Now / Settings: all columns.
+2. **Write the dump** `/tmp/sync/dump.json` with keys `posts, works, links, now, settings, portfolio`
+   (rows as returned) plus `bodies: {}`. Leave out a key to keep that section as it is on the site
+   (partial sync). Add `"accept_le": true` when only properties changed, so unchanged bodies aren't refetched.
 3. **Find changed pages**: `python3 scripts/notion_sync.py stale /tmp/sync/dump.json`.
    Fetch each listed page (`include_file_urls: true`), put its `<content>` markdown in
    `bodies[url]` and its `references` map in `files`. Fetch About and CREO only if edited; put them in

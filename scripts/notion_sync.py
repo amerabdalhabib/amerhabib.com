@@ -179,13 +179,29 @@ def load_state():
     return {'pages': {}}
 
 
+SITE_KEY = 'amerhabib.com'
+
+
+def on_site(r):
+    """Published and, when the row has a Show on field, this site is ticked."""
+    if not yes(r.get('Published')):
+        return False
+    if 'Show on' not in r:
+        return True
+    return SITE_KEY in tags_of(r.get('Show on'))
+
+
+def is_digital(r):
+    return 'Digital' in tags_of(r.get('Discipline'))
+
+
 def stale(dump):
     state = load_state()['pages']
     need = []
     for kind in ('posts', 'projects', 'works'):
         for r in dump.get(kind, []):
             k = page_key(r['url'])
-            if not yes(r.get('Published')):
+            if not on_site(r):
                 continue
             le = r.get('Last edited') or r.get('le')
             if k not in state or state[k].get('le') != le or (state[k].get('md') is None and kind == 'posts' and not state[k].get('html')):
@@ -214,7 +230,7 @@ def build(dump):
     hidden = 0
     for r in rows:
         title = (r.get('Title') or '').strip()
-        if not yes(r.get('Published')):
+        if not on_site(r):
             hidden += 1
             continue
         if not title:
@@ -239,7 +255,9 @@ def build(dump):
         elif k in pages and pages[k].get('slug') in old_by_slug:
             op = old_by_slug[pages[k]['slug']]
             h, images = op.get('html', ''), op.get('images', [])
-            if pages[k].get('le') != le:
+            if pages[k].get('le') != le and dump.get('accept_le'):
+                pages[k]['le'] = le
+            elif pages[k].get('le') != le:
                 warn('"%s" changed in Notion but its body was not fetched — kept the old text' % title)
         elif slug in old_by_slug:
             op = old_by_slug[slug]
@@ -257,7 +275,7 @@ def build(dump):
         excerpt = (r.get('Excerpt') or '').strip() or plain(h)
         posts.append({'slug': slug, 'title': title, 'date': date + 'T00:00:00', 'link': '', 'excerpt': excerpt,
                       'cover': cover or None, 'images': images, 'html': h, 'tags': tags_of(r.get('Tags')),
-                      'featured': yes(r.get('Featured'))})
+                      'featured': yes(r.get('Featured')), 'type': (r.get('Type') or 'Post')})
 
     # ---------- simple pages ----------
     def page_html(key, sub):
@@ -272,8 +290,9 @@ def build(dump):
 
     # ---------- projects ----------
     projects = []
-    for r in sorted(dump.get('projects', []), key=lambda r: (r.get('Order') is None, r.get('Order') or 0)):
-        if not yes(r.get('Published')):
+    proj_rows = dump.get('projects', []) + [r for r in dump.get('works', []) if is_digital(r)]
+    for r in sorted(proj_rows, key=lambda r: (r.get('Order') is None, r.get('Order') or 0)):
+        if not on_site(r):
             continue
         name = (r.get('Name') or '').strip()
         slug = slugify(r.get('Slug') or name)
@@ -285,19 +304,20 @@ def build(dump):
         elif oldp:
             b = oldp['b']
         else:
-            b = '<p>%s</p>' % html.escape(r.get('Summary') or '')
+            b = '<p>%s</p>' % html.escape(r.get('Summary') or r.get('Brief') or '')
         shot = r.get('Screenshot') or ''
         if is_notion_file(shot):
             shot = fetch_file(shot, 'media/projects/' + slug, files) or ''
         pages[k] = {'kind': 'project', 'slug': slug, 'le': r.get('Last edited') or r.get('le')}
         projects.append({'id': 'proj-' + slug, 'n': slug, 'st': (r.get('Status') or 'Idea').lower(), 't': name,
-                         'sub': r.get('Subdomain') or '', 'url': r.get('Link') or '', 'sum': r.get('Summary') or '',
+                         'sub': r.get('Subdomain') or '', 'url': r.get('Link') or '', 'sum': r.get('Summary') or r.get('Brief') or '',
+                         'role': r.get('Role') or '',
                          'shot': local_url(shot) or None, 'b': b})
 
     # ---------- works (case studies) ----------
     works = []
-    for r in sorted(dump.get('works', []), key=lambda r: (r.get('Order') is None, r.get('Order') or 0)):
-        if not yes(r.get('Published')):
+    for r in sorted([r for r in dump.get('works', []) if not is_digital(r)], key=lambda r: (r.get('Order') is None, r.get('Order') or 0)):
+        if not on_site(r):
             continue
         name = (r.get('Name') or '').strip()
         slug = slugify(r.get('Slug') or name)
@@ -317,7 +337,12 @@ def build(dump):
         pages[k] = {'kind': 'work', 'slug': slug, 'le': r.get('Last edited') or r.get('le')}
         works.append({'slug': slug, 'name': name, 'year': r.get('Year') or '', 'kind': r.get('Kind') or '',
                       'role': r.get('Role') or '', 'location': r.get('Location') or '', 'credits': r.get('Credits') or '',
-                      'brief': r.get('Brief') or '', 'cover': local_url(cover) or None, 'post': r.get('Post') or '', 'html': b})
+                      'brief': r.get('Brief') or '', 'cover': local_url(cover) or None, 'post': r.get('Post') or '', 'html': b,
+                      'discipline': tags_of(r.get('Discipline')), 'unit': r.get('Unit') or '', 'status': r.get('Status') or '',
+                      'client': r.get('Client') or '', 'area': r.get('Area') or '', 'sector': tags_of(r.get('Sector')),
+                      'featured': SITE_KEY in tags_of(r.get('Featured on'))})
+    work_names = {page_key(r['url']): (r.get('Name') or '').strip() for r in dump.get('works', [])}
+    work_live = {page_key(r['url']) for r in dump.get('works', []) if on_site(r)}
 
     links = [[r.get('Label') or '', r.get('Handle') or '', r.get('Link') or '', r.get('Icon') or '•']
              for r in sorted(dump.get('links', []), key=lambda r: r.get('Order') or 0) if yes(r.get('Published')) and r.get('Link')]
@@ -328,7 +353,12 @@ def build(dump):
     for r in sorted(dump.get('portfolio', []), key=lambda r: r.get('Order') or 0):
         if not yes(r.get('Published')):
             continue
-        proj = r.get('Project') or 'Untitled'
+        rel = tags_of(r.get('Work')) if r.get('Work') else []
+        proj = next((work_names.get(page_key(u)) for u in rel if work_names.get(page_key(u))), None) or r.get('Project') or 'Untitled'
+        if rel and not any(page_key(u) in work_live for u in rel):
+            continue
+        if not rel and proj in work_names.values() and proj not in {work_names[k] for k in work_live}:
+            continue
         src = r.get('File link') or ''
         fl = tags_of(r.get('File')) if r.get('File') else []
         if fl:
@@ -359,6 +389,14 @@ def build(dump):
         'links': links, 'projects': projects, 'now': now, 'about': about, 'creo': creo, 'portfolio': folio, 'works': works,
         'cv': old_site.get('cv'),  # edited in content/site.js, kept across syncs
     }
+    # partial sync: sections missing from the dump keep their current values
+    for key in ('links', 'now', 'portfolio'):
+        if key not in dump and old_site.get(key) is not None:
+            site[key] = old_site[key]
+    if 'settings' not in dump:
+        for key in ('status', 'spotify', 'youtube', 'videos', 'tagline', 'em', 'wa'):
+            if key in old_site:
+                site[key] = old_site[key]
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
     old_blog['posts'] = posts
     old_blog['about'] = {'title': 'About', 'html': about or (old_blog.get('about') or {}).get('html', ''), 'images': [], 'link': ''}
