@@ -13,3 +13,7 @@
 
 /content/*
   Cache-Control: no-cache
+
+/apps/prayer/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)

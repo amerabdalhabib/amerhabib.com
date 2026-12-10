@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer times — Amer Habib</title>
+<meta name="description" content="Today's prayer times wherever you are, a verse of the day, and free email reminders 15 minutes before each prayer.">
+<meta property="og:title" content="Prayer times — amerhabib.com">
+<meta property="og:description" content="Prayer times wherever you are, plus free email reminders before each prayer.">
+<meta property="og:image" content="https://amerhabib.com/assets/og/home.png">
+<meta name="theme-color" content="#0e0f0d">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0f0d;--win:#151714;--bar:#1a1c18;--side:#121411;--hi:#1c211c;--line:#2a2d28;--line2:#23261f;--field:#34372f;--ink:#e8e6df;--ink2:#b9b6ad;--dim:#a8a59c;--mute:#8f8c83;--acc:#6fcaa6;--gold:#e4b84d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.6 "JetBrains Mono","Hind Siliguri",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:#9fd9c1}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:var(--ink)}
+input::placeholder{color:#7d7a72}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ar{font-family:Amiri,serif}
+.k{font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.bar{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 20px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--dim)}
+.bar .l{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.bar .home{color:var(--ink);text-decoration:none;font-weight:700}
+.lang{display:flex;border:1px solid var(--field);border-radius:6px;overflow:hidden;background:none;padding:0}
+.lang span{height:30px;min-width:44px;padding:0 10px;display:grid;place-items:center;font-size:12px;color:var(--dim)}
+.lang span.on{background:var(--acc);color:var(--bg);font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 64px}
+.win{border:1px solid var(--line);border-radius:10px;background:var(--win);overflow:hidden}
+.tb{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bar)}
+.tb i{width:12px;height:12px;border-radius:50%;display:block}
+.tb span{flex:1;text-align:center;font-size:12px;color:var(--dim)}
+.locbar{padding:20px 32px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn-o{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:6px;background:transparent;border:1px solid var(--field)}
+.btn-o.on{background:var(--hi);color:var(--acc);border-color:var(--acc)}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:12px;top:14px}
+.search input{width:100%;height:44px;padding:0 12px 0 38px;background:var(--bg);border:1px solid var(--field);border-radius:6px}
+.results{position:absolute;left:0;right:0;top:48px;z-index:20;background:var(--win);border:1px solid var(--field);border-radius:6px;overflow:hidden;display:none}
+.results.show{display:block}
+.results button{display:block;width:100%;text-align:left;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line2)}
+.results button:last-child{border-bottom:0}
+.results button:hover,.results button:focus-visible{background:var(--hi)}
+.results small{display:block;color:var(--mute);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 12px;border-radius:18px;font-size:13px;background:transparent;border:1px solid var(--field)}
+.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.grid{display:flex;flex-wrap:wrap}
+.hero{flex:1 1 420px;min-width:0;padding:36px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:2px solid var(--acc)}
+.hero h1{margin:0;font-size:64px;line-height:1;font-weight:700;letter-spacing:-2px}
+.hero .ar{font-size:40px;line-height:1.2;color:var(--acc)}
+.hero .t{margin:14px 0 0;font-size:26px;font-weight:700;color:var(--acc)}
+.hero .in{margin:0;font-size:15px;color:var(--ink2)}
+.hero .where{margin:24px 0 0;font-size:13px;color:var(--dim)}
+.hero .where b{color:var(--ink)}
+.list{flex:1 1 380px;min-width:0;padding:28px 32px}
+.list p{margin:0 0 6px;color:var(--dim)}
+.pr{display:flex;align-items:center;gap:10px;padding:13px 10px;border-bottom:1px solid var(--line2);font-size:17px}
+.pr:last-child{border-bottom:0}
+.pr .m{width:16px;color:var(--acc)}
+.pr .n{flex:1}
+.pr .n .ar{font-size:15px;color:var(--mute)}
+.pr .v{font-weight:700}
+.pr.next{background:var(--hi);border-radius:4px}
+.pr.next .v{color:var(--acc)}
+.pr.past{color:var(--mute)}
+.pr.sun{padding:8px 10px;font-size:13px;color:var(--mute);font-style:italic}
+.pr.sun .v{font-weight:400}
+.verse{padding:28px 32px;border-top:1px solid var(--line);background:var(--side)}
+.verse .k{margin:0 0 10px;color:var(--acc)}
+.verse .a{margin:0;font-size:28px;line-height:1.8;text-align:right}
+.verse .e{margin:10px 0 0;max-width:760px;font-size:17px;line-height:1.6}
+.verse .r{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.cta{padding:24px 32px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cta div{flex:1 1 360px;min-width:0}
+.cta b{display:block;font-size:16px}
+.cta span{font-size:13px;color:var(--dim)}
+.btn{height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700}
+.btn[disabled]{opacity:.6;cursor:wait}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;font-size:12px;color:var(--mute)}
+.note{margin:0 0 16px;padding:12px 16px;border:1px solid var(--acc);border-radius:8px;background:var(--hi);color:var(--ink);display:none}
+.note.show{display:block}
+.note.err{border-color:#e0605a}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,9,7,.82);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.ov.show{display:flex}
+.dlg{width:100%;max-width:460px;border:1px solid var(--field);border-radius:10px;background:var(--win);overflow:hidden;margin:auto}
+.dlg .tb{padding:0 0 0 16px}
+.dlg .tb span{text-align:left}
+.x{width:44px;height:40px;background:none;border:0;display:grid;place-items:center}
+form{padding:24px;display:flex;flex-direction:column;gap:16px}
+form .h{margin:0;font-size:18px;font-weight:700}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.lg{font-size:12px;color:var(--dim)}
+.f input{height:44px;padding:0 12px;background:var(--bg);border:1px solid var(--field);border-radius:6px}
+.locrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.locrow button{height:32px;background:none;border:0;color:var(--acc)}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:8px}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st{padding:5px;border-radius:8px;font-size:11px;background:transparent;border:2px solid var(--field)}
+.st.on{border-color:var(--acc);font-weight:700}
+.st .p{height:56px;padding:6px 8px;text-align:left;border-bottom-width:2px;border-bottom-style:solid}
+.st .p b{display:block;font-size:15px;line-height:1.25;font-weight:400}
+.st .p small{display:block;font:700 9px Arial,sans-serif}
+.st span{display:block;padding-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fine{margin:0;font-size:12px;color:var(--mute)}
+.err-t{margin:0;font-size:13px;color:#f08a84;display:none}
+.done{padding:24px;display:none;flex-direction:column;gap:14px}
+.done.show{display:flex}
+.done .k{color:var(--acc);margin:0}
+.done b{font-size:22px}
+.done p{margin:0;color:var(--ink2)}
+.ghost{height:44px;align-self:flex-start;padding:0 16px;background:transparent;border:1px solid var(--field);border-radius:6px}
+.unsub{font-size:12px;color:var(--mute)}
+@media (max-width:640px){.bar .l span{display:none}main{padding:20px 12px 48px}.locbar,.hero,.list,.verse,.cta{padding-left:20px;padding-right:20px}.hero{border-right:0;border-bottom:1px solid var(--line)}.hero h1{font-size:52px}.hero .ar{font-size:34px}.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="l"><a class="home" href="/">hello@amerhabib.com:~$</a><span>amerhabib.com/apps/prayer</span></div>
+  <button class="lang" id="lang" type="button" aria-label="Language: English or Bangla"><span data-l="en">EN</span><span data-l="bn">বাং</span></button>
+</header>
+
+<main>
+  <p class="note" id="note" role="status"></p>
+  <section class="win" aria-labelledby="nextName">
+    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>~/amerhabib/prayer — times.app</span></div>
+
+    <div class="locbar">
+      <button type="button" class="btn-o" id="locate">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+        <span data-t="nearYou"></span>
+      </button>
+      <div class="search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8f8c83" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="results" data-ph="search">
+        <div class="results" id="results" role="listbox"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="grid">
+      <div class="hero">
+        <p class="k" style="margin:0;color:var(--acc)">$ <span data-t="next"></span></p>
+        <div class="row">
+          <h1 id="nextName">—</h1>
+          <span class="ar" id="nextAr" dir="rtl" lang="ar"></span>
+        </div>
+        <p class="t" id="nextTime">&nbsp;</p>
+        <p class="in" id="nextIn">&nbsp;</p>
+        <p class="where"><b id="place">…</b><br><span id="dateLine"></span> · <span id="localNow"></span></p>
+      </div>
+      <div class="list">
+        <p class="k" data-t="today"></p>
+        <div id="rows"></div>
+      </div>
+    </div>
+
+    <div class="verse" id="verse" hidden>
+      <p class="k">$ <span data-t="verse"></span></p>
+      <p class="a ar" id="vA" dir="rtl" lang="ar"></p>
+      <p class="e" id="vT"></p>
+      <p class="r" id="vR"></p>
+    </div>
+
+    <div class="cta">
+      <div><b data-t="ctaTitle"></b><span data-t="ctaBody"></span></div>
+      <button type="button" class="btn" id="open" data-t="ctaBtn"></button>
+    </div>
+  </section>
+  <footer><span data-t="foot"></span><a href="/">amerhabib.com</a></footer>
+</main>
+
+<div class="ov" id="ov">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+    <div class="tb"><span>~/amerhabib/prayer — <span id="dlgMode">subscribe</span></span><button type="button" class="x" id="close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form id="form" novalidate>
+      <p class="h" id="dlgH"></p>
+      <div class="f"><label for="fName" data-t="name"></label><input id="fName" name="name" type="text" autocomplete="given-name" maxlength="80"></div>
+      <div class="f" id="emailWrap"><label for="fEmail" data-t="email"></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254"></div>
+      <div class="locrow"><span><span style="color:var(--dim)" data-t="location"></span> <span id="fLoc"></span></span><button type="button" id="changeLoc" data-t="change"></button></div>
+      <fieldset>
+        <legend class="lg" data-t="style"></legend>
+        <div class="styles" id="styles"></div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err-t" id="err" role="alert"></p>
+      <button type="submit" class="btn" id="submit"></button>
+      <p class="fine" id="fine"></p>
+      <a class="unsub" id="unsub" hidden data-t="unsubscribe"></a>
+    </form>
+    <div class="done" id="done">
+      <p class="k">$ subscribe ✓</p>
+      <b id="doneT"></b>
+      <p id="doneB"></p>
+      <button type="button" class="ghost" id="back" data-t="back"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const API = 'https://n8n.creo.com.bd/webhook/prayer';
+const $ = (id) => document.getElementById(id);
+const T = {
+  en: { nearYou: 'Use my location', locating: 'Finding you…', search: 'Search any city in the world…', next: 'next prayer', today: "Today's times", verse: 'verse of the day',
+    ctaTitle: 'Get an email before each prayer', ctaBody: '15 minutes before every prayer, plus the day’s schedule just after midnight. Free.', ctaBtn: 'Email me reminders →',
+    foot: 'Times follow the location you pick.', name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
+    subscribe: 'Subscribe →', save: 'Save changes →', fine: 'One email to confirm. One click to unsubscribe.', fineManage: 'Changes apply from the next reminder.',
+    hSub: 'Get an email before each prayer', hManage: 'Your reminder settings', unsubscribe: 'Unsubscribe from all reminders',
+    doneTitle: 'Check your inbox.', doneBody: 'We sent a confirmation link to', manageTitle: 'You’re already subscribed.', manageBody: 'We emailed a link to change your settings to',
+    savedTitle: 'Saved.', savedBody: 'Your next reminder will use these settings.', back: '← back to prayer times',
+    in: (h, m) => `in ${h ? h + 'h ' : ''}${m}m`, now: 'now', tomorrow: 'tomorrow',
+    confirmed: 'You’re subscribed. Your first schedule arrives at 00:05, and reminders 15 minutes before each prayer.', badLink: 'That link didn’t work. Try signing up again.',
+    unsubscribed: 'You’ve been unsubscribed. No more reminder emails.', emailBad: 'Please enter a valid email.', fail: 'Something went wrong. Please try again.',
+    yourLoc: 'Your location', noLoc: 'Location is off for this site. Search for your city instead.', loadFail: 'Couldn’t load prayer times. Try again in a moment.',
+    names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], styles: ['Terminal', 'Editorial', 'Dark', 'Auto'] },
+  bn: { nearYou: 'আমার অবস্থান', locating: 'খোঁজা হচ্ছে…', search: 'বিশ্বের যেকোনো শহর খুঁজুন…', next: 'পরবর্তী নামাজ', today: 'আজকের সময়সূচি', verse: 'আজকের আয়াত',
+    ctaTitle: 'প্রতি নামাজের আগে ইমেইল পান', ctaBody: 'প্রতিটি নামাজের ১৫ মিনিট আগে, আর মধ্যরাতের পর দিনের সময়সূচি। বিনামূল্যে।', ctaBtn: 'ইমেইল রিমাইন্ডার চালু করুন →',
+    foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
+    subscribe: 'সাবস্ক্রাইব করুন →', save: 'পরিবর্তন সংরক্ষণ করুন →', fine: 'নিশ্চিত করতে একটি ইমেইল। এক ক্লিকে আনসাবস্ক্রাইব।', fineManage: 'পরবর্তী রিমাইন্ডার থেকে কার্যকর হবে।',
+    hSub: 'প্রতি নামাজের আগে ইমেইল পান', hManage: 'আপনার রিমাইন্ডার সেটিংস', unsubscribe: 'সব রিমাইন্ডার বন্ধ করুন',
+    doneTitle: 'ইনবক্স দেখুন।', doneBody: 'নিশ্চিতকরণ লিংক পাঠানো হয়েছে:', manageTitle: 'আপনি আগেই সাবস্ক্রাইব করেছেন।', manageBody: 'সেটিংস বদলানোর লিংক পাঠানো হয়েছে:',
+    savedTitle: 'সংরক্ষিত হয়েছে।', savedBody: 'পরবর্তী রিমাইন্ডার থেকে এই সেটিংস কার্যকর হবে।', back: '← নামাজের সময়ে ফিরুন',
+    in: (h, m) => `${h ? h + ' ঘ ' : ''}${m} মি বাকি`, now: 'এখন', tomorrow: 'আগামীকাল',
+    confirmed: 'সাবস্ক্রাইব সম্পন্ন। প্রথম সময়সূচি আসবে রাত ১২:০৫-এ, আর প্রতি নামাজের ১৫ মিনিট আগে রিমাইন্ডার।', badLink: 'লিংকটি কাজ করেনি। আবার সাইন আপ করুন।',
+    unsubscribed: 'আনসাবস্ক্রাইব করা হয়েছে। আর কোনো রিমাইন্ডার ইমেইল আসবে না।', emailBad: 'সঠিক ইমেইল দিন।', fail: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',
+    yourLoc: 'আপনার অবস্থান', noLoc: 'এই সাইটে লোকেশন বন্ধ। শহরের নাম লিখে খুঁজুন।', loadFail: 'নামাজের সময় আনা যায়নি। একটু পরে আবার চেষ্টা করুন।',
+    names: ['ফজর', 'সূর্যোদয়', 'যোহর', 'আসর', 'মাগরিব', 'এশা'], styles: ['টার্মিনাল', 'এডিটোরিয়াল', 'ডার্ক', 'অটো'] },
+};
+const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+const AR = ['الفجر', '', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+const CITIES = [
+  { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', label: 'Dhaka, Bangladesh', lat: 23.8103, lng: 90.4125, tz: 'Asia/Dhaka' },
+  { id: 'kl', en: 'Kuala Lumpur', bn: 'কুয়ালালামপুর', label: 'Kuala Lumpur, Malaysia', lat: 3.139, lng: 101.6869, tz: 'Asia/Kuala_Lumpur' },
+  { id: 'london', en: 'London', bn: 'লন্ডন', label: 'London, United Kingdom', lat: 51.5074, lng: -0.1278, tz: 'Europe/London' },
+  { id: 'makkah', en: 'Makkah', bn: 'মক্কা', label: 'Makkah, Saudi Arabia', lat: 21.3891, lng: 39.8579, tz: 'Asia/Riyadh' },
+  { id: 'ny', en: 'New York', bn: 'নিউ ইয়র্ক', label: 'New York, United States', lat: 40.7128, lng: -74.006, tz: 'America/New_York' },
+];
+const STYLES = [
+  { id: 'terminal', p: 'background:#151714;border:1px solid #2a2d28;border-bottom-color:#6fcaa6;font-family:JetBrains Mono,monospace', b: 'color:#e8e6df;font-weight:700;font-size:13px', s: 'color:#6fcaa6' },
+  { id: 'editorial', p: 'background:#fffdf8;border:1px solid #e3dccd;border-bottom-color:#0d5c46;font-family:Georgia,serif', b: 'color:#1c1917', s: 'color:#0d5c46' },
+  { id: 'dark', p: 'background:#1b1915;border:1px solid #2f2b24;border-bottom-color:#6fcaa6;font-family:Georgia,serif', b: 'color:#f2eee6', s: 'color:#6fcaa6' },
+  { id: 'auto', p: 'background:linear-gradient(90deg,#fffdf8 50%,#1b1915 50%);border:1px solid #2f2b24;border-bottom-color:#6fcaa6', b: '', s: '' },
+];
+
+let lang = /googtrans=\/en\/bn/.test(document.cookie) ? 'bn' : 'en';
+let loc = null, data = null, verse = null, located = false, theme = 'terminal', token = null, mode = 'subscribe';
+const t = () => T[lang];
+const bnDigits = (s) => lang === 'bn' ? String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const fmt = (iso, opts) => { try { return new Intl.DateTimeFormat('en-US', { timeZone: loc.tz, ...opts }).format(new Date(iso)); } catch (e) { return ''; } };
+const time = (iso) => bnDigits(fmt(iso, { hour: 'numeric', minute: '2-digit' }));
+async function get(path, qs) {
+  const u = new URL(API + path);
+  Object.entries(qs || {}).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u, { mode: 'cors' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function post(path, body) {
+  const r = await fetch(API + path, { method: 'POST', mode: 'cors', body: new URLSearchParams(body) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok && !j.error) j.error = t().fail;
+  return j;
+}
+function note(msg, err) { const n = $('note'); n.textContent = msg; n.className = 'note show' + (err ? ' err' : ''); }
+
+// ---------- language ----------
+function setCookie(v) {
+  const h = location.hostname, parts = h.split('.');
+  const doms = ['', h, '.' + h].concat(parts.length > 2 ? ['.' + parts.slice(-2).join('.')] : []);
+  doms.forEach((d) => { document.cookie = 'googtrans=' + (v || '') + ';path=/' + (d ? ';domain=' + d : '') + (v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT'); });
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  $('q').placeholder = t().search; $('q').setAttribute('aria-label', t().search);
+  document.querySelectorAll('#lang span').forEach((s) => s.classList.toggle('on', s.dataset.l === lang));
+  $('lang').title = lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন';
+  drawChips(); drawStyles(); render(); drawVerse(); drawDialog();
+}
+$('lang').addEventListener('click', () => { lang = lang === 'bn' ? 'en' : 'bn'; setCookie(lang === 'bn' ? '/en/bn' : ''); applyLang(); });
+
+// ---------- location ----------
+function drawChips() {
+  $('chips').innerHTML = CITIES.map((c) => `<button type="button" class="chip${loc && !located && loc.id === c.id ? ' on' : ''}" data-c="${c.id}">${esc(c[lang])}</button>`).join('');
+}
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) setLoc(CITIES.find((c) => c.id === b.dataset.c), false); });
+async function setLoc(l, isHere) {
+  loc = l; located = !!isHere; store.set('prayer-loc', { ...l, here: located });
+  $('locate').classList.toggle('on', located);
+  drawChips(); $('place').textContent = l.label; $('fLoc').textContent = l.label;
+  data = null; render();
+  try {
+    const r = await get('/times', { lat: l.lat, lng: l.lng, tz: l.tz });
+    if (!r.ok) throw new Error();
+    if (loc !== l) return;
+    data = r; render();
+  } catch (e) { if (loc === l) note(t().loadFail, true); }
+}
+function locate(silent) {
+  if (!navigator.geolocation) { if (!silent) note(t().noLoc, true); return; }
+  const lbl = $('locate').querySelector('span'); if (!silent) lbl.textContent = t().locating;
+  navigator.geolocation.getCurrentPosition(async (p) => {
+    lbl.textContent = t().nearYou;
+    const lat = +p.coords.latitude.toFixed(4), lng = +p.coords.longitude.toFixed(4);
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let label = t().yourLoc;
+    try { const r = await get('/geo', { lat, lng }); if (r.ok && r.label) label = r.label; } catch (e) {}
+    setLoc({ id: 'here', label, lat, lng, tz }, true);
+  }, () => { lbl.textContent = t().nearYou; if (!silent) note(t().noLoc, true); }, { timeout: 12000, maximumAge: 600000 });
+}
+$('locate').addEventListener('click', () => locate(false));
+
+let qTimer, qSeq = 0;
+$('q').addEventListener('input', () => {
+  clearTimeout(qTimer);
+  const v = $('q').value.trim();
+  if (v.length < 2) { $('results').classList.remove('show'); return; }
+  qTimer = setTimeout(async () => {
+    const seq = ++qSeq;
+    try {
+      const r = await get('/geo', { q: v });
+      if (seq !== qSeq) return;
+      const list = (r.results || []);
+      $('results').innerHTML = list.length ? list.map((x, i) => `<button type="button" role="option" data-i="${i}">${esc(x.label)}<small>${esc(x.sub)}</small></button>`).join('') : `<button type="button" disabled>—</button>`;
+      $('results')._list = list;
+      $('results').classList.add('show');
+    } catch (e) {}
+  }, 300);
+});
+$('results').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const x = $('results')._list[+b.dataset.i];
+  $('results').classList.remove('show'); $('q').value = '';
+  setLoc({ id: 'q:' + x.lat + ',' + x.lng, label: x.label, lat: x.lat, lng: x.lng, tz: x.tz }, false);
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $('results').classList.remove('show'); });
+
+// ---------- times ----------
+function render() {
+  const rows = $('rows');
+  if (!loc) return;
+  $('place').textContent = loc.label;
+  const now = new Date();
+  $('dateLine').textContent = bnDigits(new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: loc.tz, weekday: 'long', day: 'numeric', month: 'long' }).format(now));
+  $('localNow').textContent = bnDigits(fmt(now, { hour: 'numeric', minute: '2-digit' }));
+  if (!data) { rows.innerHTML = KEYS.map((k, i) => `<div class="pr${i === 1 ? ' sun' : ''}"><span class="m"></span><span class="n">${t().names[i]}</span><span class="v">—</span></div>`).join(''); return; }
+  const tm = data.times;
+  let nextI = [0, 2, 3, 4, 5].find((i) => new Date(tm[KEYS[i]]) > now);
+  const tomorrow = nextI === undefined;
+  if (tomorrow) nextI = 0;
+  rows.innerHTML = KEYS.map((k, i) => {
+    const past = !tomorrow && new Date(tm[k]) <= now;
+    const cls = ['pr', i === 1 ? 'sun' : '', i === nextI && !tomorrow ? 'next' : '', past && i !== nextI ? 'past' : ''].join(' ');
+    return `<div class="${cls}"><span class="m">${i === nextI && !tomorrow ? '▸' : ''}</span><span class="n">${t().names[i]}${AR[i] ? ` <span class="ar">· ${AR[i]}</span>` : ''}</span><span class="v">${time(tm[k])}</span></div>`;
+  }).join('');
+  const nt = new Date(tm[KEYS[nextI]]); if (tomorrow) nt.setDate(nt.getDate() + 1);
+  const mins = Math.max(0, Math.round((nt - now) / 60000));
+  $('nextName').textContent = t().names[nextI];
+  $('nextAr').textContent = AR[nextI];
+  $('nextTime').textContent = time(nt) + (tomorrow ? ' · ' + t().tomorrow : '');
+  $('nextIn').textContent = mins === 0 ? t().now : bnDigits(t().in(Math.floor(mins / 60), mins % 60));
+}
+setInterval(render, 30000);
+
+// ---------- verse ----------
+function drawVerse() {
+  if (!verse) return;
+  const tr = verse.translations || {};
+  $('vA').textContent = verse.arabic;
+  $('vT').textContent = '“' + ((lang === 'bn' && tr.bengali) || tr.sahih_international || '') + '”';
+  $('vR').textContent = lang === 'bn' ? bnDigits(`${verse.surah && verse.surah.english} ${verse.surah && verse.surah.number}:${verse.ayah}`) : verse.ref;
+  $('verse').hidden = false;
+}
+get('/verse').then((r) => { if (r.ok) { verse = r; drawVerse(); } }).catch(() => {});
+
+// ---------- dialog ----------
+function drawStyles() {
+  $('styles').innerHTML = STYLES.map((s, i) => `<button type="button" class="st${theme === s.id ? ' on' : ''}" aria-pressed="${theme === s.id}" data-s="${s.id}"><div class="p" aria-hidden="true" style="${s.p}">${s.b ? `<b style="${s.b}">Fajr</b><small style="${s.s}">5:56 AM</small>` : ''}</div><span>${t().styles[i]}</span></button>`).join('');
+}
+$('styles').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { theme = b.dataset.s; drawStyles(); } });
+function drawDialog() {
+  const m = mode === 'manage';
+  $('dlgH').textContent = m ? t().hManage : t().hSub;
+  $('dlgMode').textContent = m ? 'settings' : 'subscribe';
+  $('emailWrap').hidden = m;
+  $('submit').textContent = m ? t().save : t().subscribe;
+  $('fine').textContent = m ? t().fineManage : t().fine;
+  $('unsub').hidden = !m;
+  if (m) $('unsub').href = `${API}/unsubscribe?t=${encodeURIComponent(token)}`;
+  if (loc) $('fLoc').textContent = loc.label;
+}
+let lastFocus = null;
+function openDlg() {
+  lastFocus = document.activeElement;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  $('form').style.display = ''; $('done').classList.remove('show'); $('err').style.display = 'none';
+  drawDialog(); $('ov').classList.add('show');
+  setTimeout(() => (mode === 'manage' ? $('fName') : ($('fName').value ? $('fEmail') : $('fName'))).focus(), 50);
+}
+function closeDlg() { $('ov').classList.remove('show'); if (lastFocus) lastFocus.focus(); }
+$('open').addEventListener('click', openDlg);
+$('close').addEventListener('click', closeDlg);
+$('back').addEventListener('click', closeDlg);
+$('changeLoc').addEventListener('click', () => { closeDlg(); $('q').focus(); });
+$('ov').addEventListener('click', (e) => { if (e.target === $('ov')) closeDlg(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('ov').classList.contains('show')) closeDlg(); });
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('err'); err.style.display = 'none';
+  const email = $('fEmail').value.trim();
+  if (mode !== 'manage' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = t().emailBad; err.style.display = 'block'; $('fEmail').focus(); return; }
+  if (!loc) return;
+  const btn = $('submit'); btn.disabled = true;
+  const body = { name: $('fName').value.trim(), lat: loc.lat, lng: loc.lng, tz: loc.tz, label: loc.label, theme, lang, website: e.target.website.value };
+  const r = mode === 'manage' ? await post('/update', { ...body, t: token }).catch(() => ({})) : await post('/subscribe', { ...body, email }).catch(() => ({}));
+  btn.disabled = false;
+  if (!r.ok) { err.textContent = r.error || t().fail; err.style.display = 'block'; return; }
+  const title = mode === 'manage' ? t().savedTitle : r.mode === 'manage' ? t().manageTitle : t().doneTitle;
+  const text = mode === 'manage' ? t().savedBody : (r.mode === 'manage' ? t().manageBody : t().doneBody) + ' ';
+  $('doneT').textContent = title;
+  $('doneB').innerHTML = esc(text) + (mode === 'manage' ? '' : `<strong style="color:var(--ink)">${esc(email)}</strong>`);
+  $('form').style.display = 'none'; $('done').classList.add('show'); $('back').focus();
+});
+
+// ---------- start ----------
+const qs = new URLSearchParams(location.search);
+if (qs.has('confirmed')) note(qs.get('confirmed') === '1' ? t().confirmed : t().badLink, qs.get('confirmed') !== '1');
+if (qs.has('unsubscribed')) note(qs.get('unsubscribed') === '1' ? t().unsubscribed : t().badLink, qs.get('unsubscribed') !== '1');
+token = qs.get('t');
+if (qs.has('confirmed') || qs.has('unsubscribed') || token) history.replaceState(null, '', location.pathname);
+
+applyLang();
+(async () => {
+  if (token) {
+    try {
+      const me = await get('/me', { t: token });
+      if (me.ok) {
+        mode = 'manage'; theme = me.theme || 'terminal'; $('fName').value = me.name || '';
+        if (me.lang === 'bn' || me.lang === 'en') { lang = me.lang; }
+        await setLoc({ id: 'me', label: me.label, lat: me.lat, lng: me.lng, tz: me.tz }, false);
+        applyLang(); openDlg(); return;
+      }
+    } catch (e) {}
+    token = null; note(t().badLink, true);
+  }
+  const saved = store.get('prayer-loc');
+  if (saved && saved.tz) { setLoc(saved, saved.here); return; }
+  // First visit: start from the device's own timezone, then refine with GPS if already allowed.
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
+  const guess = CITIES.find((c) => c.tz === tz);
+  if (guess) setLoc(guess, false);
+  else {
+    try {
+      const city = tz.split('/').pop().replace(/_/g, ' ');
+      const r = await get('/geo', { q: city });
+      const hit = (r.results || []).find((x) => x.tz === tz) || (r.results || [])[0];
+      setLoc(hit ? { id: 'tz', label: hit.label, lat: hit.lat, lng: hit.lng, tz: hit.tz } : CITIES[0], false);
+    } catch (e) { setLoc(CITIES[0], false); }
+  }
+  try { const p = await navigator.permissions.query({ name: 'geolocation' }); if (p.state === 'granted') locate(true); } catch (e) {}
+})();
+})();
+</script>
+</body>
+</html>
