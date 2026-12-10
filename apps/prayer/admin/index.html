@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prayer — admin</title>
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0f0d;--win:#151714;--bar:#1a1c18;--hi:#1c211c;--line:#2a2d28;--line2:#23261f;--field:#34372f;--ink:#e8e6df;--ink2:#b9b6ad;--dim:#a8a59c;--mute:#8f8c83;--acc:#6fcaa6;--gold:#e4b84d;--red:#f08a84}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:#9fd9c1}
+button,input,select{font:inherit;color:inherit}
+.bar{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 20px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--dim)}
+.bar b{color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+.win{border:1px solid var(--line);border-radius:10px;background:var(--win);overflow:hidden;margin-bottom:20px}
+.tb{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bar);font-size:12px;color:var(--dim)}
+.tb i{width:10px;height:10px;border-radius:50%;display:block}
+.tb span{flex:1}
+.pad{padding:18px 20px}
+.k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl input,.ctl select{height:40px;padding:0 12px;background:var(--bg);border:1px solid var(--field);border-radius:6px}
+.btn{height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700;cursor:pointer}
+.ghost{height:40px;padding:0 14px;border:1px solid var(--field);border-radius:6px;background:none;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line)}
+.kpi{background:var(--win);padding:16px 20px}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi span{font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.grid .win{margin:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-weight:400;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+td.n{text-align:right;font-weight:700}
+.scroll{overflow-x:auto}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;border:1px solid var(--field)}
+.st.active{color:var(--acc);border-color:var(--acc)}.st.pending{color:var(--gold);border-color:var(--gold)}.st.unsubscribed{color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.chart div{flex:1;min-width:4px;background:var(--acc);border-radius:2px 2px 0 0;position:relative;opacity:.9}
+.chart div:hover{opacity:1;outline:1px solid var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
+.meter{height:6px;background:var(--line2);border-radius:3px;overflow:hidden;margin-top:3px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.empty{color:var(--mute);padding:10px 0}
+.err{color:var(--red)}
+.mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/apps/prayer/admin</span><a href="/apps/prayer/">← prayer times</a></header>
+<main>
+  <section class="win" id="login">
+    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>~/amerhabib/prayer — admin.app</span></div>
+    <form class="pad ctl" id="lf">
+      <label for="key" class="mute">admin key</label>
+      <input id="key" type="password" autocomplete="current-password" size="30" required>
+      <button class="btn" type="submit">Open →</button>
+      <span class="err" id="lerr"></span>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="ctl" style="margin-bottom:16px">
+      <label for="days" class="mute">period</label>
+      <select id="days"><option value="1">24 hours</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select>
+      <button class="ghost" id="reload" type="button">Refresh</button>
+      <button class="ghost" id="csv" type="button">Export subscribers (CSV)</button>
+      <button class="ghost" id="logout" type="button">Log out</button>
+      <span class="mute" id="gen"></span>
+    </div>
+
+    <section class="win"><div class="kpis" id="kpis"></div></section>
+
+    <section class="win"><div class="pad">
+      <p class="k">$ visitors per day</p>
+      <div class="chart" id="chart"></div>
+      <div class="axis" id="axis"></div>
+    </div></section>
+
+    <section class="win"><div class="pad">
+      <p class="k">$ subscribers</p>
+      <div class="scroll"><table id="subs"></table></div>
+    </div></section>
+
+    <div class="grid">
+      <section class="win"><div class="pad"><p class="k">$ locations viewed</p><table id="places"></table></div></section>
+      <section class="win"><div class="pad"><p class="k">$ countries</p><table id="countries"></table></div></section>
+      <section class="win"><div class="pad"><p class="k">$ funnel</p><table id="events"></table></div></section>
+      <section class="win"><div class="pad"><p class="k">$ came from</p><table id="refs"></table></div></section>
+      <section class="win"><div class="pad"><p class="k">$ language · device</p><table id="ld"></table></div></section>
+    </div>
+
+    <section class="win" style="margin-top:20px"><div class="pad">
+      <p class="k">$ latest activity</p>
+      <div class="scroll"><table id="recent"></table></div>
+    </div></section>
+    <p class="mute" style="font-size:12px">Visits are anonymous: a random id per browser, no IP addresses. Country comes from the request when available.</p>
+  </div>
+</main>
+<script>
+(() => {
+const API = 'https://n8n.creo.com.bd/webhook/prayer/admin';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const getKey = () => { try { return localStorage.getItem('prayer-admin') || ''; } catch (e) { return ''; } };
+const setKey = (k) => { try { k ? localStorage.setItem('prayer-admin', k) : localStorage.removeItem('prayer-admin'); } catch (e) {} };
+const EVENT_NAMES = { view: 'Opened the page', city: 'Picked a quick city', search: 'Searched a city', locate: 'Used their location', open: 'Opened sign-up', code_sent: 'Asked for a code', subscribed: 'Verified & subscribed', updated: 'Changed settings' };
+const ORDER = ['view', 'locate', 'search', 'city', 'open', 'code_sent', 'subscribed', 'updated'];
+let last = null;
+
+async function load() {
+  const k = getKey(); if (!k) return showLogin();
+  $('gen').textContent = 'loading…';
+  let r;
+  try {
+    const res = await fetch(`${API}?k=${encodeURIComponent(k)}&days=${$('days').value}`, { cache: 'no-store' });
+    r = await res.json();
+  } catch (e) { $('gen').textContent = 'Couldn’t reach the server.'; return; }
+  if (!r.ok) { setKey(''); showLogin('Wrong key.'); return; }
+  last = r; $('login').hidden = true; $('app').hidden = false; draw(r);
+}
+function showLogin(msg) { $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; $('key').focus(); }
+
+function list(el, rows, cols, empty) {
+  if (!rows.length) { el.innerHTML = `<tr><td class="empty">${empty || 'Nothing yet.'}</td></tr>`; return; }
+  el.innerHTML = `<tr>${cols.map((c) => `<th${c.n ? ' style="text-align:right"' : ''}>${c.h}</th>`).join('')}</tr>` +
+    rows.map((r) => `<tr>${cols.map((c) => `<td${c.n ? ' class="n"' : ''}>${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('');
+}
+function bars(rows, key, label) {
+  const max = Math.max(1, ...rows.map((r) => r[key]));
+  return (r) => `${esc(r[label])}<div class="meter"><i style="width:${Math.round((r[key] / max) * 100)}%"></i></div>`;
+}
+function draw(r) {
+  const subs = r.subscribers || [];
+  const count = (s) => subs.filter((x) => x.status === s).length;
+  const ev = Object.fromEntries((r.events || []).map((e) => [e.event, e]));
+  const visitors = (ev.view && ev.view.u) || 0;
+  const signed = (ev.subscribed && ev.subscribed.u) || 0;
+  const kp = [
+    [count('active'), 'active subscribers'], [count('pending'), 'waiting for code'], [count('unsubscribed'), 'unsubscribed'],
+    [visitors, `visitors · ${r.days}d`], [(ev.view && ev.view.n) || 0, `page views · ${r.days}d`],
+    [visitors ? Math.round((signed / visitors) * 1000) / 10 + '%' : '—', 'visitor → subscriber'],
+  ];
+  $('kpis').innerHTML = kp.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('gen').textContent = 'updated ' + new Date(r.generated).toLocaleTimeString();
+
+  // daily chart with empty days filled in
+  const byDay = Object.fromEntries((r.daily || []).map((d) => [d.d, d]));
+  const days = [];
+  const n = Math.min(r.days, 90);
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); days.push(byDay[d] || { d, views: 0, visitors: 0 }); }
+  const mx = Math.max(1, ...days.map((d) => d.visitors));
+  $('chart').innerHTML = days.map((d) => `<div title="${d.d}: ${d.visitors} visitors, ${d.views} views" style="height:${Math.max(2, (d.visitors / mx) * 100)}%"></div>`).join('');
+  $('axis').innerHTML = `<span>${days[0].d}</span><span>peak ${mx}/day</span><span>${days[days.length - 1].d}</span>`;
+
+  list($('subs'), subs, [
+    { h: 'email', k: 'email' }, { h: 'name', k: 'name' }, { h: 'location', k: 'label' }, { h: 'style', k: 'theme' }, { h: 'lang', k: 'lang' },
+    { h: 'status', f: (x) => `<span class="st ${esc(x.status)}">${esc(x.status)}</span>` }, { h: 'joined (UTC)', f: (x) => esc(String(x.created_at).slice(0, 16)) },
+  ], 'No subscribers yet.');
+  list($('places'), r.places || [], [{ h: 'place', f: bars(r.places || [], 'u', 'label') }, { h: 'visitors', k: 'u', n: 1 }]);
+  list($('countries'), r.countries || [], [{ h: 'country', f: bars(r.countries || [], 'u', 'country') }, { h: 'visitors', k: 'u', n: 1 }], 'No country data yet.');
+  list($('refs'), r.referrers || [], [{ h: 'site', f: bars(r.referrers || [], 'u', 'ref') }, { h: 'visitors', k: 'u', n: 1 }], 'All direct so far.');
+  const evRows = ORDER.filter((e) => ev[e]).map((e) => ({ name: EVENT_NAMES[e], u: ev[e].u, n: ev[e].n }));
+  list($('events'), evRows, [{ h: 'step', k: 'name' }, { h: 'people', k: 'u', n: 1 }, { h: 'times', k: 'n', n: 1 }]);
+  const ld = [...(r.langs || []).map((x) => ({ k: x.lang === 'bn' ? 'বাংলা' : 'English', u: x.u })), ...(r.devices || []).map((x) => ({ k: x.device, u: x.u }))];
+  list($('ld'), ld, [{ h: '', k: 'k' }, { h: 'visitors', k: 'u', n: 1 }]);
+  list($('recent'), r.recent || [], [
+    { h: 'time (UTC)', f: (x) => esc(String(x.ts).slice(5, 16)) }, { h: 'what', f: (x) => esc(EVENT_NAMES[x.event] || x.event) },
+    { h: 'place', k: 'label' }, { h: 'country', k: 'country' }, { h: 'lang', k: 'lang' }, { h: 'device', k: 'device' },
+  ]);
+}
+
+$('lf').addEventListener('submit', (e) => { e.preventDefault(); setKey($('key').value.trim()); load(); });
+$('reload').addEventListener('click', load);
+$('days').addEventListener('change', load);
+$('logout').addEventListener('click', () => { setKey(''); showLogin(); });
+$('csv').addEventListener('click', () => {
+  if (!last) return;
+  const cols = ['email', 'name', 'label', 'tz', 'theme', 'lang', 'status', 'created_at', 'updated_at'];
+  const q = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const csv = [cols.join(','), ...(last.subscribers || []).map((s) => cols.map((c) => q(s[c])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `prayer-subscribers-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+});
+getKey() ? load() : showLogin();
+})();
+</script>
+</body>
+</html>

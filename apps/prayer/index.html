@@ -122,6 +122,10 @@ legend{padding:0;margin-bottom:8px}
 .done p{margin:0;color:var(--ink2)}
 .ghost{height:44px;align-self:flex-start;padding:0 16px;background:transparent;border:1px solid var(--field);border-radius:6px}
 .unsub{font-size:12px;color:var(--mute)}
+.otp{height:56px;padding:0 14px;background:var(--bg);border:1px solid var(--acc);border-radius:6px;font:700 28px/1 "JetBrains Mono",monospace;letter-spacing:12px;text-align:center;color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+.links button{background:none;border:0;padding:0;color:var(--acc);font-size:12px}
+.links button[disabled]{color:var(--mute);cursor:default}
 @media (max-width:640px){.bar .l span{display:none}main{padding:20px 12px 48px}.locbar,.hero,.list,.verse,.cta{padding-left:20px;padding-right:20px}.hero{border-right:0;border-bottom:1px solid var(--line)}.hero h1{font-size:52px}.hero .ar{font-size:34px}.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -199,6 +203,14 @@ legend{padding:0;margin-bottom:8px}
       <p class="fine" id="fine"></p>
       <a class="unsub" id="unsub" hidden data-t="unsubscribe"></a>
     </form>
+    <form id="codeForm" novalidate hidden>
+      <p class="h" data-t="codeTitle"></p>
+      <p class="fine" style="font-size:14px;color:var(--ink2)"><span data-t="codeSent"></span> <strong id="codeTo" style="color:var(--ink)"></strong></p>
+      <div class="f"><label for="fCode" data-t="codeLabel"></label><input id="fCode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></div>
+      <p class="err-t" id="codeErr" role="alert"></p>
+      <button type="submit" class="btn" id="verifyBtn" data-t="verify"></button>
+      <div class="links"><button type="button" id="resend"></button><button type="button" id="otherEmail" data-t="otherEmail"></button></div>
+    </form>
     <div class="done" id="done">
       <p class="k">$ subscribe ✓</p>
       <b id="doneT"></b>
@@ -220,6 +232,9 @@ const T = {
     hSub: 'Get an email before each prayer', hManage: 'Your reminder settings', unsubscribe: 'Unsubscribe from all reminders',
     doneTitle: 'Check your inbox.', doneBody: 'We sent a confirmation link to', manageTitle: 'You’re already subscribed.', manageBody: 'We emailed a link to change your settings to',
     savedTitle: 'Saved.', savedBody: 'Your next reminder will use these settings.', back: '← back to prayer times',
+    codeTitle: 'Check your email', codeSent: 'We sent a 6-digit code to', codeLabel: 'Code', verify: 'Verify →', resend: 'Send a new code', resendIn: (n) => `New code in ${n}s`, otherEmail: 'Use a different email',
+    subTitle: 'You’re subscribed.', subBody: 'Your first schedule arrives at 00:05, and a reminder 15 minutes before each prayer.', updTitle: 'Settings updated.', updBody: 'Your reminders now follow these settings.',
+    e_wrong: 'That code isn’t right. Check the email and try again.', e_expired: 'That code has expired. Send a new one.', e_locked: 'Too many tries. Send a new code.', e_wait: 'Please wait a minute before asking for another code.',
     in: (h, m) => `in ${h ? h + 'h ' : ''}${m}m`, now: 'now', tomorrow: 'tomorrow',
     confirmed: 'You’re subscribed. Your first schedule arrives at 00:05, and reminders 15 minutes before each prayer.', badLink: 'That link didn’t work. Try signing up again.',
     unsubscribed: 'You’ve been unsubscribed. No more reminder emails.', emailBad: 'Please enter a valid email.', fail: 'Something went wrong. Please try again.',
@@ -232,6 +247,9 @@ const T = {
     hSub: 'প্রতি নামাজের আগে ইমেইল পান', hManage: 'আপনার রিমাইন্ডার সেটিংস', unsubscribe: 'সব রিমাইন্ডার বন্ধ করুন',
     doneTitle: 'ইনবক্স দেখুন।', doneBody: 'নিশ্চিতকরণ লিংক পাঠানো হয়েছে:', manageTitle: 'আপনি আগেই সাবস্ক্রাইব করেছেন।', manageBody: 'সেটিংস বদলানোর লিংক পাঠানো হয়েছে:',
     savedTitle: 'সংরক্ষিত হয়েছে।', savedBody: 'পরবর্তী রিমাইন্ডার থেকে এই সেটিংস কার্যকর হবে।', back: '← নামাজের সময়ে ফিরুন',
+    codeTitle: 'ইমেইল দেখুন', codeSent: '৬ সংখ্যার কোড পাঠানো হয়েছে:', codeLabel: 'কোড', verify: 'যাচাই করুন →', resend: 'নতুন কোড পাঠান', resendIn: (n) => `${n} সেকেন্ড পর নতুন কোড`, otherEmail: 'অন্য ইমেইল ব্যবহার করুন',
+    subTitle: 'সাবস্ক্রাইব সম্পন্ন।', subBody: 'প্রথম সময়সূচি আসবে রাত ১২:০৫-এ, আর প্রতি নামাজের ১৫ মিনিট আগে রিমাইন্ডার।', updTitle: 'সেটিংস আপডেট হয়েছে।', updBody: 'এখন থেকে রিমাইন্ডার এই সেটিংস অনুযায়ী আসবে।',
+    e_wrong: 'কোডটি সঠিক নয়। ইমেইল দেখে আবার চেষ্টা করুন।', e_expired: 'কোডের মেয়াদ শেষ। নতুন কোড পাঠান।', e_locked: 'অনেকবার চেষ্টা হয়েছে। নতুন কোড পাঠান।', e_wait: 'নতুন কোডের জন্য এক মিনিট অপেক্ষা করুন।',
     in: (h, m) => `${h ? h + ' ঘ ' : ''}${m} মি বাকি`, now: 'এখন', tomorrow: 'আগামীকাল',
     confirmed: 'সাবস্ক্রাইব সম্পন্ন। প্রথম সময়সূচি আসবে রাত ১২:০৫-এ, আর প্রতি নামাজের ১৫ মিনিট আগে রিমাইন্ডার।', badLink: 'লিংকটি কাজ করেনি। আবার সাইন আপ করুন।',
     unsubscribed: 'আনসাবস্ক্রাইব করা হয়েছে। আর কোনো রিমাইন্ডার ইমেইল আসবে না।', emailBad: 'সঠিক ইমেইল দিন।', fail: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',
@@ -255,7 +273,7 @@ const STYLES = [
 ];
 
 let lang = /googtrans=\/en\/bn/.test(document.cookie) ? 'bn' : 'en';
-let loc = null, data = null, verse = null, located = false, theme = 'terminal', token = null, mode = 'subscribe';
+let viewed = false, loc = null, data = null, verse = null, located = false, theme = 'terminal', token = null, mode = 'subscribe';
 const t = () => T[lang];
 const bnDigits = (s) => lang === 'bn' ? String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -274,6 +292,13 @@ async function post(path, body) {
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (!r.ok && !j.error) j.error = t().fail;
   return j;
+}
+const vid = (() => { let v = store.get('prayer-vid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('prayer-vid', v); } return v; })();
+function hit(event) {
+  try {
+    const d = new URLSearchParams({ vid, event, label: loc ? loc.label : '', tz: loc ? loc.tz : '', lang, ref: document.referrer || '', device: matchMedia('(max-width: 640px)').matches ? 'mobile' : 'desktop' });
+    if (navigator.sendBeacon) navigator.sendBeacon(API + '/hit', d); else fetch(API + '/hit', { method: 'POST', mode: 'no-cors', body: d, keepalive: true });
+  } catch (e) {}
 }
 function note(msg, err) { const n = $('note'); n.textContent = msg; n.className = 'note show' + (err ? ' err' : ''); }
 
@@ -297,7 +322,7 @@ $('lang').addEventListener('click', () => { lang = lang === 'bn' ? 'en' : 'bn'; 
 function drawChips() {
   $('chips').innerHTML = CITIES.map((c) => `<button type="button" class="chip${loc && !located && loc.id === c.id ? ' on' : ''}" data-c="${c.id}">${esc(c[lang])}</button>`).join('');
 }
-$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) setLoc(CITIES.find((c) => c.id === b.dataset.c), false); });
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { setLoc(CITIES.find((c) => c.id === b.dataset.c), false); hit('city'); } });
 async function setLoc(l, isHere) {
   loc = l; located = !!isHere; store.set('prayer-loc', { ...l, here: located });
   $('locate').classList.toggle('on', located);
@@ -308,6 +333,7 @@ async function setLoc(l, isHere) {
     if (!r.ok) throw new Error();
     if (loc !== l) return;
     data = r; render();
+    if (!viewed) { viewed = true; hit('view'); }
   } catch (e) { if (loc === l) note(t().loadFail, true); }
 }
 function locate(silent) {
@@ -320,6 +346,7 @@ function locate(silent) {
     let label = t().yourLoc;
     try { const r = await get('/geo', { lat, lng }); if (r.ok && r.label) label = r.label; } catch (e) {}
     setLoc({ id: 'here', label, lat, lng, tz }, true);
+    if (!silent) hit('locate');
   }, () => { lbl.textContent = t().nearYou; if (!silent) note(t().noLoc, true); }, { timeout: 12000, maximumAge: 600000 });
 }
 $('locate').addEventListener('click', () => locate(false));
@@ -346,6 +373,7 @@ $('results').addEventListener('click', (e) => {
   const x = $('results')._list[+b.dataset.i];
   $('results').classList.remove('show'); $('q').value = '';
   setLoc({ id: 'q:' + x.lat + ',' + x.lng, label: x.label, lat: x.lat, lng: x.lng, tz: x.tz }, false);
+  hit('search');
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $('results').classList.remove('show'); });
 
@@ -407,12 +435,12 @@ let lastFocus = null;
 function openDlg() {
   lastFocus = document.activeElement;
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-  $('form').style.display = ''; $('done').classList.remove('show'); $('err').style.display = 'none';
+  $('form').style.display = ''; $('codeForm').hidden = true; $('done').classList.remove('show'); $('err').style.display = 'none';
   drawDialog(); $('ov').classList.add('show');
   setTimeout(() => (mode === 'manage' ? $('fName') : ($('fName').value ? $('fEmail') : $('fName'))).focus(), 50);
 }
 function closeDlg() { $('ov').classList.remove('show'); if (lastFocus) lastFocus.focus(); }
-$('open').addEventListener('click', openDlg);
+$('open').addEventListener('click', () => { openDlg(); hit('open'); });
 $('close').addEventListener('click', closeDlg);
 $('back').addEventListener('click', closeDlg);
 $('changeLoc').addEventListener('click', () => { closeDlg(); $('q').focus(); });
@@ -426,8 +454,15 @@ $('form').addEventListener('submit', async (e) => {
   if (mode !== 'manage' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = t().emailBad; err.style.display = 'block'; $('fEmail').focus(); return; }
   if (!loc) return;
   const btn = $('submit'); btn.disabled = true;
-  const body = { name: $('fName').value.trim(), lat: loc.lat, lng: loc.lng, tz: loc.tz, label: loc.label, theme, lang, website: e.target.website.value };
-  const r = mode === 'manage' ? await post('/update', { ...body, t: token }).catch(() => ({})) : await post('/subscribe', { ...body, email }).catch(() => ({}));
+  const body = { name: $('fName').value.trim(), lat: loc.lat, lng: loc.lng, tz: loc.tz, label: loc.label, theme, lang, website: $('form').querySelector('[name=website]').value };
+  if (mode !== 'manage') {
+    lastBody = { ...body, email };
+    const r = await post('/subscribe', lastBody).catch(() => ({}));
+    btn.disabled = false;
+    if (!r.ok) { err.textContent = errText(r.error); err.style.display = 'block'; return; }
+    showCode(email); hit('code_sent'); return;
+  }
+  const r = await post('/update', { ...body, t: token }).catch(() => ({}));
   btn.disabled = false;
   if (!r.ok) { err.textContent = r.error || t().fail; err.style.display = 'block'; return; }
   const title = mode === 'manage' ? t().savedTitle : r.mode === 'manage' ? t().manageTitle : t().doneTitle;
@@ -436,6 +471,49 @@ $('form').addEventListener('submit', async (e) => {
   $('doneB').innerHTML = esc(text) + (mode === 'manage' ? '' : `<strong style="color:var(--ink)">${esc(email)}</strong>`);
   $('form').style.display = 'none'; $('done').classList.add('show'); $('back').focus();
 });
+
+// ---------- code step ----------
+let lastBody = null, resendT = null, verifying = false;
+const errText = (e) => t()['e_' + e] || (typeof e === 'string' && e.length > 12 ? e : t().fail);
+function tickResend(n) {
+  clearInterval(resendT);
+  const b = $('resend');
+  const draw = () => { b.disabled = n > 0; b.textContent = n > 0 ? t().resendIn(bnDigits(n)) : t().resend; };
+  draw(); resendT = setInterval(() => { n--; draw(); if (n <= 0) clearInterval(resendT); }, 1000);
+}
+function showCode(email) {
+  $('form').style.display = 'none'; $('codeForm').hidden = false; $('codeErr').style.display = 'none';
+  $('codeTo').textContent = email; $('fCode').value = ''; tickResend(60);
+  setTimeout(() => $('fCode').focus(), 50);
+}
+$('fCode').addEventListener('input', () => {
+  const v = $('fCode').value.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, '').slice(0, 6);
+  $('fCode').value = v;
+  if (v.length === 6) $('codeForm').requestSubmit();
+});
+$('codeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ce = $('codeErr'); ce.style.display = 'none';
+  const code = $('fCode').value;
+  if (verifying) return;
+  if (code.length !== 6 || !lastBody) { ce.textContent = t().e_wrong; ce.style.display = 'block'; return; }
+  const b = $('verifyBtn'); b.disabled = true; verifying = true;
+  const r = await post('/verify', { email: lastBody.email, code }).catch(() => ({}));
+  b.disabled = false; verifying = false;
+  if (!r.ok) { ce.textContent = errText(r.error); ce.style.display = 'block'; if (r.error !== 'wrong') $('fCode').value = ''; return; }
+  hit(r.mode === 'updated' ? 'updated' : 'subscribed');
+  $('doneT').textContent = r.mode === 'updated' ? t().updTitle : t().subTitle;
+  $('doneB').textContent = r.mode === 'updated' ? t().updBody : t().subBody;
+  $('codeForm').hidden = true; $('done').classList.add('show'); $('back').focus();
+});
+$('resend').addEventListener('click', async () => {
+  if (!lastBody) return;
+  $('resend').disabled = true;
+  const r = await post('/subscribe', lastBody).catch(() => ({}));
+  if (!r.ok) { $('codeErr').textContent = errText(r.error); $('codeErr').style.display = 'block'; tickResend(r.error === 'wait' ? 30 : 0); return; }
+  tickResend(60); $('fCode').focus();
+});
+$('otherEmail').addEventListener('click', () => { $('codeForm').hidden = true; $('form').style.display = ''; $('fEmail').focus(); });
 
 // ---------- start ----------
 const qs = new URLSearchParams(location.search);
