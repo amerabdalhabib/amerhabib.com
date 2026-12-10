@@ -36,3 +36,7 @@
 /about/ /#about 301
 /contact/ /#contact 301
 /blog/feed/ /feed.xml 301
+
+# Apps on their own subdomain
+/apps/chalan /apps/chalan/ 301
+/apps/chalan/* https://invoice.amerhabib.com/ 301
