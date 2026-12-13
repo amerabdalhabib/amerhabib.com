@@ -86,6 +86,7 @@ main{max-width:1120px;margin:0 auto;padding:40px 24px 64px}
 .cta span{font-size:13px;color:var(--dim)}
 .btn{height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700}
 .btn[disabled]{opacity:.6;cursor:wait}
+footer .credit{display:inline-flex;align-items:center;gap:7px;color:var(--mute);text-decoration:none}footer .credit img{border-radius:4px;background:#f4f2ec}footer .credit:hover{color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;font-size:12px;color:var(--mute)}
 .note{margin:0 0 16px;padding:12px 16px;border:1px solid var(--acc);border-radius:8px;background:var(--hi);color:var(--ink);display:none}
 .note.show{display:block}
@@ -112,6 +113,19 @@ legend{padding:0;margin-bottom:8px}
 .st .p b{display:block;font-size:15px;line-height:1.25;font-weight:400}
 .st .p small{display:block;font:700 9px Arial,sans-serif}
 .st span{display:block;padding-top:6px}
+.stylebtn{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border:1px solid var(--field);border-radius:8px;background:transparent;text-align:left}
+.stylebtn:hover{border-color:var(--acc)}
+.stylebtn .th{flex:none;width:56px;height:44px;border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.stylebtn span.tx{flex:1;min-width:0;display:block}.stylebtn b{display:block;font-size:14px}.stylebtn small{display:block;font-size:12px;color:var(--mute)}
+.stylebtn em{font-style:normal;font-size:12px;color:var(--acc);white-space:nowrap}
+.ov.pop{z-index:60}.dlg.wide{max-width:820px}
+.spb{padding:20px;display:flex;flex-direction:column;gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cd{display:flex;flex-direction:column;gap:8px;padding:8px;text-align:left;background:transparent;border:2px solid var(--field);border-radius:10px;font-size:12px}
+.cd:hover{border-color:var(--mute)}.cd.on{border-color:var(--acc)}
+.cd .mk{position:relative;border-radius:6px;overflow:hidden;pointer-events:none}
+.cd b{font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cd b i{font-style:normal;font-weight:400;font-size:11px;color:var(--acc)}
+.cd p{margin:0;color:var(--ink2);line-height:1.45}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{margin:0;font-size:12px;color:var(--mute)}
 .err-t{margin:0;font-size:13px;color:#f08a84;display:none}
@@ -182,7 +196,7 @@ legend{padding:0;margin-bottom:8px}
       <button type="button" class="btn" id="open" data-t="ctaBtn"></button>
     </div>
   </section>
-  <footer><span data-t="foot"></span><a href="/">amerhabib.com</a></footer>
+  <footer><span data-t="foot"></span><a class="credit" href="/"><img src="/assets/icons/logo.png" width="16" height="16" alt=""><span data-t="credit"></span></a></footer>
 </main>
 
 <div class="ov" id="ov">
@@ -195,7 +209,7 @@ legend{padding:0;margin-bottom:8px}
       <div class="locrow"><span><span style="color:var(--dim)" data-t="location"></span> <span id="fLoc"></span></span><button type="button" id="changeLoc" data-t="change"></button></div>
       <fieldset>
         <legend class="lg" data-t="style"></legend>
-        <div class="styles" id="styles"></div>
+        <button type="button" class="stylebtn" id="styleBtn"><span class="th" id="styleTh" aria-hidden="true"></span><span class="tx"><b id="styleName"></b><small id="styleHint"></small></span><em data-t="styleChange"></em></button>
       </fieldset>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="err-t" id="err" role="alert"></p>
@@ -220,6 +234,17 @@ legend{padding:0;margin-bottom:8px}
   </div>
 </div>
 
+<div class="ov pop" id="sp">
+  <div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="spH">
+    <div class="tb"><span>~/amerhabib/prayer — email styles</span><button type="button" class="x" id="spClose" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="spb">
+      <p class="h" id="spH" style="margin:0;font-size:18px;font-weight:700" data-t="spTitle"></p>
+      <p class="fine" data-t="spLead"></p>
+      <div class="cards" id="cards" role="radiogroup" aria-labelledby="spH"></div>
+      <button type="button" class="btn" id="spUse" data-t="spUse"></button>
+    </div>
+  </div>
+</div>
 <script>
 (() => {
 const API = 'https://n8n.creo.com.bd/webhook/prayer';
@@ -227,7 +252,8 @@ const $ = (id) => document.getElementById(id);
 const T = {
   en: { nearYou: 'Use my location', locating: 'Finding you…', search: 'Search any city in the world…', next: 'next prayer', today: "Today's times", verse: 'verse of the day',
     ctaTitle: 'Get an email before each prayer', ctaBody: '15 minutes before every prayer, plus the day’s schedule just after midnight. Free.', ctaBtn: 'Email me reminders →',
-    foot: 'Times follow the location you pick.', name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
+    foot: 'Times follow the location you pick.', credit: 'Created by Amer Habib', styleChange: 'Preview styles ›', spTitle: 'Choose how your emails look', spLead: 'Every style has the same content and layout. Only the colours and type change. Tap one, then use it.', spUse: 'Use this style',
+    styleDesc: ['Dark, monospaced, with a window frame. Feels like a terminal.', 'Warm paper-white with serif type. Calm and classic.', 'Warm charcoal with serif type. Easy on the eyes at night.', 'Paper-white by day, charcoal when your phone is in dark mode.'], styleTag: ['Dark · mono', 'Light · serif', 'Dark · serif', 'Light + dark'], name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
     subscribe: 'Subscribe →', save: 'Save changes →', fine: 'One email to confirm. One click to unsubscribe.', fineManage: 'Changes apply from the next reminder.',
     hSub: 'Get an email before each prayer', hManage: 'Your reminder settings', unsubscribe: 'Unsubscribe from all reminders',
     doneTitle: 'Check your inbox.', doneBody: 'We sent a confirmation link to', manageTitle: 'You’re already subscribed.', manageBody: 'We emailed a link to change your settings to',
@@ -242,7 +268,8 @@ const T = {
     names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], styles: ['Terminal', 'Editorial', 'Dark', 'Auto'] },
   bn: { nearYou: 'আমার অবস্থান', locating: 'খোঁজা হচ্ছে…', search: 'বিশ্বের যেকোনো শহর খুঁজুন…', next: 'পরবর্তী নামাজ', today: 'আজকের সময়সূচি', verse: 'আজকের আয়াত',
     ctaTitle: 'প্রতি নামাজের আগে ইমেইল পান', ctaBody: 'প্রতিটি নামাজের ১৫ মিনিট আগে, আর মধ্যরাতের পর দিনের সময়সূচি। বিনামূল্যে।', ctaBtn: 'ইমেইল রিমাইন্ডার চালু করুন →',
-    foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
+    foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', credit: 'তৈরি করেছেন আমের হাবিব', styleChange: 'স্টাইল দেখুন ›', spTitle: 'ইমেইল কেমন দেখাবে বেছে নিন', spLead: 'সব স্টাইলে বিষয়বস্তু ও সাজানো একই। শুধু রং ও ফন্ট আলাদা। একটিতে ট্যাপ করে বেছে নিন।', spUse: 'এই স্টাইল নিন',
+    styleDesc: ['গাঢ় রঙ, মনোস্পেস ফন্ট, টার্মিনালের মতো উইন্ডো।', 'উষ্ণ সাদা কাগজের মতো, সেরিফ ফন্ট। শান্ত ও ক্লাসিক।', 'উষ্ণ কালচে ধূসর, সেরিফ ফন্ট। রাতে চোখের জন্য আরামদায়ক।', 'দিনে সাদা, ফোন ডার্ক মোডে থাকলে কালচে।'], styleTag: ['গাঢ় · মনো', 'হালকা · সেরিফ', 'গাঢ় · সেরিফ', 'হালকা + গাঢ়'], name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
     subscribe: 'সাবস্ক্রাইব করুন →', save: 'পরিবর্তন সংরক্ষণ করুন →', fine: 'নিশ্চিত করতে একটি ইমেইল। এক ক্লিকে আনসাবস্ক্রাইব।', fineManage: 'পরবর্তী রিমাইন্ডার থেকে কার্যকর হবে।',
     hSub: 'প্রতি নামাজের আগে ইমেইল পান', hManage: 'আপনার রিমাইন্ডার সেটিংস', unsubscribe: 'সব রিমাইন্ডার বন্ধ করুন',
     doneTitle: 'ইনবক্স দেখুন।', doneBody: 'নিশ্চিতকরণ লিংক পাঠানো হয়েছে:', manageTitle: 'আপনি আগেই সাবস্ক্রাইব করেছেন।', manageBody: 'সেটিংস বদলানোর লিংক পাঠানো হয়েছে:',
@@ -416,10 +443,47 @@ function drawVerse() {
 get('/verse').then((r) => { if (r.ok) { verse = r; drawVerse(); } }).catch(() => {});
 
 // ---------- dialog ----------
-function drawStyles() {
-  $('styles').innerHTML = STYLES.map((s, i) => `<button type="button" class="st${theme === s.id ? ' on' : ''}" aria-pressed="${theme === s.id}" data-s="${s.id}"><div class="p" aria-hidden="true" style="${s.p}">${s.b ? `<b style="${s.b}">Fajr</b><small style="${s.s}">5:56 AM</small>` : ''}</div><span>${t().styles[i]}</span></button>`).join('');
+const PAL = {
+  terminal: { page: '#0e0f0d', card: '#151714', bd: '#2a2d28', ink: '#e8e6df', mut: '#8f8c83', acc: '#6fcaa6', f: "'JetBrains Mono',monospace", chrome: 1 },
+  editorial: { page: '#efeae0', card: '#fffdf8', bd: '#e3dccd', ink: '#1c1917', mut: '#a8a59c', acc: '#0d5c46', f: 'Georgia,serif' },
+  dark: { page: '#12110e', card: '#1b1915', bd: '#2f2b24', ink: '#f2eee6', mut: '#a39d94', acc: '#6fcaa6', f: 'Georgia,serif' },
+};
+function mockOne(id) {
+  const p = PAL[id], dots = '<span style="color:#e0605a">●</span> <span style="color:#e4b84d">●</span> <span style="color:#5fc06a">●</span>';
+  const tl = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map((n, i) => `<span style="text-align:center;color:${i === 2 ? p.ink : p.mut};font-weight:${i === 2 ? 700 : 400}"><span style="color:${i < 2 ? p.acc : i === 2 ? '#e4b84d' : p.mut}">${i < 2 ? '●' : i === 2 ? '◉' : '○'}</span><br>${n}</span>`).join('');
+  return `<div style="background:${p.page};padding:8px;font-family:${p.f};color:${p.ink}"><div style="background:${p.card};border:1px solid ${p.bd};border-radius:${p.chrome ? 6 : 0}px;overflow:hidden">
+    ${p.chrome ? `<div style="padding:5px 8px;background:#1a1c18;border-bottom:1px solid ${p.bd};font-size:7px">${dots}</div>` : ''}
+    <div style="padding:9px 11px 8px;border-bottom:2px solid ${p.acc}">
+      <div style="display:flex;justify-content:space-between;font:700 6.5px Arial,sans-serif;letter-spacing:1.5px;color:${p.acc}"><span>${p.chrome ? '$ ' : ''}IN 15 MIN</span><span style="color:${p.mut}">KL</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px"><span style="font-size:27px;line-height:1;font-weight:${p.chrome ? 700 : 400};letter-spacing:-1px">Asr</span><span style="font-size:15px;color:${p.acc}">العصر</span></div>
+      <div style="font:700 10px Arial,sans-serif;color:${p.acc};margin-top:3px">4:33 PM</div></div>
+    <div style="display:flex;justify-content:space-between;padding:7px 11px;font:6.5px/1.5 Arial,sans-serif;border-bottom:1px solid ${p.bd}">${tl}</div>
+    <div style="padding:6px 11px;font-size:9px;line-height:1.7"><div style="color:${p.mut}"><b style="color:${p.mut};margin-right:8px">4</b>Sunnat</div><div style="font-weight:700"><b style="color:${p.acc};margin-right:8px">4</b>Farḍ</div></div>
+    <div dir="rtl" style="padding:2px 11px 6px;font:13px/1.8 Amiri,'Traditional Arabic','Geeza Pro',serif;text-align:right">يَا أَيُّهَا الَّذِينَ آمَنُوا</div>
+    <div style="padding:5px 8px;border-top:1px solid ${p.bd};text-align:center;font:6px Arial,sans-serif;color:${p.mut}"><span style="display:inline-block;width:7px;height:7px;background:#f4f2ec;border-radius:2px;vertical-align:middle;margin-right:3px"></span>Created by Amer Habib</div>
+  </div></div>`;
 }
-$('styles').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { theme = b.dataset.s; drawStyles(); } });
+const mock = (id) => id === 'auto'
+  ? `<div style="position:relative">${mockOne('editorial')}<div style="position:absolute;inset:0;clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%)">${mockOne('dark')}</div></div>`
+  : mockOne(id);
+function thumb(id) { return id === 'auto' ? 'linear-gradient(90deg,#fffdf8 50%,#1b1915 50%)' : PAL[id].card; }
+function drawStyles() {
+  const i = STYLES.findIndex((s) => s.id === theme), s = STYLES[i < 0 ? 0 : i], k = i < 0 ? 0 : i;
+  $('styleTh').style.cssText = `background:${thumb(s.id)};border-bottom:2px solid ${s.id === 'editorial' ? '#0d5c46' : '#6fcaa6'}`;
+  $('styleName').textContent = t().styles[k];
+  $('styleHint').textContent = t().styleTag[k];
+}
+let pick = 'terminal';
+function drawCards() {
+  $('cards').innerHTML = STYLES.map((s, i) => `<button type="button" class="cd${pick === s.id ? ' on' : ''}" role="radio" aria-checked="${pick === s.id}" data-s="${s.id}"><div class="mk">${mock(s.id)}</div><b>${t().styles[i]}<i>${t().styleTag[i]}</i></b><p>${t().styleDesc[i]}</p></button>`).join('');
+}
+function openStyles() { pick = theme; drawCards(); $('sp').classList.add('show'); const on = $('cards').querySelector('.on'); if (on) on.focus(); }
+function closeStyles() { $('sp').classList.remove('show'); $('styleBtn').focus(); }
+$('styleBtn').addEventListener('click', openStyles);
+$('spClose').addEventListener('click', closeStyles);
+$('sp').addEventListener('click', (e) => { if (e.target === $('sp')) closeStyles(); });
+$('cards').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { pick = b.dataset.s; drawCards(); const on = $('cards').querySelector('.on'); if (on) on.focus(); } });
+$('spUse').addEventListener('click', () => { theme = pick; drawStyles(); closeStyles(); });
 function drawDialog() {
   const m = mode === 'manage';
   $('dlgH').textContent = m ? t().hManage : t().hSub;
@@ -445,7 +509,7 @@ $('close').addEventListener('click', closeDlg);
 $('back').addEventListener('click', closeDlg);
 $('changeLoc').addEventListener('click', () => { closeDlg(); $('q').focus(); });
 $('ov').addEventListener('click', (e) => { if (e.target === $('ov')) closeDlg(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('ov').classList.contains('show')) closeDlg(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('sp').classList.contains('show')) closeStyles(); else if ($('ov').classList.contains('show')) closeDlg(); });
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();

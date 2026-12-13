@@ -17,3 +17,14 @@
 /apps/prayer/*
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+
+/apps/prayer/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/apps/prayer/admin-legacy/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/api/prayer-admin/*
+  Cache-Control: no-store

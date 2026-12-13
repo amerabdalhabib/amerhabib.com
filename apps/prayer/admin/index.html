@@ -8,187 +8,279 @@
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f0d;--win:#151714;--bar:#1a1c18;--hi:#1c211c;--line:#2a2d28;--line2:#23261f;--field:#34372f;--ink:#e8e6df;--ink2:#b9b6ad;--dim:#a8a59c;--mute:#8f8c83;--acc:#6fcaa6;--gold:#e4b84d;--red:#f08a84}
+:root{color-scheme:dark;--bg:#0e0f0d;--win:#151714;--bar:#1a1c18;--line:#2a2d28;--line2:#23261f;--field:#34372f;--ink:#e8e6df;--ink2:#b9b6ad;--dim:#a8a59c;--mute:#8f8c83;--acc:#6fcaa6;--gold:#e4b84d;--red:#f0847d}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-a{color:#9fd9c1}
-button,input,select{font:inherit;color:inherit}
+a{color:#9fd9c1}button,input,select,textarea{font:inherit;color:inherit}
 .bar{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 20px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--dim)}
 .bar b{color:var(--ink)}
-main{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
 .win{border:1px solid var(--line);border-radius:10px;background:var(--win);overflow:hidden;margin-bottom:20px}
-.tb{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bar);font-size:12px;color:var(--dim)}
-.tb i{width:10px;height:10px;border-radius:50%;display:block}
-.tb span{flex:1}
+.tb{min-height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bar);font-size:12px;color:var(--dim)}
+.tb i{width:10px;height:10px;border-radius:50%;display:block;flex:none}.tb span{flex:1}
 .pad{padding:18px 20px}
 .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ctl input,.ctl select{height:40px;padding:0 12px;background:var(--bg);border:1px solid var(--field);border-radius:6px}
-.btn{height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700;cursor:pointer}
-.ghost{height:40px;padding:0 14px;border:1px solid var(--field);border-radius:6px;background:none;cursor:pointer}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line)}
-.kpi{background:var(--win);padding:16px 20px}
-.kpi b{display:block;font-size:28px;line-height:1.1}
-.kpi span{font-size:12px;color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
-.grid .win{margin:0}
+input,select,textarea{background:var(--bg);border:1px solid var(--field);border-radius:6px;padding:0 12px;height:38px}
+textarea{height:auto;padding:10px 12px;width:100%;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btn{height:38px;padding:0 16px;border:0;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:700;cursor:pointer}
+.ghost{height:38px;padding:0 14px;border:1px solid var(--field);border-radius:6px;background:none;cursor:pointer}
+.ghost:hover{border-color:var(--acc)}.danger{color:var(--red)}.danger:hover{border-color:var(--red)}
+.sm{height:28px;padding:0 10px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line)}
+.kpi{background:var(--win);padding:14px 18px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}.grid .win{margin:0}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
-th{font-weight:400;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+th{font-weight:400;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 td.n{text-align:right;font-weight:700}
 .scroll{overflow-x:auto}
 .st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;border:1px solid var(--field)}
-.st.active{color:var(--acc);border-color:var(--acc)}.st.pending{color:var(--gold);border-color:var(--gold)}.st.unsubscribed{color:var(--mute)}
+.st.active,.st.ok{color:var(--acc);border-color:var(--acc)}.st.pending{color:var(--gold);border-color:var(--gold)}.st.unsubscribed{color:var(--mute)}.st.fail{color:var(--red);border-color:var(--red)}
 .chart{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
-.chart div{flex:1;min-width:4px;background:var(--acc);border-radius:2px 2px 0 0;position:relative;opacity:.9}
-.chart div:hover{opacity:1;outline:1px solid var(--ink)}
+.chart div{flex:1;min-width:4px;background:var(--acc);border-radius:2px 2px 0 0;opacity:.9}.chart div:hover{opacity:1;outline:1px solid var(--ink)}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
-.meter{height:6px;background:var(--line2);border-radius:3px;overflow:hidden;margin-top:3px}
-.meter i{display:block;height:100%;background:var(--acc)}
-.empty{color:var(--mute);padding:10px 0}
-.err{color:var(--red)}
-.mute{color:var(--mute)}
+.meter{height:6px;background:var(--line2);border-radius:3px;overflow:hidden;margin-top:3px}.meter i{display:block;height:100%;background:var(--acc)}
+.empty,.mute{color:var(--mute)}.err{color:var(--red)}
+.notice{padding:14px 18px;border:1px solid var(--gold);border-radius:8px;margin-bottom:20px;color:var(--gold)}
+dialog{background:var(--win);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0;width:min(560px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog form{padding:20px}dialog h2{margin:0 0 14px;font-size:15px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f label{display:grid;gap:4px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}.f .w{grid-column:1/-1}
+.f input,.f select{width:100%}
+.res{position:relative}.res ul{position:absolute;z-index:3;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--bar);border:1px solid var(--line);border-radius:6px;max-height:200px;overflow:auto}
+.res li{padding:8px 12px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)}.res li:hover{background:var(--line2)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.msg{min-height:20px;margin-top:10px}
 </style>
 </head>
 <body>
-<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/apps/prayer/admin</span><a href="/apps/prayer/">← prayer times</a></header>
+<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/apps/prayer/admin</span><span id="who" class="mute"></span><a href="/apps/prayer/">← prayer times</a></header>
 <main>
-  <section class="win" id="login">
-    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>~/amerhabib/prayer — admin.app</span></div>
-    <form class="pad ctl" id="lf">
-      <label for="key" class="mute">admin key</label>
-      <input id="key" type="password" autocomplete="current-password" size="30" required>
-      <button class="btn" type="submit">Open →</button>
-      <span class="err" id="lerr"></span>
-    </form>
+  <div class="notice" id="notice" hidden></div>
+  <section class="win"><div class="kpis" id="kpis"></div></section>
+
+  <section class="win">
+    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>visitors</span>
+      <select id="days" class="sm" style="height:28px"><option value="1">24 hours</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select></div>
+    <div class="pad"><div class="chart" id="chart"></div><div class="axis"><span id="a1"></span><span id="a2"></span></div></div>
   </section>
 
-  <div id="app" hidden>
-    <div class="ctl" style="margin-bottom:16px">
-      <label for="days" class="mute">period</label>
-      <select id="days"><option value="1">24 hours</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select>
-      <button class="ghost" id="reload" type="button">Refresh</button>
-      <button class="ghost" id="csv" type="button">Export subscribers (CSV)</button>
-      <button class="ghost" id="logout" type="button">Log out</button>
-      <span class="mute" id="gen"></span>
+  <section class="win">
+    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>subscribers</span></div>
+    <div class="pad">
+      <div class="ctl" style="margin-bottom:12px">
+        <input id="q" type="search" placeholder="Search email, name, place, IP" size="28">
+        <select id="fs"><option value="">All statuses</option><option>active</option><option>pending</option><option>unsubscribed</option></select>
+        <button class="btn" id="add">+ Add</button>
+        <button class="ghost" id="msgAll">Message everyone</button>
+        <span style="flex:1"></span>
+        <button class="ghost" id="expEmails" title="Only email addresses of the filtered status (active if none)">Export emails</button>
+        <button class="ghost" id="expAll">Export all data</button>
+      </div>
+      <div class="ctl mute" style="margin-bottom:8px;font-size:12px"><span id="selinfo">0 selected</span>
+        <button class="ghost sm" id="msgSel" disabled>Message selected</button><button class="ghost sm danger" id="delSel" disabled>Delete selected</button></div>
+      <div class="scroll"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Select all" style="height:auto"></th><th>Subscriber</th><th>Location</th><th>Style</th><th>Lang</th><th>Status</th><th>IP · country</th><th>Joined</th><th></th></tr></thead><tbody id="subs"></tbody></table></div>
+      <p class="empty" id="subsEmpty" hidden>No subscribers match.</p>
     </div>
+  </section>
 
-    <section class="win"><div class="kpis" id="kpis"></div></section>
-
-    <section class="win"><div class="pad">
-      <p class="k">$ visitors per day</p>
-      <div class="chart" id="chart"></div>
-      <div class="axis" id="axis"></div>
-    </div></section>
-
-    <section class="win"><div class="pad">
-      <p class="k">$ subscribers</p>
-      <div class="scroll"><table id="subs"></table></div>
-    </div></section>
-
-    <div class="grid">
-      <section class="win"><div class="pad"><p class="k">$ locations viewed</p><table id="places"></table></div></section>
-      <section class="win"><div class="pad"><p class="k">$ countries</p><table id="countries"></table></div></section>
-      <section class="win"><div class="pad"><p class="k">$ funnel</p><table id="events"></table></div></section>
-      <section class="win"><div class="pad"><p class="k">$ came from</p><table id="refs"></table></div></section>
-      <section class="win"><div class="pad"><p class="k">$ language · device</p><table id="ld"></table></div></section>
+  <section class="win">
+    <div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>email delivery</span></div>
+    <div class="pad">
+      <div class="grid" style="gap:30px">
+        <div><p class="k">$ sent in period</p><table id="kinds"></table>
+          <p class="mute" style="font-size:12px;margin:10px 0 0">“Failed” means the mail server refused it when we handed it over. A message that is accepted and bounces back later isn’t reported here yet.</p></div>
+        <div><p class="k">$ recent failures</p><div class="scroll"><table id="fails"></table></div></div>
+      </div>
+      <p class="k" style="margin-top:22px">$ latest sends</p><div class="scroll"><table id="sends"></table></div>
     </div>
+  </section>
 
-    <section class="win" style="margin-top:20px"><div class="pad">
-      <p class="k">$ latest activity</p>
-      <div class="scroll"><table id="recent"></table></div>
-    </div></section>
-    <p class="mute" style="font-size:12px">Visits are anonymous: a random id per browser, no IP addresses. Country comes from the request when available.</p>
+  <div class="grid">
+    <section class="win"><div class="pad"><p class="k">$ funnel</p><table id="events"></table></div></section>
+    <section class="win"><div class="pad"><p class="k">$ locations looked up</p><table id="places"></table></div></section>
+    <section class="win"><div class="pad"><p class="k">$ countries</p><table id="countries"></table></div></section>
+    <section class="win"><div class="pad"><p class="k">$ came from</p><table id="refs"></table></div></section>
+    <section class="win"><div class="pad"><p class="k">$ language · device</p><table id="ld"></table></div></section>
+    <section class="win" style="grid-column:1/-1"><div class="pad"><p class="k">$ recent activity</p><div class="scroll"><table id="recent"></table></div></div></section>
   </div>
 </main>
+
+<dialog id="dSub"><form method="dialog" id="fSub">
+  <h2 id="dSubT">Add subscriber</h2>
+  <div class="f">
+    <label class="w">Email<input name="email" type="email" required></label>
+    <label>Name<input name="name"></label>
+    <label>Status<select name="status"><option>active</option><option>pending</option><option>unsubscribed</option></select></label>
+    <label class="w res">Find a place<input id="place" placeholder="Type a city…" autocomplete="off"><ul id="placeList" hidden></ul></label>
+    <label>Location name<input name="label" required></label>
+    <label>Time zone<input name="tz" required placeholder="Asia/Dhaka"></label>
+    <label>Latitude<input name="lat" type="number" step="any" required></label>
+    <label>Longitude<input name="lng" type="number" step="any" required></label>
+    <label>Email style<select name="theme"><option value="terminal">Terminal</option><option value="editorial">Editorial</option><option value="dark">Dark</option><option value="auto">Auto (light / dark)</option></select></label>
+    <label>Language<select name="lang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+  </div>
+  <p class="msg err" id="sErr"></p>
+  <div class="row"><button type="button" class="ghost" data-close>Cancel</button><button class="btn" id="sSave">Save</button></div>
+</form></dialog>
+
+<dialog id="dMsg"><form method="dialog" id="fMsg">
+  <h2 id="dMsgT">Send a message</h2>
+  <p class="mute" id="dMsgTo" style="margin:0 0 12px"></p>
+  <div class="f"><label class="w">Subject<input name="subject" required maxlength="150"></label>
+  <label class="w">Message<textarea name="message" rows="8" required maxlength="5000" placeholder="Plain text. Each person gets it in the Terminal style with an unsubscribe link and your credit."></textarea></label></div>
+  <p class="msg" id="mMsg"></p>
+  <div class="row"><button type="button" class="ghost" data-close>Cancel</button><button type="button" class="ghost" id="mTest">Send me a test</button><button class="btn" id="mSend">Send</button></div>
+</form></dialog>
+
 <script>
-(() => {
-const API = 'https://n8n.creo.com.bd/webhook/prayer/admin';
+const API = '/api/prayer-admin/';
+const GEO = 'https://n8n.creo.com.bd/webhook/prayer/geo';
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const getKey = () => { try { return localStorage.getItem('prayer-admin') || ''; } catch (e) { return ''; } };
-const setKey = (k) => { try { k ? localStorage.setItem('prayer-admin', k) : localStorage.removeItem('prayer-admin'); } catch (e) {} };
-const EVENT_NAMES = { view: 'Opened the page', city: 'Picked a quick city', search: 'Searched a city', locate: 'Used their location', open: 'Opened sign-up', code_sent: 'Asked for a code', subscribed: 'Verified & subscribed', updated: 'Changed settings' };
-const ORDER = ['view', 'locate', 'search', 'city', 'open', 'code_sent', 'subscribed', 'updated'];
-let last = null;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const num = (n) => Number(n || 0).toLocaleString();
+const tbl = (id, head, rows) => { $(id).innerHTML = rows.length ? (head ? '<thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + rows.join('') + '</tbody>' : '<tbody><tr><td class="empty">Nothing yet</td></tr></tbody>'; };
+let subs = [], selected = new Set(), stats = null, mode = null, msgIds = null;
 
-async function load() {
-  const k = getKey(); if (!k) return showLogin();
-  $('gen').textContent = 'loading…';
-  let r;
-  try {
-    const res = await fetch(`${API}?k=${encodeURIComponent(k)}&days=${$('days').value}`, { cache: 'no-store' });
-    r = await res.json();
-  } catch (e) { $('gen').textContent = 'Couldn’t reach the server.'; return; }
-  if (!r.ok) { setKey(''); showLogin('Wrong key.'); return; }
-  last = r; $('login').hidden = true; $('app').hidden = false; draw(r);
+async function api(path, body) {
+  const r = await fetch(API + path, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const ct = r.headers.get('content-type') || '';
+  const j = ct.includes('json') ? await r.json().catch(() => ({})) : {};
+  if (!r.ok) { const e = new Error(j.message || (r.status === 403 ? 'Not allowed.' : 'Request failed (' + r.status + ').')); e.status = r.status; throw e; }
+  return j;
 }
-function showLogin(msg) { $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; $('key').focus(); }
+function fail(e) {
+  const n = $('notice'); n.hidden = false;
+  n.textContent = e.status === 403 || !e.status
+    ? 'This page needs Cloudflare Access. Add amerhabib.com/apps/prayer/admin* and amerhabib.com/api/prayer-admin/* to the same Access application that protects /admin, and open the page again.'
+    : e.message;
+}
 
-function list(el, rows, cols, empty) {
-  if (!rows.length) { el.innerHTML = `<tr><td class="empty">${empty || 'Nothing yet.'}</td></tr>`; return; }
-  el.innerHTML = `<tr>${cols.map((c) => `<th${c.n ? ' style="text-align:right"' : ''}>${c.h}</th>`).join('')}</tr>` +
-    rows.map((r) => `<tr>${cols.map((c) => `<td${c.n ? ' class="n"' : ''}>${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('');
-}
-function bars(rows, key, label) {
-  const max = Math.max(1, ...rows.map((r) => r[key]));
-  return (r) => `${esc(r[label])}<div class="meter"><i style="width:${Math.round((r[key] / max) * 100)}%"></i></div>`;
-}
-function draw(r) {
-  const subs = r.subscribers || [];
-  const count = (s) => subs.filter((x) => x.status === s).length;
-  const ev = Object.fromEntries((r.events || []).map((e) => [e.event, e]));
-  const visitors = (ev.view && ev.view.u) || 0;
-  const signed = (ev.subscribed && ev.subscribed.u) || 0;
-  const kp = [
-    [count('active'), 'active subscribers'], [count('pending'), 'waiting for code'], [count('unsubscribed'), 'unsubscribed'],
-    [visitors, `visitors · ${r.days}d`], [(ev.view && ev.view.n) || 0, `page views · ${r.days}d`],
-    [visitors ? Math.round((signed / visitors) * 1000) / 10 + '%' : '—', 'visitor → subscriber'],
-  ];
+async function loadStats() {
+  stats = await api('stats?days=' + $('days').value);
+  $('who').textContent = stats.who || '';
+  const c = Object.fromEntries(stats.counts.map((x) => [x.status, x.n]));
+  const ev = Object.fromEntries(stats.events.map((x) => [x.event, x]));
+  const visitors = (ev.view && ev.view.u) || 0, views = (ev.view && ev.view.n) || 0, subd = (ev.subscribed && ev.subscribed.u) || 0;
+  const sent = stats.sendKinds.reduce((a, x) => a + x.n, 0), ok = stats.sendKinds.reduce((a, x) => a + x.ok, 0);
+  const kp = [[num(c.active), 'active subscribers'], [num(c.pending), 'pending'], [num(c.unsubscribed), 'unsubscribed'], [num(visitors), 'visitors'], [num(views), 'page views'],
+    [visitors ? (subd / visitors * 100).toFixed(1) + '%' : '–', 'visitor → subscriber'], [num(sent), 'emails sent'], [sent ? (100 - ok / sent * 100).toFixed(1) + '%' : '–', 'failed']];
   $('kpis').innerHTML = kp.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  $('gen').textContent = 'updated ' + new Date(r.generated).toLocaleTimeString();
-
-  // daily chart with empty days filled in
-  const byDay = Object.fromEntries((r.daily || []).map((d) => [d.d, d]));
-  const days = [];
-  const n = Math.min(r.days, 90);
-  for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); days.push(byDay[d] || { d, views: 0, visitors: 0 }); }
-  const mx = Math.max(1, ...days.map((d) => d.visitors));
-  $('chart').innerHTML = days.map((d) => `<div title="${d.d}: ${d.visitors} visitors, ${d.views} views" style="height:${Math.max(2, (d.visitors / mx) * 100)}%"></div>`).join('');
-  $('axis').innerHTML = `<span>${days[0].d}</span><span>peak ${mx}/day</span><span>${days[days.length - 1].d}</span>`;
-
-  list($('subs'), subs, [
-    { h: 'email', k: 'email' }, { h: 'name', k: 'name' }, { h: 'location', k: 'label' }, { h: 'style', k: 'theme' }, { h: 'lang', k: 'lang' },
-    { h: 'status', f: (x) => `<span class="st ${esc(x.status)}">${esc(x.status)}</span>` }, { h: 'joined (UTC)', f: (x) => esc(String(x.created_at).slice(0, 16)) },
-  ], 'No subscribers yet.');
-  list($('places'), r.places || [], [{ h: 'place', f: bars(r.places || [], 'u', 'label') }, { h: 'visitors', k: 'u', n: 1 }]);
-  list($('countries'), r.countries || [], [{ h: 'country', f: bars(r.countries || [], 'u', 'country') }, { h: 'visitors', k: 'u', n: 1 }], 'No country data yet.');
-  list($('refs'), r.referrers || [], [{ h: 'site', f: bars(r.referrers || [], 'u', 'ref') }, { h: 'visitors', k: 'u', n: 1 }], 'All direct so far.');
-  const evRows = ORDER.filter((e) => ev[e]).map((e) => ({ name: EVENT_NAMES[e], u: ev[e].u, n: ev[e].n }));
-  list($('events'), evRows, [{ h: 'step', k: 'name' }, { h: 'people', k: 'u', n: 1 }, { h: 'times', k: 'n', n: 1 }]);
-  const ld = [...(r.langs || []).map((x) => ({ k: x.lang === 'bn' ? 'বাংলা' : 'English', u: x.u })), ...(r.devices || []).map((x) => ({ k: x.device, u: x.u }))];
-  list($('ld'), ld, [{ h: '', k: 'k' }, { h: 'visitors', k: 'u', n: 1 }]);
-  list($('recent'), r.recent || [], [
-    { h: 'time (UTC)', f: (x) => esc(String(x.ts).slice(5, 16)) }, { h: 'what', f: (x) => esc(EVENT_NAMES[x.event] || x.event) },
-    { h: 'place', k: 'label' }, { h: 'country', k: 'country' }, { h: 'lang', k: 'lang' }, { h: 'device', k: 'device' },
-  ]);
+  const d = stats.daily, max = Math.max(1, ...d.map((x) => x.visitors));
+  $('chart').innerHTML = d.map((x) => `<div style="height:${Math.max(3, x.visitors / max * 100)}%" title="${esc(x.d)}: ${x.visitors} visitors, ${x.views} views"></div>`).join('') || '<span class="empty">No visits yet</span>';
+  $('a1').textContent = d.length ? d[0].d : ''; $('a2').textContent = d.length ? d[d.length - 1].d : '';
+  const meter = (n, t) => `<div class="meter"><i style="width:${Math.min(100, n / Math.max(1, t) * 100)}%"></i></div>`;
+  const top = (arr, k) => { const t = Math.max(1, ...arr.map((x) => x.u)); return arr.map((x) => `<tr><td>${esc(x[k])}${meter(x.u, t)}</td><td class="n">${num(x.u)}</td></tr>`); };
+  const order = ['view', 'locate', 'search', 'city', 'open', 'code_sent', 'subscribed', 'updated'];
+  tbl('events', ['Step', 'People', 'Events'], order.filter((k) => ev[k]).map((k) => `<tr><td>${k.replace('_', ' ')}</td><td class="n">${num(ev[k].u)}</td><td class="n">${num(ev[k].n)}</td></tr>`));
+  tbl('places', null, top(stats.places, 'label')); tbl('countries', null, top(stats.countries, 'country')); tbl('refs', null, top(stats.referrers, 'ref'));
+  tbl('ld', null, [...stats.langs.map((x) => `<tr><td>${x.lang === 'bn' ? 'বাংলা' : 'English'}</td><td class="n">${num(x.u)}</td></tr>`), ...stats.devices.map((x) => `<tr><td>${esc(x.device)}</td><td class="n">${num(x.u)}</td></tr>`)]);
+  tbl('recent', ['When (UTC)', 'Event', 'Place', 'Lang', 'Device', 'Country', 'IP'], stats.recent.map((x) => `<tr><td class="mute">${esc(x.ts)}</td><td>${esc(x.event)}</td><td>${esc(x.label || '')}</td><td>${esc(x.lang)}</td><td>${esc(x.device)}</td><td>${esc(x.country || '')}</td><td class="mute">${esc(x.ip || '')}</td></tr>`));
+  tbl('kinds', ['Type', 'Sent', 'Failed', 'Rate'], stats.sendKinds.map((x) => `<tr><td>${esc(x.kind)}</td><td class="n">${num(x.n)}</td><td class="n ${x.n - x.ok ? 'err' : ''}">${num(x.n - x.ok)}</td><td class="n">${(x.ok / x.n * 100).toFixed(1)}%</td></tr>`));
+  tbl('fails', ['When (UTC)', 'To', 'Type', 'Reason'], stats.failures.map((x) => `<tr><td class="mute">${esc(x.ts)}</td><td>${esc(x.email)}</td><td>${esc(x.kind)}</td><td class="err">${esc(x.error || '')}</td></tr>`));
+  tbl('sends', ['When (UTC)', 'To', 'Type', 'Result', 'Note'], stats.sends.map((x) => `<tr><td class="mute">${esc(x.ts)}</td><td>${esc(x.email)}</td><td>${esc(x.kind)}</td><td><span class="st ${x.ok ? 'ok' : 'fail'}">${x.ok ? 'sent' : 'failed'}</span></td><td class="mute">${esc(x.ref || '')}</td></tr>`));
 }
 
-$('lf').addEventListener('submit', (e) => { e.preventDefault(); setKey($('key').value.trim()); load(); });
-$('reload').addEventListener('click', load);
-$('days').addEventListener('change', load);
-$('logout').addEventListener('click', () => { setKey(''); showLogin(); });
-$('csv').addEventListener('click', () => {
-  if (!last) return;
-  const cols = ['email', 'name', 'label', 'tz', 'theme', 'lang', 'status', 'created_at', 'updated_at'];
-  const q = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-  const csv = [cols.join(','), ...(last.subscribers || []).map((s) => cols.map((c) => q(s[c])).join(','))].join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = `prayer-subscribers-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+function drawSubs() {
+  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value;
+  const rows = subs.filter((s) => (!fs || s.status === fs) && (!q || [s.email, s.name, s.label, s.signup_ip, s.signup_country].some((v) => String(v || '').toLowerCase().includes(q))));
+  $('subsEmpty').hidden = rows.length > 0;
+  $('subs').innerHTML = rows.map((s) => `<tr>
+    <td><input type="checkbox" data-sel="${s.id}" ${selected.has(s.id) ? 'checked' : ''} style="height:auto" aria-label="Select ${esc(s.email)}"></td>
+    <td>${esc(s.email)}<br><span class="mute">${esc(s.name || '')}${s.source === 'admin' ? ' · added by you' : ''}</span></td>
+    <td>${esc(s.label || '')}<br><span class="mute">${esc(s.tz || '')}</span></td><td>${esc(s.theme)}</td><td>${esc(s.lang)}</td>
+    <td><span class="st ${esc(s.status)}">${esc(s.status)}</span></td>
+    <td class="mute">${esc(s.signup_ip || '–')}${s.signup_country ? ' · ' + esc(s.signup_country) : ''}</td>
+    <td class="mute">${esc((s.created_at || '').slice(0, 10))}</td>
+    <td style="white-space:nowrap"><button class="ghost sm" data-edit="${s.id}">Edit</button> <button class="ghost sm" data-msg="${s.id}">Message</button> <button class="ghost sm danger" data-del="${s.id}">Delete</button></td></tr>`).join('');
+  $('all').checked = rows.length > 0 && rows.every((s) => selected.has(s.id));
+  const n = selected.size;
+  $('selinfo').textContent = n + ' selected'; $('msgSel').disabled = $('delSel').disabled = !n;
+}
+async function loadSubs() { subs = (await api('subscribers')).subscribers; selected = new Set([...selected].filter((id) => subs.some((s) => s.id === id))); drawSubs(); }
+
+// ---- add / edit
+const fSub = $('fSub');
+function openSub(s) {
+  mode = s ? s.id : 'new'; $('dSubT').textContent = s ? 'Edit subscriber' : 'Add subscriber'; $('sErr').textContent = ''; $('place').value = ''; $('placeList').hidden = true;
+  const d = s || { status: 'active', theme: 'terminal', lang: 'en' };
+  for (const k of ['email', 'name', 'status', 'label', 'tz', 'lat', 'lng', 'theme', 'lang']) fSub.elements[k].value = d[k] == null ? '' : d[k];
+  $('dSub').showModal();
+}
+let pt;
+$('place').addEventListener('input', () => {
+  clearTimeout(pt); const v = $('place').value.trim(); if (v.length < 2) { $('placeList').hidden = true; return; }
+  pt = setTimeout(async () => {
+    try {
+      const r = await (await fetch(GEO + '?q=' + encodeURIComponent(v))).json();
+      $('placeList').innerHTML = (r.results || []).map((p, i) => `<li data-i="${i}">${esc(p.label)} <span class="mute">${esc(p.sub || '')}</span></li>`).join('');
+      $('placeList')._r = r.results || []; $('placeList').hidden = !(r.results || []).length;
+    } catch (e) { $('placeList').hidden = true; }
+  }, 300);
 });
-getKey() ? load() : showLogin();
-})();
+$('placeList').addEventListener('click', (e) => {
+  const li = e.target.closest('li'); if (!li) return; const p = $('placeList')._r[li.dataset.i];
+  fSub.elements.label.value = [p.label, p.sub].filter(Boolean).join(', '); fSub.elements.tz.value = p.tz; fSub.elements.lat.value = p.lat; fSub.elements.lng.value = p.lng;
+  $('placeList').hidden = true; $('place').value = '';
+});
+fSub.addEventListener('submit', async (e) => {
+  e.preventDefault(); $('sErr').textContent = '';
+  const body = Object.fromEntries(new FormData(fSub));
+  try {
+    if (mode === 'new') await api('subscriber/add', body); else await api('subscriber/update', { ...body, id: mode });
+    $('dSub').close(); await Promise.all([loadSubs(), loadStats()]);
+  } catch (err) { $('sErr').textContent = err.message; }
+});
+
+// ---- message
+function openMsg(ids) {
+  msgIds = ids; $('mMsg').textContent = ''; $('mMsg').className = 'msg';
+  const active = subs.filter((s) => s.status === 'active');
+  const to = ids ? subs.filter((s) => ids.includes(s.id) && s.status === 'active') : active;
+  $('dMsgTo').textContent = to.length ? 'To ' + to.length + ' active subscriber' + (to.length === 1 ? '' : 's') + (ids && ids.length !== to.length ? ' (unsubscribed or pending people are skipped)' : '') : 'Nobody active to send to.';
+  $('dMsg').showModal();
+}
+async function sendMsg(test) {
+  const f = $('fMsg'), subject = f.elements.subject.value.trim(), message = f.elements.message.value.trim(), m = $('mMsg');
+  if (!subject || !message) { m.className = 'msg err'; m.textContent = 'Write a subject and a message first.'; return; }
+  if (!test && !confirm('Send this to ' + $('dMsgTo').textContent.replace(/^To /, '').split(' (')[0] + '?')) return;
+  m.className = 'msg mute'; m.textContent = 'Sending…'; $('mSend').disabled = $('mTest').disabled = true;
+  try {
+    const r = await api('send', { subject, message, test, audience: msgIds ? 'ids' : 'active', ids: msgIds || [] });
+    m.className = 'msg'; m.style.color = 'var(--acc)'; m.textContent = r.message || 'Sent.';
+    if (!test) { f.reset(); await loadStats(); }
+  } catch (err) { m.className = 'msg err'; m.style.color = ''; m.textContent = err.message; }
+  $('mSend').disabled = $('mTest').disabled = false;
+}
+$('mTest').onclick = () => sendMsg(true);
+$('fMsg').addEventListener('submit', (e) => { e.preventDefault(); sendMsg(false); });
+
+// ---- wiring
+document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+$('add').onclick = () => openSub(null);
+$('msgAll').onclick = () => openMsg(null);
+$('msgSel').onclick = () => openMsg([...selected]);
+$('q').oninput = $('fs').onchange = drawSubs;
+$('days').onchange = () => loadStats().catch(fail);
+$('all').onchange = (e) => { const q = $('q').value.trim().toLowerCase(), fs = $('fs').value; subs.filter((s) => (!fs || s.status === fs) && (!q || [s.email, s.name, s.label, s.signup_ip, s.signup_country].some((v) => String(v || '').toLowerCase().includes(q)))).forEach((s) => e.target.checked ? selected.add(s.id) : selected.delete(s.id)); drawSubs(); };
+async function del(ids) {
+  if (!confirm('Delete ' + ids.length + ' subscriber' + (ids.length === 1 ? '' : 's') + ' permanently? This can’t be undone.')) return;
+  try { await api('subscriber/delete', { ids }); ids.forEach((i) => selected.delete(i)); await Promise.all([loadSubs(), loadStats()]); } catch (e) { alert(e.message); }
+}
+$('delSel').onclick = () => del([...selected]);
+$('subs').addEventListener('click', (e) => {
+  const t = e.target, id = (a) => Number(t.dataset[a]);
+  if (t.dataset.edit) openSub(subs.find((s) => s.id === id('edit')));
+  else if (t.dataset.msg) openMsg([id('msg')]);
+  else if (t.dataset.del) del([id('del')]);
+});
+$('subs').addEventListener('change', (e) => { const id = Number(e.target.dataset.sel); if (!id) return; e.target.checked ? selected.add(id) : selected.delete(id); drawSubs(); });
+$('expEmails').onclick = () => { location.href = API + 'export.csv?only=emails&status=' + ($('fs').value || 'active'); };
+$('expAll').onclick = () => { location.href = API + 'export.csv' + ($('fs').value ? '?status=' + $('fs').value : ''); };
+
+Promise.all([loadStats(), loadSubs()]).catch(fail);
 </script>
 </body>
 </html>
