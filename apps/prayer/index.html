@@ -130,7 +130,7 @@ legend{padding:0;margin-bottom:8px}
 .cd{display:flex;flex-direction:column;gap:8px;padding:8px;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:14px;font-size:12px}
 .cd:hover{border-color:var(--mute)}.cd.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .cd .mk{position:relative;border-radius:8px;overflow:hidden;pointer-events:none}
-.cd b{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cd b i{font-style:normal;font-weight:400;font-size:11px;color:var(--acc)}
+.cd>b{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cd>b i{font-style:normal;font-weight:400;font-size:11px;color:var(--acc)}
 .cd p{margin:0;color:var(--ink2);line-height:1.45}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{margin:0;font-size:12px;color:var(--mute)}
@@ -257,8 +257,8 @@ const $ = (id) => document.getElementById(id);
 const T = {
   en: { nearYou: 'Use my location', locating: 'Finding you…', search: 'Search any city in the world…', next: 'next prayer', today: "Today's times", verse: 'verse of the day',
     ctaTitle: 'Get an email before each prayer', ctaBody: '15 minutes before every prayer, plus the day’s schedule just after midnight. Free.', ctaBtn: 'Email me reminders →',
-    foot: 'Times follow the location you pick.', credit: 'Created by Amer Habib', styleChange: 'Preview styles ›', spTitle: 'Choose how your emails look', spLead: 'Every style has the same content and layout. Only the colours and type change. Tap one, then use it.', spUse: 'Use this style',
-    styleDesc: ['Dark, monospaced, with a window frame. Feels like a terminal.', 'Warm paper-white with serif type. Calm and classic.', 'Minimal and near-black with soft green. Easy on the eyes at night.', 'Clean and minimal. White by day, dark when your phone is in dark mode.'], styleTag: ['Dark · mono', 'Light · serif', 'Dark · minimal', 'Light + dark'], name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
+    foot: 'Times follow the location you pick.', credit: 'Created by Amer Habib', styleChange: 'Preview styles ›', spTitle: 'Choose how your emails look', spLead: 'Same content and layout in every style. Only the colours change. Tap one, then use it.', spUse: 'Use this style',
+    styleDesc: ['Clean white with a soft green accent. Minimal and easy to read.', 'Near-black with soft green. Easy on the eyes at night.', 'Follows your phone: white by day, dark when your phone is in dark mode.'], styleTag: ['Always light', 'Always dark', 'Light + dark'], name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
     subscribe: 'Subscribe →', save: 'Save changes →', fine: 'One email to confirm. One click to unsubscribe.', fineManage: 'Changes apply from the next reminder.',
     hSub: 'Get an email before each prayer', hManage: 'Your reminder settings', unsubscribe: 'Unsubscribe from all reminders',
     doneTitle: 'Check your inbox.', doneBody: 'We sent a confirmation link to', manageTitle: 'You’re already subscribed.', manageBody: 'We emailed a link to change your settings to',
@@ -270,11 +270,11 @@ const T = {
     confirmed: 'You’re subscribed. Your first schedule arrives at 00:05, and reminders 15 minutes before each prayer.', badLink: 'That link didn’t work. Try signing up again.',
     unsubscribed: 'You’ve been unsubscribed. No more reminder emails.', emailBad: 'Please enter a valid email.', fail: 'Something went wrong. Please try again.',
     yourLoc: 'Your location', noLoc: 'Location is off for this site. Search for your city instead.', loadFail: 'Couldn’t load prayer times. Try again in a moment.',
-    names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], styles: ['Terminal', 'Editorial', 'Dark', 'Auto'] },
+    names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], styles: ['Light', 'Dark', 'Auto'] },
   bn: { nearYou: 'আমার অবস্থান', locating: 'খোঁজা হচ্ছে…', search: 'বিশ্বের যেকোনো শহর খুঁজুন…', next: 'পরবর্তী নামাজ', today: 'আজকের সময়সূচি', verse: 'আজকের আয়াত',
     ctaTitle: 'প্রতি নামাজের আগে ইমেইল পান', ctaBody: 'প্রতিটি নামাজের ১৫ মিনিট আগে, আর মধ্যরাতের পর দিনের সময়সূচি। বিনামূল্যে।', ctaBtn: 'ইমেইল রিমাইন্ডার চালু করুন →',
-    foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', credit: 'তৈরি করেছেন আমের হাবিব', styleChange: 'স্টাইল দেখুন ›', spTitle: 'ইমেইল কেমন দেখাবে বেছে নিন', spLead: 'সব স্টাইলে বিষয়বস্তু ও সাজানো একই। শুধু রং ও ফন্ট আলাদা। একটিতে ট্যাপ করে বেছে নিন।', spUse: 'এই স্টাইল নিন',
-    styleDesc: ['গাঢ় রঙ, মনোস্পেস ফন্ট, টার্মিনালের মতো উইন্ডো।', 'উষ্ণ সাদা কাগজের মতো, সেরিফ ফন্ট। শান্ত ও ক্লাসিক।', 'ন্যূনতম গাঢ় রঙ, হালকা সবুজ আভা। রাতে চোখের জন্য আরামদায়ক।', 'পরিচ্ছন্ন ও সাদামাটা। দিনে সাদা, ফোন ডার্ক মোডে থাকলে গাঢ়।'], styleTag: ['গাঢ় · মনো', 'হালকা · সেরিফ', 'গাঢ় · সেরিফ', 'হালকা + গাঢ়'], name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
+    foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', credit: 'তৈরি করেছেন আমের হাবিব', styleChange: 'স্টাইল দেখুন ›', spTitle: 'ইমেইল কেমন দেখাবে বেছে নিন', spLead: 'সব স্টাইলে বিষয়বস্তু ও সাজানো একই। শুধু রং আলাদা। একটিতে ট্যাপ করে বেছে নিন।', spUse: 'এই স্টাইল নিন',
+    styleDesc: ['পরিচ্ছন্ন সাদা, হালকা সবুজ আভা। ন্যূনতম ও পড়তে সহজ।', 'প্রায় কালো, হালকা সবুজ আভা। রাতে চোখের জন্য আরামদায়ক।', 'ফোন অনুসরণ করে: দিনে সাদা, ডার্ক মোডে গাঢ়।'], styleTag: ['সবসময় হালকা', 'সবসময় গাঢ়', 'হালকা + গাঢ়'], name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
     subscribe: 'সাবস্ক্রাইব করুন →', save: 'পরিবর্তন সংরক্ষণ করুন →', fine: 'নিশ্চিত করতে একটি ইমেইল। এক ক্লিকে আনসাবস্ক্রাইব।', fineManage: 'পরবর্তী রিমাইন্ডার থেকে কার্যকর হবে।',
     hSub: 'প্রতি নামাজের আগে ইমেইল পান', hManage: 'আপনার রিমাইন্ডার সেটিংস', unsubscribe: 'সব রিমাইন্ডার বন্ধ করুন',
     doneTitle: 'ইনবক্স দেখুন।', doneBody: 'নিশ্চিতকরণ লিংক পাঠানো হয়েছে:', manageTitle: 'আপনি আগেই সাবস্ক্রাইব করেছেন।', manageBody: 'সেটিংস বদলানোর লিংক পাঠানো হয়েছে:',
@@ -286,7 +286,7 @@ const T = {
     confirmed: 'সাবস্ক্রাইব সম্পন্ন। প্রথম সময়সূচি আসবে রাত ১২:০৫-এ, আর প্রতি নামাজের ১৫ মিনিট আগে রিমাইন্ডার।', badLink: 'লিংকটি কাজ করেনি। আবার সাইন আপ করুন।',
     unsubscribed: 'আনসাবস্ক্রাইব করা হয়েছে। আর কোনো রিমাইন্ডার ইমেইল আসবে না।', emailBad: 'সঠিক ইমেইল দিন।', fail: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',
     yourLoc: 'আপনার অবস্থান', noLoc: 'এই সাইটে লোকেশন বন্ধ। শহরের নাম লিখে খুঁজুন।', loadFail: 'নামাজের সময় আনা যায়নি। একটু পরে আবার চেষ্টা করুন।',
-    names: ['ফজর', 'সূর্যোদয়', 'যোহর', 'আসর', 'মাগরিব', 'এশা'], styles: ['টার্মিনাল', 'এডিটোরিয়াল', 'ডার্ক', 'অটো'] },
+    names: ['ফজর', 'সূর্যোদয়', 'যোহর', 'আসর', 'মাগরিব', 'এশা'], styles: ['হালকা', 'গাঢ়', 'অটো'] },
 };
 const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 const AR = ['الفجر', '', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
@@ -298,10 +298,9 @@ const CITIES = [
   { id: 'ny', en: 'New York', bn: 'নিউ ইয়র্ক', label: 'New York, United States', lat: 40.7128, lng: -74.006, tz: 'America/New_York' },
 ];
 const STYLES = [
-  { id: 'terminal', p: 'background:#151714;border:1px solid #2a2d28;border-bottom-color:#6fcaa6;font-family:JetBrains Mono,monospace', b: 'color:#e8e6df;font-weight:700;font-size:13px', s: 'color:#6fcaa6' },
-  { id: 'editorial', p: 'background:#fffdf8;border:1px solid #e3dccd;border-bottom-color:#0d5c46;font-family:Georgia,serif', b: 'color:#1c1917', s: 'color:#0d5c46' },
-  { id: 'dark', p: 'background:#171b19;border:1px solid #262b29;border-bottom-color:#5fc3a5;font-family:Inter,Arial,sans-serif', b: 'color:#ecebe5', s: 'color:#5fc3a5' },
-  { id: 'auto', p: 'background:linear-gradient(90deg,#fff 50%,#171b19 50%);border:1px solid #262b29;border-bottom-color:#5fc3a5;font-family:Inter,Arial,sans-serif', b: '', s: '' },
+  { id: 'light' },
+  { id: 'dark' },
+  { id: 'auto' },
 ];
 
 let lang = /googtrans=\/en\/bn/.test(document.cookie) ? 'bn' : 'en';
@@ -449,19 +448,17 @@ get('/verse').then((r) => { if (r.ok) { verse = r; drawVerse(); } }).catch(() =>
 
 // ---------- dialog ----------
 const PAL = {
-  terminal: { page: '#0e0f0d', card: '#151714', bd: '#2a2d28', ink: '#e8e6df', mut: '#8f8c83', acc: '#6fcaa6', f: "'JetBrains Mono',monospace", chrome: 1 },
-  editorial: { page: '#efeae0', card: '#fffdf8', bd: '#e3dccd', ink: '#1c1917', mut: '#a8a59c', acc: '#0d5c46', f: 'Georgia,serif' },
-  dark: { page: '#12110e', card: '#1b1915', bd: '#2f2b24', ink: '#f2eee6', mut: '#a39d94', acc: '#6fcaa6', f: 'Georgia,serif' },
+  light: { page: '#efeee9', card: '#ffffff', bd: '#e6e4dc', ink: '#14171a', mut: '#5f655f', acc: '#0f5c4d' },
+  dark: { page: '#0a0c0b', card: '#171b19', bd: '#262b29', ink: '#ecebe5', mut: '#9aa19b', acc: '#5fc3a5' },
 };
 function mockOne(id) {
-  const p = PAL[id], dots = '<span style="color:#e0605a">●</span> <span style="color:#e4b84d">●</span> <span style="color:#5fc06a">●</span>';
-  const tl = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map((n, i) => `<span style="text-align:center;color:${i === 2 ? p.ink : p.mut};font-weight:${i === 2 ? 700 : 400}"><span style="color:${i < 2 ? p.acc : i === 2 ? '#e4b84d' : p.mut}">${i < 2 ? '●' : i === 2 ? '◉' : '○'}</span><br>${n}</span>`).join('');
-  return `<div style="background:${p.page};padding:8px;font-family:${p.f};color:${p.ink}"><div style="background:${p.card};border:1px solid ${p.bd};border-radius:${p.chrome ? 6 : 0}px;overflow:hidden">
-    ${p.chrome ? `<div style="padding:5px 8px;background:#1a1c18;border-bottom:1px solid ${p.bd};font-size:7px">${dots}</div>` : ''}
+  const p = PAL[id];
+  const tl = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map((n, i) => `<span style="text-align:center;color:${i === 2 ? p.ink : p.mut};font-weight:${i === 2 ? 700 : 400}"><span style="color:${i < 2 ? p.acc : i === 2 ? p.acc : p.mut}">${i < 2 ? '●' : i === 2 ? '◉' : '○'}</span><br>${n}</span>`).join('');
+  return `<div style="background:${p.page};padding:8px;font-family:Inter,Arial,sans-serif;color:${p.ink}"><div style="background:${p.card};border:1px solid ${p.bd};border-radius:4px;overflow:hidden">
     <div style="padding:9px 11px 8px;border-bottom:2px solid ${p.acc}">
-      <div style="display:flex;justify-content:space-between;font:700 6.5px Arial,sans-serif;letter-spacing:1.5px;color:${p.acc}"><span>${p.chrome ? '$ ' : ''}IN 15 MIN</span><span style="color:${p.mut}">KL</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px"><span style="font-size:27px;line-height:1;font-weight:${p.chrome ? 700 : 400};letter-spacing:-1px">Asr</span><span style="font-size:15px;color:${p.acc}">العصر</span></div>
-      <div style="font:700 10px Arial,sans-serif;color:${p.acc};margin-top:3px">4:33 PM</div></div>
+      <div style="display:flex;justify-content:space-between;font:600 6px Arial,sans-serif;letter-spacing:1.5px;color:${p.acc}"><span>NEXT PRAYER</span><span style="color:${p.mut}">KL</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px"><span style="font:600 6.5px Arial,sans-serif;letter-spacing:1.5px;color:${p.acc}">ASR</span><span style="font:14px/1 Amiri,'Traditional Arabic',serif;color:${p.acc}">العصر</span></div>
+      <div style="font-size:27px;line-height:1.1;font-weight:300;letter-spacing:-1.5px;margin-top:2px">4:25 PM</div></div>
     <div style="display:flex;justify-content:space-between;padding:7px 11px;font:6.5px/1.5 Arial,sans-serif;border-bottom:1px solid ${p.bd}">${tl}</div>
     <div style="padding:6px 11px;font-size:9px;line-height:1.7"><div style="color:${p.mut}"><b style="color:${p.mut};margin-right:8px">4</b>Sunnat</div><div style="font-weight:700"><b style="color:${p.acc};margin-right:8px">4</b>Farḍ</div></div>
     <div dir="rtl" style="padding:2px 11px 6px;font:13px/1.8 Amiri,'Traditional Arabic','Geeza Pro',serif;text-align:right">يَا أَيُّهَا الَّذِينَ آمَنُوا</div>
@@ -469,16 +466,16 @@ function mockOne(id) {
   </div></div>`;
 }
 const mock = (id) => id === 'auto'
-  ? `<div style="position:relative">${mockOne('editorial')}<div style="position:absolute;inset:0;clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%)">${mockOne('dark')}</div></div>`
+  ? `<div style="position:relative">${mockOne('light')}<div style="position:absolute;inset:0;clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%)">${mockOne('dark')}</div></div>`
   : mockOne(id);
-function thumb(id) { return id === 'auto' ? 'linear-gradient(90deg,#fffdf8 50%,#1b1915 50%)' : PAL[id].card; }
+function thumb(id) { return id === 'auto' ? 'linear-gradient(90deg,#fff 50%,#171b19 50%)' : PAL[id].card; }
 function drawStyles() {
-  const i = STYLES.findIndex((s) => s.id === theme), s = STYLES[i < 0 ? 0 : i], k = i < 0 ? 0 : i;
-  $('styleTh').style.cssText = `background:${thumb(s.id)};border-bottom:2px solid ${s.id === 'editorial' ? '#0d5c46' : '#6fcaa6'}`;
+  const i = STYLES.findIndex((s) => s.id === theme), k = i < 0 ? 2 : i, s = STYLES[k];
+  $('styleTh').style.cssText = `background:${thumb(s.id)};border-bottom:2px solid ${s.id === 'light' ? '#0f5c4d' : '#5fc3a5'}`;
   $('styleName').textContent = t().styles[k];
   $('styleHint').textContent = t().styleTag[k];
 }
-let pick = 'terminal';
+let pick = 'auto';
 function drawCards() {
   $('cards').innerHTML = STYLES.map((s, i) => `<button type="button" class="cd${pick === s.id ? ' on' : ''}" role="radio" aria-checked="${pick === s.id}" data-s="${s.id}"><div class="mk">${mock(s.id)}</div><b>${t().styles[i]}<i>${t().styleTag[i]}</i></b><p>${t().styleDesc[i]}</p></button>`).join('');
 }
@@ -597,7 +594,7 @@ applyLang();
     try {
       const me = await get('/me', { t: token });
       if (me.ok) {
-        mode = 'manage'; theme = me.theme || 'auto'; $('fName').value = me.name || '';
+        mode = 'manage'; theme = ['light', 'dark', 'auto'].includes(me.theme) ? me.theme : 'auto'; $('fName').value = me.name || '';
         if (me.lang === 'bn' || me.lang === 'en') { lang = me.lang; }
         await setLoc({ id: 'me', label: me.label, lat: me.lat, lng: me.lng, tz: me.tz }, false);
         applyLang(); openDlg(); return;

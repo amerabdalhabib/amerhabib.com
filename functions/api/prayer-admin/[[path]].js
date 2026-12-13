@@ -5,7 +5,7 @@
 import { json, admin, resend, esc, SITE } from '../../../lib/news.js';
 
 const UNSUB = 'https://n8n.creo.com.bd/webhook/prayer/unsubscribe';
-const THEMES = ['terminal', 'editorial', 'dark', 'auto'];
+const THEMES = ['light', 'dark', 'auto'];
 const STATUSES = ['active', 'pending', 'unsubscribed'];
 const clean = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 const validEmail = e => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(e) && e.length <= 254;
@@ -35,16 +35,16 @@ function fields(b, partial) {
 function mail(sub, subject, text) {
   const un = `${UNSUB}?t=${sub.token}`;
   const body = esc(text).replace(/\n/g, '<br>');
-  const MONO = "'JetBrains Mono',Menlo,Consolas,'Courier New',monospace";
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#0e0f0d;font-family:${MONO};color:#e8e6df;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0e0f0d;"><tr><td align="center" style="padding:28px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#151714;border:1px solid #2a2d28;border-radius:10px;">
-<tr><td style="padding:11px 14px;background:#1a1c18;border-bottom:1px solid #2a2d28;font-size:11px;color:#a8a59c;"><span style="color:#e0605a;">●</span> <span style="color:#e4b84d;">●</span> <span style="color:#5fc06a;">●</span> &nbsp; ~/amerhabib/prayer — message</td></tr>
-<tr><td style="padding:26px 36px 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6fcaa6;font-weight:bold;">$ message</td></tr>
-<tr><td style="padding:12px 36px 24px;border-bottom:2px solid #6fcaa6;"><h1 style="margin:0;font-family:${MONO};font-size:26px;line-height:32px;font-weight:bold;color:#e8e6df;">${esc(subject)}</h1></td></tr>
-<tr><td style="padding:22px 36px 28px;font-size:15px;line-height:24px;color:#b9b6ad;">${sub.name ? 'Assalamu alaikum, ' + esc(sub.name) + '.<br><br>' : ''}${body}</td></tr>
-<tr><td align="center" style="padding:16px 36px;border-top:1px solid #2a2d28;font-size:12px;line-height:18px;color:#8f8c83;"><a href="${SITE}/apps/prayer/?t=${sub.token}" style="color:#6fcaa6;text-decoration:none;">Change location or style</a> · <a href="${un}" style="color:#6fcaa6;text-decoration:none;">Unsubscribe</a><br>
-<a href="${SITE}" style="display:inline-block;margin-top:10px;color:#8f8c83;text-decoration:none;font-size:11px;"><img src="${SITE}/assets/icons/logo.png" width="16" height="16" alt="" style="vertical-align:middle;border:0;border-radius:4px;background:#f4f2ec;margin-right:6px;"><span style="vertical-align:middle;">Created by Amer Habib</span></a></td></tr>
+  const SANS = "Inter,'Helvetica Neue',Arial,sans-serif";
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${esc(subject)}</title>
+<style>:root{color-scheme:light dark;supported-color-schemes:light dark}@media (prefers-color-scheme:dark){.page{background:#0a0c0b!important}.card{background:#171b19!important;border-color:#262b29!important}.ink{color:#ecebe5!important}.muted{color:#9aa19b!important}.accent{color:#5fc3a5!important}.rule{border-color:#262b29!important}.headrule{border-color:#5fc3a5!important}.link{color:#5fc3a5!important}}</style></head>
+<body class="page" style="margin:0;padding:0;background:#efeee9;font-family:${SANS};color:#14171a;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page" style="background:#efeee9;"><tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" style="max-width:560px;background:#ffffff;border:1px solid #e6e4dc;">
+<tr><td style="padding:26px 36px 0;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#0f5c4d;font-weight:bold;" class="accent">A message for you</td></tr>
+<tr><td class="headrule" style="padding:12px 36px 24px;border-bottom:2px solid #0f5c4d;"><h1 class="ink" style="margin:0;font-family:${SANS};font-size:28px;line-height:34px;font-weight:normal;letter-spacing:-0.5px;color:#14171a;">${esc(subject)}</h1></td></tr>
+<tr><td class="muted" style="padding:22px 36px 28px;font-family:${SANS};font-size:15px;line-height:24px;color:#4c524d;">${sub.name ? 'Assalamu alaikum, ' + esc(sub.name) + '.<br><br>' : ''}${body}</td></tr>
+<tr><td align="center" class="muted rule" style="padding:16px 36px;border-top:1px solid #e6e4dc;font-family:${SANS};font-size:12px;line-height:18px;color:#5f655f;"><a href="${SITE}/apps/prayer/?t=${sub.token}" class="link" style="color:#0f5c4d;text-decoration:none;">Change location or style</a> · <a href="${un}" class="link" style="color:#0f5c4d;text-decoration:none;">Unsubscribe</a><br>
+<a href="${SITE}" class="muted" style="display:inline-block;margin-top:10px;color:#5f655f;text-decoration:none;font-size:11px;"><img src="${SITE}/assets/icons/logo.png" width="16" height="16" alt="" style="vertical-align:middle;border:0;border-radius:4px;background:#f4f2ec;margin-right:6px;"><span style="vertical-align:middle;">Created by Amer Habib</span></a></td></tr>
 </table></td></tr></table></body></html>`;
   return { from: undefined, to: [sub.email], subject, html, text: `${text}\n\nUnsubscribe: ${un}`, headers: { 'List-Unsubscribe': `<${un}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } };
 }
