@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Family tree — admin</title>
+<link rel="icon" href="/assets/icons/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/admin.css">
+<script src="/assets/admin-theme.js"></script>
+</head>
+<body>
+<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/admin/family-tree</span><span id="who" class="mute"></span><a href="/admin/">← all admin</a></header>
+<main>
+ <div id="note"></div>
+ <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>overview</span></div><div class="kpis" id="kpis"></div></section>
+ <div class="grid" style="margin-bottom:20px">
+  <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>sign-ups, last 30 days</span></div><div class="pad"><div class="chart" id="chart"></div><div class="axis"><span id="a0"></span><span id="a1"></span></div></div></section>
+  <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>sign-ups &amp; countries</span></div><div class="pad"><p id="sg" style="margin-top:0"></p><div class="row" style="justify-content:flex-start;margin:0 0 14px"><button id="tg" class="pri"></button></div><div id="cty"></div></div></section>
+ </div>
+ <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>users (latest 100)</span></div><div class="scroll"><table id="users"></table></div></section>
+ <div class="grid" style="margin-bottom:20px">
+  <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>trees</span></div><div class="scroll"><table id="trees"></table></div></section>
+  <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>verification &amp; reset email</span></div><div class="scroll"><table id="mails"></table></div></section>
+ </div>
+</main>
+<div id="status" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=t=>{const s=$('#status');s.textContent=t;s.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>s.style.display='none',4000)};
+const api=async(p,o)=>{const r=await fetch('/api/admin/'+p,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.message||('Error '+r.status)),{status:r.status});return j};
+const post=(p,b)=>api(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+const dt=ms=>ms?new Date(ms).toISOString().slice(0,16).replace('T',' '):'-';
+const tbl=(el,head,rows)=>{$(el).innerHTML='<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+(rows.length?rows.join(''):'<tr><td class="mute" colspan="'+head.length+'">Nothing yet.</td></tr>')};
+let open=null;
+function paint(j){
+  $('#who').textContent=j.who;const t=j.totals;
+  $('#kpis').innerHTML=[[t.users,'users'],[t.verified,'verified'],[t.new7d,'new, 7 days'],[t.active7d,'signed in, 7 days'],[t.trees,'trees'],[t.people,'people'],[t.edits7d,'edits, 7 days']].map(x=>'<div class="kpi"><b>'+esc(x[0])+'</b><span>'+x[1]+'</span></div>').join('');
+  const days=[];for(let i=29;i>=0;i--)days.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10));
+  const m=Object.fromEntries(j.perDay.map(r=>[r.d,r.n])),mx=Math.max(1,...Object.values(m));
+  $('#chart').innerHTML=days.map(d=>'<div title="'+d+': '+(m[d]||0)+'" style="height:'+Math.max(2,(m[d]||0)/mx*130)+'px"></div>').join('');
+  $('#a0').textContent=days[0];$('#a1').textContent=days[29];
+  open=j.signupOpen!==false;
+  $('#sg').innerHTML='Sign-ups are <b class="'+(open?'':'err')+'">'+(open?'open':'closed')+'</b>. This overrides the ALLOW_SIGNUP setting of the app.';
+  $('#tg').textContent=open?'Close sign-ups':'Open sign-ups';
+  const cm=Math.max(1,...j.countries.map(c=>c.n));
+  $('#cty').innerHTML=j.countries.map(c=>'<div style="display:flex;gap:10px;justify-content:space-between"><span style="flex:1">'+esc(c.country)+'<div class="meter"><i style="width:'+c.n/cm*100+'%"></i></div></span><b>'+c.n+'</b></div>').join('')||'<span class="mute">No data yet.</span>';
+  tbl('#users',['email','name','role','status','country','trees','logins','joined','last sign-in',''],j.users.map(u=>'<tr><td>'+esc(u.email)+'</td><td>'+esc(u.name)+'</td><td>'+esc(u.role)+'</td><td><span class="st '+(u.verified?'ok':'pending')+'">'+(u.verified?'verified':'unverified')+'</span></td><td>'+esc(u.country||'-')+'</td><td class="n">'+u.trees+'</td><td class="n">'+u.logins+'</td><td>'+dt(u.created_at)+'</td><td>'+dt(u.last_login_at)+'</td><td>'+(u.verified?'':'<button data-v="'+esc(u.email)+'">Mark verified</button>')+'</td></tr>'));
+  tbl('#trees',['title','members','people','created','last edit'],j.trees.map(r=>'<tr><td>'+esc(r.title)+'</td><td class="n">'+r.members+'</td><td class="n">'+r.people+'</td><td>'+dt(r.created_at)+'</td><td>'+dt(r.last_edit)+'</td></tr>'));
+  tbl('#mails',['when','kind','to','result'],j.mails.map(r=>'<tr><td>'+dt(r.at)+'</td><td>'+esc(r.kind)+'</td><td>'+esc(r.to_email)+'</td><td><span class="st '+(r.ok?'ok':'fail')+'" title="'+esc(r.error||'')+'">'+(r.ok?esc(r.via||'sent'):'failed')+'</span></td></tr>'));
+}
+async function load(){try{$('#note').innerHTML='';paint(await api('family'))}catch(e){$('#note').innerHTML='<div class="notice">'+esc(e.message)+'</div>'}}
+$('#tg').onclick=async()=>{try{await post('family/signup',{open:!open});say(open?'Sign-ups closed.':'Sign-ups opened.');load()}catch(e){say(e.message)}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-v]');if(!b)return;try{await post('family/verify',{email:b.dataset.v});say('Marked verified.');load()}catch(x){say(x.message)}});
+load();
+</script>
+</body>
+</html>

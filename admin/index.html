@@ -8,6 +8,7 @@
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/admin.css">
+<script src="/assets/admin-theme.js"></script>
 </head>
 <body>
 <header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/admin</span><span id="who" class="mute"></span><a href="/">← site</a></header>
@@ -23,6 +24,7 @@ const DOTS='<i style="background:#e0605a"></i><i style="background:#e4b84d"></i>
 const APPS=[
   {name:'Prayer reminders',path:'/apps/prayer/admin/',desc:'Subscribers, visitors, email delivery, broadcasts.',kpis:s=>s.prayer&&!s.prayer.error?[[s.prayer.active,'active'],[s.prayer.pending,'pending'],[s.prayer.visitors7d,'visitors, 7 days'],[s.prayer.sent24h,'sent, 24 h'],[s.prayer.failed24h,'failed, 24 h']]:null},
   {name:'Broadcast',path:'/admin/broadcast/',desc:'Email everyone across all apps, with sender fallbacks. Also Letters subscribers and contact messages.',kpis:s=>s.letters?[[s.letters.active,'letters subscribed'],[s.prayer&&!s.prayer.error?s.prayer.active:'-','prayer subscribed'],[s.broadcast?s.broadcast.active:0,'sending now'],[s.broadcast&&s.broadcast.last_status?s.broadcast.last_status:'-','last broadcast']]:null},
+  {name:'Family tree',path:'/admin/family-tree/',desc:'Sign-ups, logins, trees, people, edits and verification email delivery. Open or close sign-ups.',kpis:s=>s.family&&!s.family.error?[[s.family.users,'users'],[s.family.new24h,'new, 24 h'],[s.family.trees,'trees'],[s.family.people,'people'],[s.family.mailFailed24h,'mail failed, 24 h']]:null},
   {name:'Chalan invoices',path:'https://invoice.amerhabib.com/admin',desc:'Invoice generator usage. Separate site and database, so it opens its own admin.',kpis:()=>null}
 ];
 function draw(s){

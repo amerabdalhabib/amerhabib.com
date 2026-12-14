@@ -26,7 +26,45 @@ export async function onRequest({ request, env, params }) {
         out.prayer = { active: pn('active'), pending: pn('pending'), visitors7d: v.u || 0, sent24h: sd.n || 0, failed24h: sd.failed || 0 };
       } catch (e) { out.prayer = { error: true }; }
     }
+    if (env.FAMILY_DB) {
+      try {
+        const F = env.FAMILY_DB, day = Date.now() - 864e5;
+        const t = await F.prepare("SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM users WHERE created_at >= ?) AS new24h, (SELECT COUNT(*) FROM trees) AS trees, (SELECT COUNT(*) FROM people WHERE deleted = 0) AS people, (SELECT COUNT(*) FROM users WHERE verified = 0) AS unverified").bind(day).first();
+        const mf = await F.prepare('SELECT COUNT(*) AS n FROM mail_log WHERE ok = 0 AND at >= ?').bind(day).first();
+        out.family = { users: t.users, new24h: t.new24h, trees: t.trees, people: t.people, unverified: t.unverified, mailFailed24h: mf.n };
+      } catch (e) { out.family = { error: true }; }
+    }
     return json(out);
+  }
+  // ---------- Family tree (service at its own domain; this reads its D1 through the FAMILY_DB binding) ----------
+  if (path.startsWith('family')) {
+    const F = env.FAMILY_DB;
+    if (!F) return json({ message: 'FAMILY_DB is not bound yet. Add the family-tree D1 database as a binding named FAMILY_DB on this Pages project.' }, 503);
+    const dayMs = 864e5;
+    if (m === 'GET' && path === 'family') {
+      const q = (sql, ...a) => F.prepare(sql).bind(...a);
+      const [tot, perDay, users, trees, mails, countries, setting] = await Promise.all([
+        q("SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM users WHERE verified = 1) AS verified, (SELECT COUNT(*) FROM users WHERE created_at >= ?) AS new7d, (SELECT COUNT(*) FROM users WHERE last_login_at >= ?) AS active7d, (SELECT COUNT(*) FROM trees) AS trees, (SELECT COUNT(*) FROM people WHERE deleted = 0) AS people, (SELECT COUNT(*) FROM activity WHERE at >= ?) AS edits7d", Date.now() - 7 * dayMs, Date.now() - 7 * dayMs, Date.now() - 7 * dayMs).first(),
+        q("SELECT strftime('%Y-%m-%d', created_at / 1000, 'unixepoch') AS d, COUNT(*) AS n FROM users WHERE created_at >= ? GROUP BY d ORDER BY d", Date.now() - 30 * dayMs).all(),
+        q("SELECT u.email, u.name, u.role, u.verified, u.country, u.created_at, u.last_login_at, u.logins, (SELECT COUNT(*) FROM tree_members WHERE user_id = u.id) AS trees FROM users u ORDER BY u.created_at DESC LIMIT 100").all(),
+        q("SELECT t.title, t.created_at, (SELECT COUNT(*) FROM tree_members WHERE tree_id = t.id) AS members, (SELECT COUNT(*) FROM people WHERE tree_id = t.id AND deleted = 0) AS people, (SELECT MAX(at) FROM activity WHERE tree_id = t.id) AS last_edit FROM trees t ORDER BY t.created_at DESC LIMIT 50").all(),
+        q("SELECT at, kind, to_email, ok, via, error FROM mail_log ORDER BY id DESC LIMIT 30").all(),
+        q("SELECT COALESCE(country, '?') AS country, COUNT(*) AS n FROM users GROUP BY country ORDER BY n DESC LIMIT 12").all(),
+        q("SELECT value FROM settings WHERE key = 'signup_open'").first(),
+      ]);
+      return json({ who, totals: tot, perDay: perDay.results, users: users.results, trees: trees.results, mails: mails.results, countries: countries.results, signupOpen: setting ? setting.value !== '0' : null });
+    }
+    if (m === 'POST' && path === 'family/signup') {
+      const { open } = await request.json().catch(() => ({}));
+      await F.prepare("INSERT INTO settings (key, value) VALUES ('signup_open', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(open ? '1' : '0').run();
+      return json({ ok: true, open: !!open });
+    }
+    if (m === 'POST' && path === 'family/verify') {
+      const { email } = await request.json().catch(() => ({}));
+      await F.prepare('UPDATE users SET verified = 1 WHERE email = ?').bind(String(email || '').toLowerCase()).run();
+      return json({ ok: true });
+    }
+    return json({ message: 'Not found.' }, 404);
   }
   if (m === 'GET' && path === 'stats') {
     const by = (await D.prepare('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status').all()).results;
