@@ -22,7 +22,7 @@ const DOTS='<i style="background:#e0605a"></i><i style="background:#e4b84d"></i>
 // One entry per app. kpis(summary) returns [[value,label],...]; summary comes from /api/admin/summary.
 const APPS=[
   {name:'Prayer reminders',path:'/apps/prayer/admin/',desc:'Subscribers, visitors, email delivery, broadcasts.',kpis:s=>s.prayer&&!s.prayer.error?[[s.prayer.active,'active'],[s.prayer.pending,'pending'],[s.prayer.visitors7d,'visitors, 7 days'],[s.prayer.sent24h,'sent, 24 h'],[s.prayer.failed24h,'failed, 24 h']]:null},
-  {name:'Letters',path:'/admin/letters/',desc:'Newsletter subscribers, issues and contact messages.',kpis:s=>s.letters?[[s.letters.active,'subscribed'],[s.letters.pending,'pending'],[s.letters.messages,'messages']]:null},
+  {name:'Broadcast',path:'/admin/broadcast/',desc:'Email everyone across all apps, with sender fallbacks. Also Letters subscribers and contact messages.',kpis:s=>s.letters?[[s.letters.active,'letters subscribed'],[s.prayer&&!s.prayer.error?s.prayer.active:'-','prayer subscribed'],[s.broadcast?s.broadcast.active:0,'sending now'],[s.broadcast&&s.broadcast.last_status?s.broadcast.last_status:'-','last broadcast']]:null},
   {name:'Chalan invoices',path:'https://invoice.amerhabib.com/admin',desc:'Invoice generator usage. Separate site and database, so it opens its own admin.',kpis:()=>null}
 ];
 function draw(s){

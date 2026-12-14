@@ -40,3 +40,5 @@
 # Apps on their own subdomain
 /apps/chalan https://invoice.amerhabib.com/ 301
 /apps/chalan/* https://invoice.amerhabib.com/ 301
+/admin/letters /admin/broadcast/ 302
+/admin/letters/ /admin/broadcast/ 302
