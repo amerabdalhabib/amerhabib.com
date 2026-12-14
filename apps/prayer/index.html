@@ -157,7 +157,6 @@ legend{padding:0;margin-bottom:8px}
 .qb-deg b{font-weight:200}
 .qb .btn-o,.qb .btn{display:inline-flex;align-items:center;justify-content:center;margin:6px 4px}
 .dial{width:min(78vw,320px);margin:6px auto 0}
-#ring{transform-origin:150px 150px;transition:transform .12s linear}
 .dial.ok #kaaba circle{fill:var(--acc)}.dial.ok #kaaba path:last-child{fill:var(--bg)}
 .dial.ok+.qb-deg{color:var(--acc)}
 </style>
@@ -460,7 +459,7 @@ function qHeading(e) {
 }
 function qDraw() {
   const h = qb.heading; if (h == null) return;
-  $('ring').style.transform = `rotate(${-h}deg)`;
+  $('ring').setAttribute('transform', `rotate(${-h} 150 150)`);
   const diff = ((qb.bearing - h + 540) % 360) - 180, a = Math.abs(Math.round(diff));
   const ok = a <= 3;
   $('dial').classList.toggle('ok', ok);

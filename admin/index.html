@@ -23,7 +23,7 @@ const DOTS='<i style="background:#e0605a"></i><i style="background:#e4b84d"></i>
 const APPS=[
   {name:'Prayer reminders',path:'/apps/prayer/admin/',desc:'Subscribers, visitors, email delivery, broadcasts.',kpis:s=>s.prayer&&!s.prayer.error?[[s.prayer.active,'active'],[s.prayer.pending,'pending'],[s.prayer.visitors7d,'visitors, 7 days'],[s.prayer.sent24h,'sent, 24 h'],[s.prayer.failed24h,'failed, 24 h']]:null},
   {name:'Letters',path:'/admin/letters/',desc:'Newsletter subscribers, issues and contact messages.',kpis:s=>s.letters?[[s.letters.active,'subscribed'],[s.letters.pending,'pending'],[s.letters.messages,'messages']]:null},
-  {name:'Chalan invoices',path:'https://invoice.amerhabib.com/stats',desc:'Invoice generator usage. Opens its own admin.',kpis:()=>null}
+  {name:'Chalan invoices',path:'https://invoice.amerhabib.com/admin',desc:'Invoice generator usage. Separate site and database, so it opens its own admin.',kpis:()=>null}
 ];
 function draw(s){
   $('#cards').innerHTML=APPS.map(a=>{
