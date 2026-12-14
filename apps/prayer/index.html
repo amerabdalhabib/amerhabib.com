@@ -235,6 +235,7 @@ legend{padding:0;margin-bottom:8px}
       </fieldset>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="err-t" id="err" role="alert"></p>
+      <div id="tsBox" style="display:flex;justify-content:center;margin:0 0 8px"></div>
       <button type="submit" class="btn" id="submit"></button>
       <p class="fine" id="fine"></p>
       <a class="unsub" id="unsub" hidden data-t="unsubscribe"></a>
@@ -639,6 +640,26 @@ $('changeLoc').addEventListener('click', () => { closeDlg(); $('q').focus(); });
 $('ov').addEventListener('click', (e) => { if (e.target === $('ov')) closeDlg(); });
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('sp').classList.contains('show')) closeStyles(); else if ($('ov').classList.contains('show')) closeDlg(); });
 
+// ---------- Turnstile (invisible; shows a check only if Cloudflare is unsure) ----------
+const TS_KEY = '0x4AAAAAAA_QnRd7c0Gk7B0g';
+let tsId = null, tsDone = null;
+(function () { const j = document.createElement('script'); j.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; j.async = true; j.defer = true; document.head.appendChild(j); })();
+function tsToken() {
+  return new Promise((res) => {
+    let n = 0;
+    const go = () => {
+      if (!window.turnstile) { if (++n > 50) return res(''); return setTimeout(go, 100); }
+      const fin = (v) => { clearTimeout(to); tsDone = null; res(v); };
+      const to = setTimeout(() => fin(''), 20000);
+      tsDone = fin;
+      if (tsId === null) tsId = turnstile.render('#tsBox', { sitekey: TS_KEY, execution: 'execute', appearance: 'interaction-only', callback: (v) => tsDone && tsDone(v), 'error-callback': () => tsDone && tsDone(''), 'timeout-callback': () => tsDone && tsDone('') });
+      else turnstile.reset(tsId);
+      turnstile.execute(tsId);
+    };
+    go();
+  });
+}
+
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('err'); err.style.display = 'none';
@@ -648,7 +669,7 @@ $('form').addEventListener('submit', async (e) => {
   const btn = $('submit'); btn.disabled = true;
   const body = { name: $('fName').value.trim(), lat: loc.lat, lng: loc.lng, tz: loc.tz, label: loc.label, theme, lang, website: $('form').querySelector('[name=website]').value };
   if (mode !== 'manage') {
-    lastBody = { ...body, email };
+    lastBody = { ...body, email, cf: await tsToken() };
     const r = await post('/subscribe', lastBody).catch(() => ({}));
     btn.disabled = false;
     if (!r.ok) { err.textContent = errText(r.error); err.style.display = 'block'; return; }
@@ -701,6 +722,7 @@ $('codeForm').addEventListener('submit', async (e) => {
 $('resend').addEventListener('click', async () => {
   if (!lastBody) return;
   $('resend').disabled = true;
+  lastBody.cf = await tsToken();
   const r = await post('/subscribe', lastBody).catch(() => ({}));
   if (!r.ok) { $('codeErr').textContent = errText(r.error); $('codeErr').style.display = 'block'; tickResend(r.error === 'wait' ? 30 : 0); return; }
   tickResend(60); $('fCode').focus();
