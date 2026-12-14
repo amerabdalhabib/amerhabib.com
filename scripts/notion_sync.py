@@ -413,7 +413,10 @@ def build(dump):
             if key in old_site:
                 site[key] = old_site[key]
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
-    old_blog['posts'] = posts
+    if 'posts' in dump:  # partial sync without posts keeps the blog as it is
+        old_blog['posts'] = posts
+    else:
+        posts = old_blog.get('posts', [])
     old_blog['about'] = {'title': 'About', 'html': about or (old_blog.get('about') or {}).get('html', ''), 'images': [], 'link': ''}
     write_js(os.path.join(ROOT, 'content', 'blog.js'), 'IMPORTED', old_blog)
     state['synced'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
