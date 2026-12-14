@@ -46,6 +46,15 @@ def esc(s):
     return html.escape(s or '', quote=True)
 
 
+WP_LINK = re.compile(r'''<a\b[^>]*href=["']https?://(?:[a-z0-9-]+\.wordpress\.com|(?:www\.)?amerhabib\.com/(?:20\d\d|wp-content|\?p=|page/))[^"']*["'][^>]*>(.*?)</a>''', re.S | re.I)
+
+
+def strip_wp(h):
+    'Old WordPress links are dead: keep the words, drop the link.'
+    h = re.sub(r'https?://oldbangalisoul\.wordpress\.com/page/5/studiomumbai\.com', 'https://studiomumbai.com', h or '')
+    return WP_LINK.sub(r'\1', h)
+
+
 def clean_body(h, slugs):
     'Post HTML for a page under /blog/<slug>/: absolute media paths, old links to local pages.'
     h = re.sub(r'''(src|href)=(["'])(media/)''', r'\1=\2/\3', h or '')
@@ -58,6 +67,7 @@ def clean_body(h, slugs):
         return m.group(0)
     h = re.sub(r'''(href=["'])https?://(?:www\.)?amerhabib\.com(/[^"']*)(["'])''', link, h)
     h = re.sub(r'''https?://(?:www\.)?amerhabib\.com/wp-content/[^"' )]+''', '', h)
+    h = strip_wp(h)
     h = re.sub(r'<img\b(?![^>]*\balt=)', '<img alt=""', h)
     h = re.sub(r'<img\b', '<img loading="lazy"', h)
     return h
@@ -289,6 +299,8 @@ def main():
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'][:10]) for p, *_ in items]
     if cv:
         urls.append((SITE + '/cv/', today))
+    if os.path.exists(os.path.join(ROOT, 'apps', 'prayer', 'index.html')):
+        urls.append((SITE + '/apps/prayer/', today))
     if works:
         urls += [(SITE + '/work/', today)] + [(f'{SITE}/work/{w["slug"]}/', today) for w in works]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:

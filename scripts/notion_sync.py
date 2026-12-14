@@ -117,7 +117,20 @@ def embed_html(src, cap=''):
     return '<p><a href="%s">%s</a></p>' % (html.escape(src), html.escape(cap or src))
 
 
+WP_LINK = re.compile(r'''<a\b[^>]*href=["']https?://[a-z0-9-]+\.wordpress\.com[^"']*["'][^>]*>(.*?)</a>''', re.S | re.I)
+
+
+def strip_wp(h):
+    'Old WordPress links are dead: keep the words, drop the link.'
+    h = re.sub(r'https?://oldbangalisoul\.wordpress\.com/page/5/studiomumbai\.com', 'https://studiomumbai.com', h or '')
+    return WP_LINK.sub(r'\1', h)
+
+
 def notion_md_to_html(text, media_dir, files, images):
+    return strip_wp(_md_to_html(text, media_dir, files, images))
+
+
+def _md_to_html(text, media_dir, files, images):
     """Convert Notion-flavoured markdown (as returned by the connector) to clean HTML."""
     t = text or ''
     t = re.sub(r'<empty-block\s*/>|<p\s*/>', '', t)
