@@ -1,8 +1,8 @@
-/* Light/dark toggle shared by every admin page. Load in <head> (no defer) so there is no flash. */
+/* Light/dark toggle shared by every admin page. First visit follows the device setting; the choice is then saved. Load in <head> (no defer) so there is no flash. */
 (function () {
   var K = 'admin-theme', root = document.documentElement, saved = null;
   try { saved = localStorage.getItem(K); } catch (e) {}
-  var cur = saved === 'light' ? 'light' : 'dark';
+  var cur = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   root.setAttribute('data-theme', cur);
   function label() { return cur === 'light' ? '\u263E dark mode' : '\u2600 light mode'; }
   function set(t) {
