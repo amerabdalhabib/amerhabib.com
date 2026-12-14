@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Letters — admin</title>
+<link rel="icon" href="/assets/icons/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/admin/letters</span><span id="who" class="mute"></span><a href="/admin/">← all admin</a></header>
+<main>
+ <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>subscribers</span></div><div class="stats" id="stats"><span class="m pad">Loading…</span></div></section>
+ <div class="grid">
+  <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>issues</span></div><div class="pad"><p class="m" style="margin-top:0">Writing rows with <b>Newsletter</b> ticked become issues on the next sync. Send a test first, then send to everyone.</p><div id="issues"></div></div></section>
+  <div>
+   <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>recent sign-ups</span><a class="btn" href="/api/admin/subscribers.csv">Export CSV</a></div><div class="scroll" style="max-height:440px;overflow:auto"><table id="subs"></table></div></section>
+   <section class="win"><div class="tb"><i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i><span>contact messages</span></div><div class="pad" id="msgs"><span class="m">None yet.</span></div></section>
+  </div>
+ </div>
+</main>
+<div id="status" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=t=>{const s=$('#status');s.textContent=t;s.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>s.style.display='none',4000)};
+const api=async(p,o)=>{const r=await fetch('/api/admin/'+p,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.message||('Error '+r.status)),{status:r.status,data:j});return j};
+let ACTIVE=0;
+async function load(){
+ try{
+  const s=await api('stats');$('#who').textContent=s.who;
+  const n=k=>(s.by.find(x=>x.status===k)||{}).n||0;ACTIVE=n('active');
+  $('#stats').innerHTML=[['active','subscribed'],['pending','waiting to confirm'],['unsubscribed','unsubscribed']].map(([k,l])=>'<div class="stat"><b>'+n(k)+'</b><span>'+l+'</span></div>').join('');
+  $('#subs').innerHTML='<tr><th>Email</th><th>Status</th><th>Joined</th><th></th></tr>'+s.recent.map(r=>'<tr><td>'+esc(r.email)+'<br><span class="m">'+esc(r.source||'')+'</span></td><td><span class="pill '+r.status+'">'+r.status+'</span></td><td>'+esc((r.confirmed_at||r.created_at||'').slice(0,10))+'</td><td>'+(r.status!=='unsubscribed'?'<button data-rm="'+esc(r.email)+'">remove</button>':'')+'</td></tr>').join('');
+  $('#msgs').innerHTML=s.messages.length?s.messages.map(m=>'<div class="msgi"><b>'+esc(m.name)+'</b> <a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a> <span class="m">'+esc(m.at.slice(0,16).replace('T',' '))+'</span><br>'+(m.subject?'<i>'+esc(m.subject)+'</i>':'')+'<p>'+esc(m.body)+'</p></div>').join(''):'None yet.';
+  const I=await api('issues');
+  $('#issues').innerHTML=I.issues.length?I.issues.map(i=>'<div class="iss" data-slug="'+esc(i.slug)+'"><h3>'+esc(i.subject)+'</h3><span class="m">'+esc(i.date)+' · sent to '+i.sent+' of '+I.active+'</span><div class="row"><button data-prev>preview</button><button data-test>send test to me</button><button class="pri" data-send '+(i.sent>=I.active&&I.active?'disabled':'')+'>'+(i.sent?'send to the rest':'send to '+I.active)+'</button></div></div>').join(''):'<p class="m">No issues yet.</p>';
+ }catch(e){$('#stats').innerHTML='<span class="m">'+esc(e.status===403?'Not signed in as the site owner.':e.message)+'</span>'}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='sure?';b.classList.add('warn');return}await api('remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:b.dataset.rm})});say('Removed');load();return}
+ const box=b.closest('.iss');if(!box)return;const slug=box.dataset.slug;
+ if(b.hasAttribute('data-prev')){let f=box.querySelector('iframe');if(f){f.remove();return}const r=await fetch('/newsletter/'+slug+'.json');const j=await r.json();f=document.createElement('iframe');f.title='Preview';f.srcdoc=j.html.replaceAll('{{UNSUBSCRIBE}}','#');box.appendChild(f);return}
+ if(b.hasAttribute('data-test')){b.disabled=true;try{say((await api('send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug,test:true})})).message)}catch(err){say(err.message)}b.disabled=false;return}
+ if(b.hasAttribute('data-send')){
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='click again to send to '+ACTIVE+' people';b.classList.add('warn');return}
+  b.disabled=true;let total=0;
+  try{for(;;){const r=await api('send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug})});total+=r.sent||0;say('Sent '+total+'…');if(r.done||!r.sent)break}say('Done: sent to '+total)}
+  catch(err){say(err.message+(total?' ('+total+' sent)':''))}
+  load()}
+});
+load();
+</script>
+</body>
+</html>

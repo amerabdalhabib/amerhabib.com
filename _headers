@@ -22,9 +22,5 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
 
-/apps/prayer/admin-legacy/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
-
 /api/prayer-admin/*
   Cache-Control: no-store

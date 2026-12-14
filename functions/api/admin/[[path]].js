@@ -27,6 +27,24 @@ export async function onRequest({ request, env, params }) {
   const path = [].concat(params.path || []).join('/');
   const m = request.method;
 
+  if (m === 'GET' && path === 'summary') {
+    // One small object per app for the /admin hub. To add an app: add its numbers here and a card in /admin/index.html.
+    const by = (await D.prepare('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status').all()).results;
+    const n = k => (by.find(x => x.status === k) || {}).n || 0;
+    const { n: msgs } = await D.prepare('SELECT COUNT(*) AS n FROM messages').first();
+    const out = { who, letters: { active: n('active'), pending: n('pending'), unsubscribed: n('unsubscribed'), messages: msgs } };
+    if (env.PRAYER_DB) {
+      try {
+        const P = env.PRAYER_DB;
+        const ps = (await P.prepare('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status').all()).results;
+        const pn = k => (ps.find(x => x.status === k) || {}).n || 0;
+        const v = await P.prepare("SELECT COUNT(DISTINCT vid) AS u FROM visits WHERE event = 'view' AND ts >= datetime('now', '-7 days')").first();
+        const sd = await P.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(1 - ok), 0) AS failed FROM sends WHERE ts >= datetime('now', '-1 day')").first();
+        out.prayer = { active: pn('active'), pending: pn('pending'), visitors7d: v.u || 0, sent24h: sd.n || 0, failed24h: sd.failed || 0 };
+      } catch (e) { out.prayer = { error: true }; }
+    }
+    return json(out);
+  }
   if (m === 'GET' && path === 'stats') {
     const by = (await D.prepare('SELECT status, COUNT(*) AS n FROM subscribers GROUP BY status').all()).results;
     const recent = (await D.prepare('SELECT email, status, source, created_at, confirmed_at FROM subscribers ORDER BY id DESC LIMIT 100').all()).results;
