@@ -147,6 +147,19 @@ legend{padding:0;margin-bottom:8px}
 .links button{background:none;border:0;padding:0;color:var(--acc);font-size:13px;font-weight:500}
 .links button[disabled]{color:var(--mute);cursor:default}
 @media (max-width:640px){.bar,main{padding-left:16px;padding-right:16px}.grid{gap:36px}.locbar{padding-bottom:28px}.styles{grid-template-columns:repeat(2,minmax(0,1fr))}.cta b{font-size:22px}.verse{margin-left:12px;margin-right:12px}}
+.qb{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.qb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--dim)}
+.qb-in{width:100%;max-width:380px;text-align:center}
+.qb h2{margin:6px 0 18px;font-size:28px;font-weight:300;letter-spacing:-.02em}
+.qb-p{margin:0 0 16px;color:var(--dim);font-size:15px}
+.qb-p.err{color:var(--err)}
+.qb-deg{margin:10px 0 12px;font-size:44px;font-weight:200;letter-spacing:-.03em}
+.qb-deg b{font-weight:200}
+.qb .btn-o,.qb .btn{display:inline-flex;align-items:center;justify-content:center;margin:6px 4px}
+.dial{width:min(78vw,320px);margin:6px auto 0}
+#ring{transform-origin:150px 150px;transition:transform .12s linear}
+.dial.ok #kaaba circle{fill:var(--acc)}.dial.ok #kaaba path:last-child{fill:var(--bg)}
+.dial.ok+.qb-deg{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -163,6 +176,10 @@ legend{padding:0;margin-bottom:8px}
       <button type="button" class="btn-o" id="locate">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
         <span data-t="nearYou"></span>
+      </button>
+      <button type="button" class="btn-o" id="qiblaBtn">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 5l3 7-3 7-3-7z" fill="currentColor" stroke="none"/></svg>
+        <span data-t="qibla"></span>
       </button>
       <div class="search">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8f8c83" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -250,12 +267,49 @@ legend{padding:0;margin-bottom:8px}
     </div>
   </div>
 </div>
+<div class="qb" id="qb" role="dialog" aria-modal="true" aria-labelledby="qbT" hidden>
+  <button type="button" class="qb-x" id="qbX" aria-label="Close">×</button>
+  <div class="qb-in">
+    <p class="k" style="margin:0;color:var(--acc)" data-t="qibla"></p>
+    <h2 id="qbT" data-t="qTitle"></h2>
+    <div id="qbDesk" hidden>
+      <p class="qb-p" data-t="qDesk"></p>
+      <p class="qb-deg"><b id="qbDegD">—</b></p>
+      <p class="qb-p" id="qbFrom"></p>
+      <button type="button" class="btn-o" id="qbCopy"><span data-t="qCopy"></span></button>
+      <button type="button" class="btn" id="qbOk"><span data-t="qOk"></span></button>
+    </div>
+    <div id="qbAsk" hidden>
+      <p class="qb-p" data-t="qAsk"></p>
+      <button type="button" class="btn" id="qbAllow"><span data-t="qAllow"></span></button>
+    </div>
+    <div id="qbLive" hidden>
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 300 300" width="100%" aria-hidden="true" style="overflow:visible">
+          <g id="ring">
+            <circle cx="150" cy="150" r="128" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+            <g id="ticks"></g>
+            <text x="150" y="40" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="500">N</text>
+            <text x="262" y="155" text-anchor="middle" font-size="12" fill="var(--dim)">E</text>
+            <text x="150" y="270" text-anchor="middle" font-size="12" fill="var(--dim)">S</text>
+            <text x="38" y="155" text-anchor="middle" font-size="12" fill="var(--dim)">W</text>
+            <g id="kaaba"><path d="M150 8 l8 14 l-8 -4 l-8 4z" fill="var(--acc)"/><circle cx="150" cy="38" r="9" fill="var(--hi)" stroke="var(--acc)" stroke-width="1.5"/><path d="M150 32l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="var(--acc)"/></g>
+          </g>
+          <path d="M150 12 l-9 -18 h18z" fill="var(--ink)" transform="translate(0,2)"/>
+        </svg>
+      </div>
+      <p class="qb-deg"><b id="qbOff">—</b></p>
+      <p class="qb-p" id="qbHint" data-t="qHint"></p>
+    </div>
+    <p class="qb-p err" id="qbErr" hidden></p>
+  </div>
+</div>
 <script>
 (() => {
 const API = 'https://n8n.creo.com.bd/webhook/prayer';
 const $ = (id) => document.getElementById(id);
 const T = {
-  en: { nearYou: 'Use my location', locating: 'Finding you…', search: 'Search any city in the world…', next: 'next prayer', today: "Today's times", verse: 'verse of the day',
+  en: { qibla:'Qibla', qTitle:'Find the Qibla', qAsk:'Hold your phone flat. We use the compass to point toward the Kaaba.', qAllow:'Allow compass', qHint:'Move your phone in a figure 8 if the needle jumps.', qDesk:'Qibla works on phones. Computers don’t have a compass, so open this page on your phone.', qCopy:'Copy link', qCopied:'Copied', qOk:'Got it', qFrom:(l)=>`Direction from ${l}`, qLeft:'left', qRight:'right', qAligned:'Facing the Qibla', qNoSensor:'This device has no compass sensor.', qDenied:'Compass access was declined. Allow it in your browser settings and try again.', qNeedLoc:'Pick a location first.', nearYou: 'Use my location', locating: 'Finding you…', search: 'Search any city in the world…', next: 'next prayer', today: "Today's times", verse: 'verse of the day',
     ctaTitle: 'Get an email before each prayer', ctaBody: '15 minutes before every prayer, plus the day’s schedule just after midnight. Free.', ctaBtn: 'Email me reminders →',
     foot: 'Times follow the location you pick.', credit: 'Created by Amer Habib', styleChange: 'Preview styles ›', spTitle: 'Choose how your emails look', spLead: 'Same content and layout in every style. Only the colours change. Tap one, then use it.', spUse: 'Use this style',
     styleDesc: ['Clean white with a soft green accent. Minimal and easy to read.', 'Near-black with soft green. Easy on the eyes at night.', 'Follows your phone: white by day, dark when your phone is in dark mode.'], styleTag: ['Always light', 'Always dark', 'Light + dark'], name: 'Name', email: 'Email', location: 'Location ·', change: 'change', style: 'Email style',
@@ -271,7 +325,7 @@ const T = {
     unsubscribed: 'You’ve been unsubscribed. No more reminder emails.', emailBad: 'Please enter a valid email.', fail: 'Something went wrong. Please try again.',
     yourLoc: 'Your location', noLoc: 'Location is off for this site. Search for your city instead.', loadFail: 'Couldn’t load prayer times. Try again in a moment.',
     names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], styles: ['Light', 'Dark', 'Auto'] },
-  bn: { nearYou: 'আমার অবস্থান', locating: 'খোঁজা হচ্ছে…', search: 'বিশ্বের যেকোনো শহর খুঁজুন…', next: 'পরবর্তী নামাজ', today: 'আজকের সময়সূচি', verse: 'আজকের আয়াত',
+  bn: { qibla:'কিবলা', qTitle:'কিবলা খুঁজুন', qAsk:'ফোনটি সমতলে ধরুন। কাবার দিক দেখাতে আমরা কম্পাস ব্যবহার করি।', qAllow:'কম্পাস চালু করুন', qHint:'কাঁটা লাফালে ফোনটি ৮ আকারে ঘোরান।', qDesk:'কিবলা শুধু ফোনে কাজ করে। কম্পিউটারে কম্পাস নেই, তাই পেজটি ফোনে খুলুন।', qCopy:'লিংক কপি', qCopied:'কপি হয়েছে', qOk:'বুঝেছি', qFrom:(l)=>`${l} থেকে দিক`, qLeft:'বামে', qRight:'ডানে', qAligned:'কিবলার দিকে', qNoSensor:'এই ডিভাইসে কম্পাস সেন্সর নেই।', qDenied:'কম্পাসের অনুমতি দেওয়া হয়নি। ব্রাউজার সেটিংসে অনুমতি দিয়ে আবার চেষ্টা করুন।', qNeedLoc:'আগে একটি অবস্থান বাছুন।', nearYou: 'আমার অবস্থান', locating: 'খোঁজা হচ্ছে…', search: 'বিশ্বের যেকোনো শহর খুঁজুন…', next: 'পরবর্তী নামাজ', today: 'আজকের সময়সূচি', verse: 'আজকের আয়াত',
     ctaTitle: 'প্রতি নামাজের আগে ইমেইল পান', ctaBody: 'প্রতিটি নামাজের ১৫ মিনিট আগে, আর মধ্যরাতের পর দিনের সময়সূচি। বিনামূল্যে।', ctaBtn: 'ইমেইল রিমাইন্ডার চালু করুন →',
     foot: 'আপনার বাছাই করা অবস্থান অনুযায়ী সময়।', credit: 'তৈরি করেছেন আমের হাবিব', styleChange: 'স্টাইল দেখুন ›', spTitle: 'ইমেইল কেমন দেখাবে বেছে নিন', spLead: 'সব স্টাইলে বিষয়বস্তু ও সাজানো একই। শুধু রং আলাদা। একটিতে ট্যাপ করে বেছে নিন।', spUse: 'এই স্টাইল নিন',
     styleDesc: ['পরিচ্ছন্ন সাদা, হালকা সবুজ আভা। ন্যূনতম ও পড়তে সহজ।', 'প্রায় কালো, হালকা সবুজ আভা। রাতে চোখের জন্য আরামদায়ক।', 'ফোন অনুসরণ করে: দিনে সাদা, ডার্ক মোডে গাঢ়।'], styleTag: ['সবসময় হালকা', 'সবসময় গাঢ়', 'হালকা + গাঢ়'], name: 'নাম', email: 'ইমেইল', location: 'অবস্থান ·', change: 'বদলান', style: 'ইমেইলের ধরন',
@@ -381,6 +435,78 @@ function locate(silent) {
   }, () => { lbl.textContent = t().nearYou; if (!silent) note(t().noLoc, true); }, { timeout: 12000, maximumAge: 600000 });
 }
 $('locate').addEventListener('click', () => locate(false));
+
+/* Qibla */
+const KAABA = { lat: 21.4225, lng: 39.8262 };
+function qiblaBearing(lat, lng) {
+  const r = Math.PI / 180, f1 = lat * r, f2 = KAABA.lat * r, dl = (KAABA.lng - lng) * r;
+  const y = Math.sin(dl) * Math.cos(f2), x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+const compassOK = () => window.matchMedia('(pointer:coarse)').matches && 'DeviceOrientationEvent' in window;
+let qb = { bearing: 0, heading: null, on: false, ok: false };
+function qShow(id) { ['qbDesk', 'qbAsk', 'qbLive'].forEach((x) => { $(x).hidden = x !== id; }); }
+function qErr(m) { $('qbErr').textContent = m || ''; $('qbErr').hidden = !m; }
+function qHeading(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+  else if (e.absolute && typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
+  else if (e.type === 'deviceorientationabsolute' && typeof e.alpha === 'number') h = (360 - e.alpha) % 360;
+  if (h == null || isNaN(h)) return;
+  if (qb.heading == null) qb.heading = h;
+  else { let d = ((h - qb.heading + 540) % 360) - 180; qb.heading = (qb.heading + d * 0.25 + 360) % 360; }
+  qDraw();
+}
+function qDraw() {
+  const h = qb.heading; if (h == null) return;
+  $('ring').style.transform = `rotate(${-h}deg)`;
+  const diff = ((qb.bearing - h + 540) % 360) - 180, a = Math.abs(Math.round(diff));
+  const ok = a <= 3;
+  $('dial').classList.toggle('ok', ok);
+  $('qbOff').textContent = ok ? t().qAligned : `${a}° ${diff > 0 ? t().qRight : t().qLeft}`;
+  if (ok && !qb.ok && navigator.vibrate) navigator.vibrate(30);
+  qb.ok = ok;
+}
+function qStart() {
+  qErr(''); qShow('qbLive');
+  if (!qb.on) {
+    window.addEventListener('deviceorientationabsolute', qHeading, true);
+    window.addEventListener('deviceorientation', qHeading, true);
+    qb.on = true;
+  }
+  setTimeout(() => { if (qb.heading == null) qErr(t().qNoSensor); }, 2500);
+}
+function qStop() {
+  window.removeEventListener('deviceorientationabsolute', qHeading, true);
+  window.removeEventListener('deviceorientation', qHeading, true);
+  qb.on = false; qb.heading = null;
+}
+function qOpen() {
+  if (!loc) { note(t().qNeedLoc, true); return; }
+  qb.bearing = qiblaBearing(loc.lat, loc.lng);
+  const deg = Math.round(qb.bearing), dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  $('qb').hidden = false; document.body.style.overflow = 'hidden'; qErr('');
+  $('kaaba').setAttribute('transform', `rotate(${qb.bearing} 150 150)`);
+  if (!compassOK()) {
+    $('qbDegD').textContent = `${deg}° ${dirs[Math.round(qb.bearing / 22.5) % 16]}`;
+    $('qbFrom').textContent = t().qFrom(loc.label);
+    qShow('qbDesk'); return;
+  }
+  const D = window.DeviceOrientationEvent;
+  if (typeof D.requestPermission === 'function') qShow('qbAsk'); else qStart();
+}
+function qClose() { qStop(); $('qb').hidden = true; document.body.style.overflow = ''; }
+$('qiblaBtn').addEventListener('click', qOpen);
+$('qbX').addEventListener('click', qClose); $('qbOk').addEventListener('click', qClose);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('qb').hidden) qClose(); });
+$('qbAllow').addEventListener('click', async () => {
+  try { const r = await window.DeviceOrientationEvent.requestPermission(); if (r === 'granted') qStart(); else { qShow('qbAsk'); qErr(t().qDenied); } }
+  catch (e) { qShow('qbAsk'); qErr(t().qDenied); }
+});
+$('qbCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('https://amerhabib.com/apps/prayer'); $('qbCopy').firstElementChild.textContent = t().qCopied; setTimeout(applyLang, 1500); } catch (e) {} });
+(() => { let g = ''; for (let i = 0; i < 72; i++) { const a = i * 5, long = a % 90 === 0 ? 14 : a % 30 === 0 ? 9 : 5; g += `<line x1="150" y1="${22 + 0}" x2="150" y2="${22 + long}" stroke="var(--dim)" stroke-width="1" transform="rotate(${a} 150 150)" opacity="${long > 5 ? 1 : .5}"/>`; } $('ticks').innerHTML = g; })();
+
+
 
 let qTimer, qSeq = 0;
 $('q').addEventListener('input', () => {
