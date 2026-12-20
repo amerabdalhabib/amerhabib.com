@@ -41,7 +41,7 @@ Notion's plan allows SQL on one data source per query, so query each source sepa
    `about_md` / `creo_md` (leave the keys out to keep the current text).
 4. **Build**: `python3 scripts/notion_sync.py build /tmp/sync/dump.json`.
    It writes `content/site.js`, `content/blog.js`, `content/sync-state.json`, copies Notion-hosted
-   images into `media/` (their Notion links expire after an hour, so this runs right after the fetch), and runs `scripts/build_pages.py` (per-post pages under `blog/`, preview
+   images into `media/` (their Notion links expire after an hour, so this runs right after the fetch), and runs `scripts/build_pages.py` (the whole public site: home, `writing/`, `work/`, `podcast/`, `about/`, `cv/`, preview
    images in `assets/og/`, `sitemap.xml`, `feed.xml`, `robots.txt`).
 5. **Check** the report: every `WARN` line is either fixed or told to Amer. Spot-check the site
    (headless browser) for script errors; confirm post count matches Notion.
