@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){var d=document.documentElement,s,l;try{s=localStorage.getItem('ah-theme2');l=localStorage.getItem('ah-lang')}catch(e){}d.setAttribute('data-theme',s==='light'||s==='dark'?s:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(l==='bn')d.lang='bn'})()</script>
+<script>(function(){var m;try{m=localStorage.getItem('ah-theme2')}catch(e){}document.documentElement.dataset.theme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
 <title>Work | Amer Habib</title>
 <meta name="description" content="Architecture, CREO and software by Amer Habib.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="canonical" href="https://amerhabib.com/work/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amer Habib">
@@ -18,58 +17,48 @@
 <meta property="og:image" content="https://amerhabib.com/assets/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@amer_habib">
-<link rel="alternate" type="application/rss+xml" title="Amer Habib: writing" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Amer Habib" href="/feed.xml">
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=20261214-63889">
-<script src="/assets/site/site.js?v=20261214-63889" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
-<a class="skip" href="#main" data-bn="মূল লেখায় যান">Skip to content</a>
-<header class="hdr"><div class="wrap">
-<a class="brand" href="/"><span class="mark" aria-hidden="true">AH</span><b>Amer Habib</b></a>
-<nav class="nav" aria-label="Main"><a href="/writing/" data-bn="লেখা">Writing</a><a href="/podcast/" data-bn="পডকাস্ট">Podcast</a><a href="/work/" data-bn="কাজ" aria-current=page>Work</a><a href="/about/" data-bn="পরিচিতি">About</a></nav>
-<div class="hbtns">
-<button class="lang" type="button">বাংলা</button>
-<button class="ibtn theme-btn" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<button class="ibtn search-btn" type="button" aria-label="Search" data-bn-label="খুঁজুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-<a class="sub-btn" href="/#subscribe" data-bn="সাবস্ক্রাইব">Subscribe</a>
-<button class="ibtn menu-btn" type="button" aria-label="Menu" data-bn-label="মেনু" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><i>AH</i>Amer Habib</a>
+<nav class="nav" aria-label="Main"><a href="/blog/">Writing</a><a href="/podcast/">Podcast</a><a href="/work/" aria-current=page>Work</a><a href="/about/">About</a></nav>
+<button class="icon-btn" id="theme" type="button" aria-label="Switch theme"><svg class="theme-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="icon-btn search" type="button" data-search aria-label="Search (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<a class="btn red sub" href="#subscribe">Subscribe</a>
+<button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
-</div></header>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
-<div class="top"><a class="brand" href="/" style="flex:1"><span class="mark" aria-hidden="true">AH</span><b>Amer Habib</b></a><button class="ibtn menu-close" type="button" aria-label="Close menu" data-bn-label="মেনু বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<nav aria-label="Menu"><a href="/" data-bn="হোম">Home</a><a href="/writing/" data-bn="লেখা">Writing</a><a href="/podcast/" data-bn="পডকাস্ট">Podcast</a><a href="/work/" data-bn="কাজ" aria-current=page>Work</a><a href="/about/" data-bn="পরিচিতি">About</a></nav>
-<div class="row"><button class="lang" type="button">বাংলা</button><button class="ibtn theme-btn" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ibtn search-btn" type="button" aria-label="Search" data-bn-label="খুঁজুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
-<div class="row"><a class="btn btn-outline" href="/desk/">~$ open the desk</a></div>
-</div>
+<nav class="drawer" id="drawer" aria-label="Menu"><a href="/blog/">Writing</a><a href="/podcast/">Podcast</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/desk/">The Desk</a><a href="#" data-search>Search</a></nav>
+</header>
 <main id="main">
-<section class="wrap phead">
-<span class="kicker" data-bn="স্থাপত্য · CREO · সফটওয়্যার">Architecture · CREO · Software</span>
-<h1 data-bn="কাজ">Work</h1>
-<p data-bn="স্থাপত্যের কেস স্টাডি, CREO, আর নিজের বানানো সফটওয়্যার।">Architecture case studies, CREO, and the software I build for myself and for Dhaka businesses.</p>
-</section>
-<section class="wrap stack g24" style="padding-top:24px;padding-bottom:56px"><h2 style="font:700 30px var(--display)" data-bn="স্থাপত্য">Architecture</h2><div class="grid-work"><a class="wcard" href="/work/vertical-village-habitat/"><div class="img"><img class="cover-img" src="/media/blog/vertical-village-habitat-pratt-institute/cover.webp" alt="Vertical Village Habitat" loading="lazy" decoding="async"></div><div class="bd"><b>Vertical Village Habitat</b><div class="s">MS.Arch thesis · 2017 · case study</div></div></a><a class="wcard" href="/work/copper-house-ii/"><div class="img"><img class="cover-img" src="/media/blog/copper-house-ii/cover.webp" alt="Copper House II" loading="lazy" decoding="async"></div><div class="bd"><b>Copper House II</b><div class="s">Maharashtra, India · 2013 (visited) · case study</div></div></a><a class="creo" href="https://creo.com.bd/" target="_blank" rel="noopener"><b>CREO</b><span data-bn="২০১৪ সালে ঢাকায় প্রতিষ্ঠিত: ডিজাইন, ফার্নিচার, প্রপার্টি, ডিজিটাল, সোর্সিং ও ক্যাপিটাল।">Founded in Dhaka in 2014: design, furniture, properties, digital, sourcing and capital.</span><i>creo.com.bd ↗</i></a></div></section>
-<section class="band" id="software"><div class="wrap sec stack g24"><h2 style="font:700 30px var(--display)" data-bn="সফটওয়্যার">Software</h2><div class="grid-sw"><a class="sw" href="https://amer.news"><b>AmerNews</b><span>A personal news desk: wires from many sources on one fast page, with a wire-desk look.</span><span class="status">● live · amer.news</span></a><a class="sw" href="https://invoice.amerhabib.com"><b>Chalan</b><span>Bilingual Bangla and English invoices for Dhaka businesses, free in the browser.</span><span class="status">● live · invoice.amerhabib.com</span></a><a class="sw" href="https://amerhabib.com/apps/prayer/"><b>Prayer times</b><span>Prayer times wherever you are, a verse of the day, and free email reminders before each prayer.</span><span class="status">● live</span></a><div class="sw"><b>Open Family Tree</b><span>A free, collaborative family tree for Bangladesh, India and Pakistan.</span><span class="status building">◐ building</span></div><div class="sw"><b>DSE Trading Terminal</b><span>A trading terminal for the Dhaka Stock Exchange.</span><span class="status building">◐ building</span></div></div></div></section>
-<section class="wrap" style="padding-top:56px;padding-bottom:72px"><div class="subbox"><div class="t"><b data-bn="একসাথে কাজ করতে চান?">Have a project in mind?</b><span data-bn="নতুন প্রজেক্ট, সহযোগিতা বা শুধু হ্যালো। কয়েক দিনের মধ্যে উত্তর দিই।">New projects, collaborations or just a hello. I reply within a few days.</span></div><div style="flex:1 1 260px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="/about/#contact" data-bn="যোগাযোগ করুন">Get in touch</a><a class="btn btn-outline" href="/cv/" data-bn="সিভি দেখুন">View CV</a></div></div></section>
-</main>
-<footer class="ftr"><div class="wrap">
-<div class="cols">
-<div><span class="name">Amer Habib</span><span class="blurb" data-bn="ঢাকার স্থপতি, ডিজাইনার ও উদ্যোক্তা। CREO-র প্রতিষ্ঠাতা।">Architect, designer and entrepreneur in Dhaka. Founder of CREO.</span><span class="st" data-bn="● নতুন প্রজেক্টের জন্য প্রস্তুত">● Available for new projects</span></div>
-<div><b data-bn="পড়ুন ও শুনুন">Read and listen</b><a href="/writing/" data-bn="লেখা">Writing</a><a href="/podcast/" data-bn="পডকাস্ট">Podcast</a><a href="/feed.xml" data-bn="RSS (লেখা)">RSS (writing)</a><a href="/#subscribe" data-bn="ইমেইলে পান">Get it by email</a></div>
-<div><b data-bn="পরিচিতি">About</b><a href="/about/" data-bn="পরিচিতি ও যোগাযোগ">About and contact</a><a href="/work/" data-bn="কাজ">Work</a><a href="/cv/">CV</a><a href="https://creo.com.bd/" target="_blank" rel="noopener">CREO ↗</a></div>
-<div><b data-bn="অন্যত্র">Elsewhere</b><a href="https://instagram.com/amer.habib" rel="me noopener" target="_blank">Instagram</a><a href="https://x.com/amer_habib" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/amerhabib/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://www.youtube.com/channel/UC1cABmCbtB_HzS_ki-nhvkg" rel="me noopener" target="_blank">YouTube</a><a href="https://open.spotify.com/user/22e5jzlpndixcwwk4edctsz2y" rel="me noopener" target="_blank">Spotify</a><a href="https://facebook.com/amerabdalhabib" rel="me noopener" target="_blank">Facebook</a><a href="mailto:hello@amerhabib.com">hello@amerhabib.com</a></div>
+<div class="wrap">
+<header class="pagehead"><span class="kicker">ARCHITECTURE · CREO · SOFTWARE</span><h1>Work</h1><p>Buildings and studies, the company I run, and the software I build on the side.</p></header>
+<section style="padding:24px 0 48px"><h2 style="font-size:26px;margin-bottom:16px">Architecture</h2><div class="grid"><a class="card" href="/work/vertical-village-habitat/"><img class="cv" loading="lazy" src="/media/blog/vertical-village-habitat-pratt-institute/cover.webp" alt=""><span class="in"><b>Vertical Village Habitat</b><span class="ex">A high-rise microcosm of the city that grows incrementally around a water tower in Korail, Dhaka&#x27;s largest informal settlement.</span><span class="meta">2017 · Academic · Korail, Dhaka</span></span></a><a class="card" href="/work/copper-house-ii/"><img class="cv" loading="lazy" src="/media/blog/copper-house-ii/cover.webp" alt=""><span class="in"><b>Copper House II</b><span class="ex">A house in a mango grove by Studio Mumbai, wrapped in copper that weathers into the landscape.</span><span class="meta">2013 (visited) · Built · Maharashtra, India</span></span></a></div></section>
+<section style="padding-bottom:48px"><div class="creo" style="min-height:0"><b>CREO</b><p>Founded in 2014 in Dhaka as a design studio; now design, furniture, properties, digital, sourcing, outsourcing and capital.</p><a href="https://creo.com.bd/">creo.com.bd ↗</a></div></section>
+<section style="padding-bottom:72px"><h2 style="font-size:26px;margin-bottom:4px">Software</h2><div class="apps"><a class="app" href="https://amer.news"><b>AmerNews</b><span>A personal news desk: wires from many sources on one fast page, with a wire-desk look.</span><i class="live">● live · amer.news</i></a><a class="app" href="https://invoice.amerhabib.com"><b>Chalan</b><span>Bilingual Bangla and English invoices for Dhaka businesses, free in the browser.</span><i class="live">● live · invoice.amerhabib.com</i></a><a class="app" href="https://amerhabib.com/apps/prayer/"><b>Prayer times</b><span>Prayer times wherever you are, a verse of the day, and free email reminders before each prayer.</span><i class="live">● live · amerhabib.com/apps/prayer</i></a><a class="app" href="#"><b>Open Family Tree</b><span>A free, collaborative family tree for Bangladesh, India and Pakistan.</span><i class="building">● building · tree.amerhabib.com</i></a><a class="app" href="#"><b>DSE Trading Terminal</b><span>A trading terminal for the Dhaka Stock Exchange.</span><i class="building">● building · market.amer.news</i></a><a class="app" href="#"><b>ghorardeem.com</b><span>A playground domain named for a Bengali idiom.</span><i class="idea">● idea · ghorardeem.com</i></a></div></section>
 </div>
-<div class="bottom"><span>© 2026 Amer Habib</span>
-<span class="theme-seg" role="group" aria-label="Theme"><button type="button" data-mode="light" data-bn="লাইট">Light</button><button type="button" data-mode="dark" data-bn="ডার্ক">Dark</button><button type="button" data-mode="device" data-bn="ডিভাইস">Device</button></span>
-<a class="desk-link" href="/desk/">~$ open the desk →</a></div>
-</div></footer>
-<dialog class="sdlg" id="search" aria-label="Search the site"><div class="box">
-<div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><label for="sq" class="vh">Search</label><input id="sq" type="search" placeholder="Search writing, work and pages" data-bn-ph="লেখা, কাজ আর পাতা খুঁজুন" autocomplete="off"><kbd class="sclose" role="button" tabindex="0" aria-label="Close">esc</kbd></div>
-<ul></ul></div></dialog>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="cols4">
+<div><span class="nm">Amer Habib</span><p>Architect, designer and entrepreneur based in Dhaka. Founder of CREO.</p><span class="status">● Available for new projects</span></div>
+<div><b>Read and listen</b><ul><li><a href="/blog/">Writing</a></li><li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
+<div><b>About</b><ul><li><a href="/about/">About and contact</a></li><li><a href="/work/">Work</a></li><li><a href="/cv/">CV</a></li><li><a href="https://creo.com.bd/">CREO ↗</a></li></ul></div>
+<div><b>Elsewhere</b><ul><li><a href="https://instagram.com/amer.habib" rel="me">Instagram</a></li><li><a href="https://x.com/amer_habib" rel="me">X</a></li><li><a href="https://www.linkedin.com/in/amerhabib/" rel="me">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UC1cABmCbtB_HzS_ki-nhvkg" rel="me">YouTube</a></li><li><a href="https://open.spotify.com/user/22e5jzlpndixcwwk4edctsz2y" rel="me">Spotify</a></li><li><a href="https://facebook.com/amerabdalhabib" rel="me">Facebook</a></li></ul></div>
+<div id="subscribe"><b>Get new essays and episodes</b><p>An occasional letter. No spam.</p><form class="subform" data-api="/api/subscribe" novalidate><input type="hidden" name="source" value="footer"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email address"><button class="btn red" type="submit">Subscribe</button><p class="msg" role="status" aria-live="polite"></p></form></div>
+</div>
+<div class="base"><span>© 2026 Amer Habib</span><a class="desk" href="/desk/">~$ open the desk →</a></div>
+</div>
+</footer>
+<dialog class="sdlg" id="search" aria-label="Search"><input type="search" placeholder="Search writing, work and pages" aria-label="Search"><ul></ul></dialog>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>

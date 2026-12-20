@@ -54,7 +54,7 @@ def build(posts):
         if not p.get('newsletter'):
             continue
         slug, title = p['slug'], p['title']
-        url = '%s/writing/%s/' % (SITE, slug)
+        url = '%s/blog/%s/' % (SITE, slug)
         cover = absu(p.get('cover')) if p.get('cover') else ''
         kind = p.get('type') or 'Post'
         lead = '' if kind == 'Post' else '<p style="font-size:12px;color:#6b6b64;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em">%s</p>' % H.escape(kind)
