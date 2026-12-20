@@ -106,6 +106,8 @@ def clean_body(h, slugs):
     h = re.sub(r'''(href=["'])/blog/([^/"']+)/?(["'])''', lambda m: m.group(1) + '/writing/' + m.group(2) + '/' + m.group(3), h)
     h = re.sub(r'''https?://(?:www\.)?amerhabib\.com/wp-content/[^"' )]+''', '', h)
     h = strip_wp(h)
+    # a very long heading is an imported lede paragraph, not a heading
+    h = re.sub(r'<h([23])\b[^>]*>(.*?)</h\1>', lambda m: f'<p class="lede">{m.group(2)}</p>' if len(text(m.group(2))) > 160 else m.group(0), h, flags=re.S)
     h = re.sub(r'<img\b(?![^>]*\balt=)', '<img alt=""', h)
     h = re.sub(r'<img\b', '<img loading="lazy"', h)
     return h
@@ -611,7 +613,8 @@ def main():
 
     # ---------------- about
     cv = site.get('cv') or {}
-    exp = ''.join(f'<span><b>{esc(a)}</b>, {esc(b)}{" · " + esc(y) if y else ""}</span>' for a, b, y in cv.get('experience') or [])
+    joiner = lambda a: ' ' if re.search(r'\b(with|under|at|for)$', a or '') else ', '
+    exp = ''.join(f'<span><b>{esc(a)}</b>{joiner(a)}{esc(b)}{" · " + esc(y) if y else ""}</span>' for a, b, y in cv.get('experience') or [])
     edu = ''.join(f'<span><b>{esc(a)}</b>, {esc(b)}{" · " + esc(y) if y else ""}</span>' for a, b, y in cv.get('education') or [])
     now_s = ''.join(f'<span>{esc(n[0] if isinstance(n, list) else n)}</span>' for n in now[:5])
     socials = ' · '.join(f'<a href="{esc(u)}" rel="me noopener" target="_blank">{esc(n.replace(" (Twitter)", ""))}</a>'

@@ -10,7 +10,7 @@
   --img-filter:none;--mark-bg:#141414;--mark-ink:#f6f5f1;
   --sans:Inter,"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
   --display:"Space Grotesk","Noto Sans Bengali",Inter,system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"JetBrains Mono","Noto Sans Bengali",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Source Serif 4",Georgia,"Noto Serif Bengali",serif;
   color-scheme:light;
 }
@@ -117,7 +117,8 @@ h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em}
 .hero .portrait img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){
   .hero{padding-top:28px;gap:20px;flex-direction:column-reverse;align-items:flex-start}
-  .hero .portrait{width:96px;height:96px;flex:none;border-radius:48px;aspect-ratio:auto}
+  .hero .portrait{width:96px;height:96px;flex:none;border-radius:48px;aspect-ratio:auto;max-width:96px}
+  .hero .txt{flex:none;width:100%}
   .hero h1{font-size:34px;line-height:1.1}.hero p{font-size:16px}
   .hero .cta{flex-direction:column;align-self:stretch}.hero .cta .btn{width:100%}
   .sec{padding-top:40px;padding-bottom:40px}.sec-head h2{font-size:26px}
@@ -184,7 +185,8 @@ a.sw:hover{color:var(--ink);border-color:var(--line-2)}
 .subbox .t{flex:999 1 420px;display:flex;flex-direction:column;gap:8px}
 .subbox .t b{font:700 30px var(--display)}
 .subbox .t span{font-size:15px;line-height:1.55;color:var(--ink-2)}
-.subform{flex:1 1 360px;display:flex;flex-wrap:wrap;gap:10px}
+.subform{flex:1 1 400px;display:flex;flex-wrap:wrap;gap:10px}
+.subform input[type=email]{min-width:0}
 .subform input[type=email]{flex:1 1 220px;height:48px;border-radius:24px;border:1px solid var(--line-2);padding:0 18px;font-size:15px;background:var(--surface);color:var(--ink)}
 .subform button{height:48px;border-radius:24px;border:0;background:var(--accent);color:#fff;padding:0 24px;font-weight:600;font-size:15px;cursor:pointer}
 .subform button:hover{background:#a81d17}
@@ -247,7 +249,7 @@ a.sw:hover{color:var(--ink);border-color:var(--line-2)}
 .prose p{margin:0 0 22px}
 .prose a{color:var(--accent-text)}
 .prose h2,.prose h3{font-family:var(--display);color:var(--ink);line-height:1.25;margin:40px 0 14px}
-.prose h2{font-size:28px}.prose h3{font-size:22px}
+.prose h2{font-size:26px}.prose h3{font-size:22px}
 .prose blockquote{margin:28px 0;padding:0;font:700 26px/1.35 var(--display);color:var(--accent-text);border:0}
 .prose blockquote p{margin:0 0 10px}
 .prose blockquote cite{display:block;font:500 14px var(--sans);color:var(--muted);margin-top:8px}
@@ -263,6 +265,8 @@ a.sw:hover{color:var(--ink);border-color:var(--line-2)}
 .prose .wp-block-gallery img,.prose .gallery img,.gal img{margin:0;aspect-ratio:1;object-fit:cover;width:100%;border-radius:8px}
 .gal figure{margin:0}
 .prose .chips{margin-top:28px;font:14px var(--sans)}
+.prose .chip{color:var(--ink)}.prose .chip:hover{color:var(--ink)}
+.prose .lede{font:22px/1.6 var(--serif);color:var(--ink)}
 @media (max-width:640px){.prose{font-size:18px;padding:32px 20px}.prose blockquote{font-size:22px}}
 .aend{max-width:680px;margin:0 auto;padding:0 24px 40px;display:flex;flex-direction:column;gap:20px}
 .author{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center}
