@@ -74,11 +74,45 @@
       btn.disabled = true; msg.textContent = 'Sending…'; msg.style.color = '';
       fetch(f.dataset.api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
-        .then(function (x) { msg.textContent = x[1].message || (x[0] ? 'Done.' : 'Something went wrong.'); msg.style.color = x[0] ? 'var(--ok)' : 'var(--accent-text)'; if (x[0]) f.reset(); })
+        .then(function (x) {
+          if (x[0] && x[1].step === 'code') { return codeStep(f, data.email, x[1].message); }
+          msg.textContent = x[1].message || (x[0] ? 'Done.' : 'Something went wrong.'); msg.style.color = x[0] ? 'var(--ok)' : 'var(--accent-text)'; if (x[0]) f.reset();
+        })
         .catch(function () { msg.textContent = 'Couldn’t reach the server. Please try again.'; msg.style.color = 'var(--accent-text)'; })
         .then(function () { btn.disabled = false; });
     });
   });
+  // sign-up step 2: the 6-digit code from the email (OTP). Replaces the email form in place.
+  function codeStep(f, email, note) {
+    var box = document.createElement('form');
+    box.className = 'subform codeform'; box.noValidate = true;
+    box.innerHTML = '<p class="code-note"></p>'
+      + '<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="6-digit code" aria-label="6-digit code">'
+      + '<button class="btn red" type="submit">Confirm</button>'
+      + '<p class="msg" role="status" aria-live="polite"></p>'
+      + '<p class="code-links"><button type="button" class="linkish" data-resend disabled>Send a new code (30s)</button> · <button type="button" class="linkish" data-change>Use a different email</button></p>';
+    box.querySelector('.code-note').textContent = (note || 'We sent you a code.') + ' Check spam if it isn’t there in a minute.';
+    f.hidden = true; f.parentNode.insertBefore(box, f.nextSibling);
+    var inp = box.querySelector('input'), msg = box.querySelector('.msg'), rs = box.querySelector('[data-resend]'), wait = 30;
+    inp.focus();
+    var tick = setInterval(function () { wait--; if (wait <= 0) { clearInterval(tick); rs.disabled = false; rs.textContent = 'Send a new code'; } else rs.textContent = 'Send a new code (' + wait + 's)'; }, 1000);
+    inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6) box.requestSubmit(); });
+    box.addEventListener('submit', function (e) {
+      e.preventDefault(); if (inp.value.length !== 6) { msg.textContent = 'Enter all 6 digits.'; return; }
+      msg.textContent = 'Checking…'; msg.style.color = '';
+      fetch('/api/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, code: inp.value }) })
+        .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+        .then(function (x) {
+          if (x[0]) { box.innerHTML = '<p class="msg" style="color:var(--ok)">✓ ' + (x[1].message || 'You’re subscribed.') + '</p>'; return; }
+          msg.textContent = x[1].message || 'That didn’t work.'; msg.style.color = 'var(--accent-text)'; inp.select();
+          if (x[1].expired) { rs.disabled = false; rs.textContent = 'Send a new code'; }
+        })
+        .catch(function () { msg.textContent = 'Couldn’t reach the server. Please try again.'; msg.style.color = 'var(--accent-text)'; });
+    });
+    rs.addEventListener('click', function () { box.remove(); f.hidden = false; f.requestSubmit(); });
+    box.querySelector('[data-change]').addEventListener('click', function () { clearInterval(tick); box.remove(); f.hidden = false; f.querySelector('[type=email]').focus(); });
+  }
+
   // contact topic chips fill the subject
   document.querySelectorAll('[data-topic]').forEach(function (c) {
     c.addEventListener('click', function () {
@@ -123,4 +157,32 @@
       else navigator.clipboard.writeText(d.url).then(function () { toast('Link copied'); });
     });
   });
+})();
+
+// YouTube episodes: the player loads only when someone presses play; timestamps seek it
+(function () {
+  function load(box, t, play) {
+    var f = box.querySelector('iframe');
+    if (f) { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [t || 0, true] }), '*'); return; }
+    f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?enablejsapi=1&rel=0&playsinline=1' + (play !== false ? '&autoplay=1' : '') + (t ? '&start=' + t : '');
+    f.title = 'YouTube video player';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.innerHTML = '';
+    box.appendChild(f);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.yt button');
+    if (b) { load(b.closest('.yt')); return; }
+    var a = e.target.closest('a.ts');
+    var box = document.querySelector('.ep-player .yt');
+    if (a && box) {
+      e.preventDefault();
+      load(box, +a.dataset.t);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+  var m = location.hash.match(/^#t=(\d+)$/), box = document.querySelector('.ep-player .yt');
+  if (m && box) load(box, +m[1], false);
 })();

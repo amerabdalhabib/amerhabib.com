@@ -403,17 +403,28 @@ def build(dump):
         'wa': enc(st['whatsapp']) if st.get('whatsapp') else None,
         'links': links, 'projects': projects, 'now': now, 'about': about, 'creo': creo, 'portfolio': folio, 'works': works,
         'cv': old_site.get('cv'),  # edited in content/site.js, kept across syncs
+        # podcast: episodes are Writing rows with Type = Podcast and a YouTube "Media link"
+        'podcast': {k: v for k, v in {
+            'name': st.get('podcast name'), 'tagline': st.get('podcast tagline'), 'blurb': st.get('podcast blurb'),
+            'youtube': st.get('podcast youtube') or st.get('youtube channel'),
+            'spotify': st.get('podcast spotify'), 'apple': st.get('podcast apple'), 'art': st.get('podcast art')}.items() if v},
     }
     # partial sync: sections missing from the dump keep their current values
     for key in ('links', 'now', 'portfolio'):
         if key not in dump and old_site.get(key) is not None:
             site[key] = old_site[key]
     if 'settings' not in dump:
-        for key in ('status', 'spotify', 'youtube', 'videos', 'tagline', 'em', 'wa'):
+        for key in ('status', 'spotify', 'youtube', 'videos', 'tagline', 'em', 'wa', 'podcast'):
             if key in old_site:
                 site[key] = old_site[key]
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
+    before = {p['slug']: p for p in old_blog.get('posts', [])}
     if 'posts' in dump:  # partial sync without posts keeps the blog as it is
+        after = {p['slug']: p for p in posts}
+        added = [s for s in after if s not in before]
+        removed = [s for s in before if s not in after]
+        changed = [s for s in after if s in before and json.dumps(after[s], sort_keys=True) != json.dumps(before[s], sort_keys=True)]
+        changes = ['+ added   ' + s for s in added] + ['~ changed ' + s for s in changed] + ['- removed ' + s for s in removed]
         old_blog['posts'] = posts
     else:
         posts = old_blog.get('posts', [])
@@ -429,6 +440,10 @@ def build(dump):
 
     print('posts %d published, %d hidden · projects %d · links %d · now %d · portfolio %d · works %d' %
           (len(posts), hidden, len(projects), len(links), len(now), len(folio), len(works)))
+    if 'posts' in dump:
+        print('changes since last sync:' if changes else 'changes since last sync: none')
+        for line in changes:
+            print('  ' + line)
     for w in warnings:
         print('WARN', w)
 

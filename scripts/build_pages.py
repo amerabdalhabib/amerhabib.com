@@ -103,7 +103,7 @@ def og_image(post):
     return rel
 
 
-ASSET_V = '4'  # bump when assets/site.css or site.js change, to beat caches
+ASSET_V = '5'  # bump when assets/site.css or site.js change, to beat caches
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap'
 NAV = [('Writing', '/blog/', 'writing'), ('Podcast', '/podcast/', 'podcast'), ('Work', '/work/', 'work'), ('About', '/about/', 'about')]
 THEME_BOOT = ("<script>(function(){var m;try{m=localStorage.getItem('ah-theme2')}catch(e){}"
@@ -146,14 +146,16 @@ def sub_form(source, label='Subscribe', placeholder='you@email.com'):
 
 def follow_line(c):
     p = c.podcast or {}
-    bits = [f'<a href="{esc(p[k])}">{n}</a>' for k, n in [('apple', 'Apple Podcasts'), ('spotify', 'Spotify'), ('youtube', 'YouTube')] if p.get(k)]
+    yt = p.get('youtube') or (c.site or {}).get('youtube')
+    bits = [f'<a href="{esc(yt)}">Subscribe on YouTube</a>'] if yt else []
+    bits += [f'<a href="{esc(p[k])}">{n}</a>' for k, n in [('spotify', 'Spotify'), ('apple', 'Apple Podcasts')] if p.get(k)]
     bits.append('<a href="/feed.xml">RSS</a>')
     return ' · '.join(bits)
 
 
 def page(c, title, desc, path, body, active='', og=None, kind='website', extra_head='', has_sub=False, home=False):
     url = SITE + path
-    img = SITE + (og or HOME_OG)
+    img = og if (og or '').startswith('http') else SITE + (og or HOME_OG)
     nav = ''.join(f'<a href="{u}"{" aria-current=page" if k == active else ""}>{n}</a>' for n, u, k in NAV)
     drawer = ''.join(f'<a href="{u}">{n}</a>' for n, u, k in NAV) + '<a href="/desk/">The Desk</a>'
     links = ''.join(f'<li><a href="{esc(l[2])}" rel="me">{esc(l[0].replace(" (Twitter)", ""))}</a></li>' for l in c.links)
@@ -191,7 +193,7 @@ def page(c, title, desc, path, body, active='', og=None, kind='website', extra_h
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="/"><i>AH</i>{NAME}</a>
+<a class="brand" href="/"><img src="/assets/icons/logo-64.png" srcset="/assets/icons/logo-64.png 1x, /assets/icons/logo-128.png 2x" width="32" height="32" alt="">{NAME}</a>
 <nav class="nav" aria-label="Main">{nav}</nav>
 <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">{SVG_SUN}{SVG_MOON}</button>
 <button class="icon-btn search" type="button" data-search aria-label="Search (Ctrl K)">{SVG_SEARCH}</button>
@@ -206,7 +208,7 @@ def page(c, title, desc, path, body, active='', og=None, kind='website', extra_h
 <footer class="foot">
 <div class="wrap">
 <div class="cols4">
-<div><span class="nm">{NAME}</span><p>{esc(c.bio)}</p>{status}</div>
+<div><span class="nm"><img src="/assets/icons/logo-64.png" width="28" height="28" alt="">{NAME}</span><p>{esc(c.bio)}</p>{status}</div>
 <div><b>Read and listen</b><ul><li><a href="/blog/">Writing</a></li><li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
 <div><b>About</b><ul><li><a href="/about/">About and contact</a></li><li><a href="/work/">Work</a></li><li><a href="/cv/">CV</a></li><li><a href="https://creo.com.bd/">CREO ↗</a></li></ul></div>
 <div><b>Elsewhere</b><ul>{links}</ul></div>
@@ -232,17 +234,53 @@ def post_card(p, big=False):
             f'<span class="meta">{mon_year(p["date"])} · {p["_min"]} min read</span></span></a>')
 
 
+YT_RE = re.compile(r'(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})')
+TS_RE = re.compile(r'(?<![\d:])((?:\d{1,2}:)?[0-5]?\d:[0-5]\d)(?![\d:])')
+
+
+def yt_id(u):
+    m = YT_RE.search(u or '')
+    return m.group(1) if m else None
+
+
+def secs(ts):
+    n = 0
+    for part in ts.split(':'):
+        n = n * 60 + int(part)
+    return n
+
+
+def chapters(body):
+    """Timestamps at the start of a paragraph or list item ("12:30 On drawing by hand") become chapters
+    and clickable links that seek the video. Returns (body with links, [(seconds, label, ts)])."""
+    out = []
+    def line(m):
+        ts, rest = m.group(2), m.group(3)
+        label = re.sub(r'<[^>]+>', '', rest).strip(' -–—·:')
+        if label:
+            out.append((secs(ts), html.unescape(label), ts))
+        return f'{m.group(1)}<a class="ts" href="#t={secs(ts)}" data-t="{secs(ts)}">{ts}</a>{rest}'
+    body = re.sub(r'(<(?:p|li)>\s*)\(?((?:\d{1,2}:)?[0-5]?\d:[0-5]\d)\)?((?:(?!</(?:p|li)>).)*)', line, body, flags=re.S)
+    return body, out
+
+
+def yt_player(vid, title):
+    return (f'<div class="yt" data-yt="{vid}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
+            f'<button type="button" aria-label="Play {esc(title)}"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3S12.7.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6c1.4-5.2 1.4-16.3 1.4-16.3s0-11.1-1.4-16.3z" fill="#c4231c"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button>'
+            f'<noscript><a href="https://www.youtube.com/watch?v={vid}">Watch on YouTube</a></noscript></div>')
+
+
 def podcast_block(c, compact=False):
     p = c.podcast or {}
-    eps = p.get('episodes') or []
+    eps = c.episodes
     name = p.get('name') or 'The podcast'
     art = f'<img class="art" src="/{esc(p["art"])}" alt="">' if p.get('art') else f'<span class="art" aria-hidden="true">{SVG_MIC}</span>'
     if eps:
         e = eps[0]
-        return (f'<div class="pod">{art}<div class="bd"><span class="kicker">LATEST EPISODE · EP {esc(str(e.get("n", "")))}</span>'
-                f'<b>{esc(e.get("title"))}</b><p>{esc(e.get("summary", ""))}{" · " + esc(e["duration"]) if e.get("duration") else ""}</p>'
-                + (f'<audio controls preload="none" src="{esc(e["audio"])}"></audio>' if e.get('audio') else '')
-                + f'<p>{follow_line(c)} · <a href="/podcast/">All episodes →</a></p></div></div>')
+        thumb = f'<a class="art thumb" href="/podcast/{e["slug"]}/"><img src="https://i.ytimg.com/vi/{e["_yt"]}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span></a>'
+        return (f'<div class="pod">{thumb}<div class="bd"><span class="kicker">{esc(name.upper())} · LATEST{" · EP " + esc(str(e["episode"])) if e.get("episode") else ""}</span>'
+                f'<b><a href="/podcast/{e["slug"]}/">{esc(e["_title"])}</a></b><p>{esc(clip(e["_desc"], 160))}{" · " + esc(e["duration"]) if e.get("duration") else ""}</p>'
+                f'<p>{follow_line(c)} · <a href="/podcast/">All episodes →</a></p></div></div>')
     return (f'<div class="pod">{art}<div class="bd"><span class="kicker">PODCAST · COMING SOON</span>'
             f'<b>{esc(p.get("tagline") or "Conversations with people who make things")}</b>'
             f'<p>{esc(p.get("blurb") or "Architects, designers, builders and founders on how their work gets made. Get the first episode by email.")}</p>'
@@ -374,16 +412,21 @@ def article_page(c, i, p):
 
 def podcast_page(c):
     p = c.podcast or {}
-    eps = p.get('episodes') or []
+    eps = c.episodes
     name = p.get('name') or 'The podcast'
+    yt = p.get('youtube') or (c.site or {}).get('youtube')
     art = f'<img class="art" src="/{esc(p["art"])}" alt="">' if p.get('art') else f'<span class="art" aria-hidden="true">{SVG_MIC}</span>'
     if eps:
         e = eps[0]
-        hero = (f'<span class="kicker">{esc(name.upper())} · EPISODE {esc(str(e.get("n", "")))}</span><h1>{esc(e.get("title"))}</h1>'
-                f'<p>{esc(e.get("summary", ""))}</p>' + (f'<audio controls preload="none" src="{esc(e["audio"])}"></audio>' if e.get('audio') else '')
-                + f'<div class="chips">{"".join(f"<a class=chip href={esc(p[k])}>{n}</a>" for k, n in [("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("youtube", "YouTube"), ("rss", "RSS")] if p.get(k))}</div>')
-        lis = ''.join(f'<li><a href="{esc(x.get("url") or x.get("audio") or "#")}"><span class="n">{esc(str(x.get("n", "")).zfill(2))}</span><span><b>{esc(x.get("title"))}</b><small>{esc(x.get("guest", ""))}{" · " + esc(x["date"]) if x.get("date") else ""}</small></span><small>{esc(x.get("duration", ""))}</small></a></li>' for x in eps)
-        rest = f'<section class="wrap sec"><div class="sec-h"><h2>All episodes</h2><span class="muted">Newest first</span></div><ul class="eps">{lis}</ul></section>'
+        hero = (f'<span class="kicker">{esc(name.upper())}</span><h1>{esc(p.get("tagline") or name)}</h1>'
+                f'<p>{esc(p.get("blurb") or "Conversations with people who make things. New episodes on YouTube, with show notes and chapters here.")}</p>'
+                f'<div class="chips">{"".join(f"<a class=chip href={esc(u)}>{n}</a>" for u, n in [(yt, "▶ Subscribe on YouTube"), (p.get("spotify"), "Spotify"), (p.get("apple"), "Apple Podcasts")] if u)}</div>')
+        latest = (f'<section class="wrap sec"><div class="sec-h"><h2>Latest episode</h2></div><div class="ep-latest">{yt_player(e["_yt"], e["_title"])}'
+                  f'<div><span class="kicker acc">{("EPISODE " + esc(str(e["episode"])) + " · ") if e.get("episode") else ""}{fmt_date(e["date"])}{" · " + esc(e["duration"]) if e.get("duration") else ""}</span>'
+                  f'<h3><a href="/podcast/{e["slug"]}/">{esc(e["_title"])}</a></h3><p class="muted">{esc(e["_desc"])}</p><a href="/podcast/{e["slug"]}/">Show notes and chapters →</a></div></div></section>')
+        lis = ''.join(f'<li><a href="/podcast/{x["slug"]}/"><img class="th" loading="lazy" src="https://i.ytimg.com/vi/{x["_yt"]}/mqdefault.jpg" alt=""><span><b>{esc(x["_title"])}</b><small>{("Ep " + esc(str(x["episode"])) + " · ") if x.get("episode") else ""}{fmt_date(x["date"])}</small></span><small>{esc(x.get("duration") or "")}</small></a></li>' for x in eps)
+        rest = latest + f'<section class="wrap sec" style="padding-top:0"><div class="sec-h"><h2>All episodes</h2><span class="muted">Newest first</span></div><ul class="eps">{lis}</ul>' \
+            f'<div class="box tint" style="margin-top:32px"><h3>Get new episodes by email</h3>{sub_form("podcast", "Notify me")}</div></section>'
     else:
         hero = (f'<span class="kicker">PODCAST · COMING SOON</span><h1>{esc(p.get("tagline") or "Conversations with people who make things")}</h1>'
                 f'<p>{esc(p.get("blurb") or "Architects, designers, builders and founders on how their work actually gets made. The first episodes are being recorded now.")}</p>'
@@ -391,11 +434,50 @@ def podcast_page(c):
         interview = next((q for q in c.posts if 'Interview' in (q.get('tags') or [])), None)
         rest = ('<section class="wrap sec"><div class="cols"><div><h2 style="font-size:28px;margin-bottom:12px">What to expect</h2>'
                 '<p class="muted" style="font-size:17px">Long conversations, one guest at a time: how a building, a company or a piece of software went from idea to real. '
-                'Every episode will have show notes, chapters and a transcript here, and play in Apple Podcasts, Spotify and YouTube.</p></div>'
+                'Every episode goes up on YouTube, with show notes, chapters and a transcript here.</p></div>'
                 + (f'<aside class="box"><h3>A preview in writing</h3><p>The 2016 interview is the closest thing to the format.</p><a href="/blog/{interview["slug"]}/">{esc(interview["_title"])} →</a></aside>' if interview else '')
                 + '</div></section>')
     body = f'<section class="phero" id="subscribe"><div class="wrap">{art}<div class="bd">{hero}</div></div></section>{rest}'
     return page(c, f'{name} | {NAME}', clip(p.get('blurb') or f'A podcast by {NAME}: conversations with people who make things.'), '/podcast/', body, 'podcast', has_sub=True)
+
+
+def episode_page(c, i, e):
+    p = c.podcast or {}
+    name = p.get('name') or 'The podcast'
+    yt = p.get('youtube') or (c.site or {}).get('youtube')
+    body, chs = chapters(e['_body'])
+    # an optional "Transcript" heading: everything after it folds away
+    m = re.search(r'<h[23][^>]*>\s*Transcript\s*</h[23]>', body, re.I)
+    transcript = ''
+    if m:
+        body, transcript = body[:m.start()], body[m.end():]
+    newer, older = (c.episodes[i - 1] if i else None), (c.episodes[i + 1] if i + 1 < len(c.episodes) else None)
+    pn = '<nav class="pn" aria-label="More episodes">' + (
+        f'<a href="/podcast/{older["slug"]}/"><span>← Previous episode</span>{esc(older["_title"])}</a>' if older else '') + (
+        f'<a class="nx" href="/podcast/{newer["slug"]}/"><span>Next episode →</span>{esc(newer["_title"])}</a>' if newer else '') + '</nav>'
+    chap = ('<aside class="box chapters"><h3>Chapters</h3><ol>' + ''.join(
+        f'<li><a class="ts" href="#t={t}" data-t="{t}"><span>{ts}</span>{esc(l)}</a></li>' for t, l, ts in chs) + '</ol></aside>') if chs else ''
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': e['_title'], 'description': e['_desc'],
+                     'uploadDate': e['date'][:10], 'thumbnailUrl': f'https://i.ytimg.com/vi/{e["_yt"]}/hqdefault.jpg',
+                     'embedUrl': f'https://www.youtube-nocookie.com/embed/{e["_yt"]}', 'url': f'{SITE}/podcast/{e["slug"]}/',
+                     'partOfSeries': {'@type': 'CreativeWorkSeries', 'name': name, 'url': SITE + '/podcast/'}}, ensure_ascii=False)
+    html_ = f'''<article class="episode">
+<header class="ahead"><a class="back" href="/podcast/">← {esc(name)}</a>
+<p class="kicker acc" style="margin:18px 0 0">{("EPISODE " + esc(str(e["episode"])) + " · ") if e.get("episode") else ""}{fmt_date(e["date"])}{" · " + esc(e["duration"]) if e.get("duration") else ""}</p>
+<h1>{esc(e["_title"])}</h1>
+</header>
+<div class="ep-player">{yt_player(e["_yt"], e["_title"])}
+<div class="ep-actions"><a class="btn red" href="https://www.youtube.com/watch?v={e["_yt"]}">Watch on YouTube</a>{f'<a class="btn ghost" href="{esc(yt)}">Subscribe</a>' if yt else ''}<button class="chip" type="button" data-share>⇪ Share</button></div></div>
+<div class="ep-body"><div class="prose">{body}</div>{chap}</div>
+{f'<details class="transcript"><summary>Transcript</summary><div class="prose">{transcript}</div></details>' if transcript.strip() else ''}
+</article>
+<div class="afoot">
+<div class="box tint" id="subscribe"><h3>Get new episodes by email.</h3>{sub_form("podcast:" + e["slug"], "Notify me")}</div>
+{pn}
+</div>'''
+    return page(c, f'{e["_title"]} | {name}', e['_desc'], f'/podcast/{e["slug"]}/', html_, 'podcast',
+                f'https://i.ytimg.com/vi/{e["_yt"]}/maxresdefault.jpg', 'video.episode',
+                f'<script type="application/ld+json">{ld}</script>\n', True)
 
 
 def about_page(c):
@@ -511,8 +593,13 @@ def main():
     site = load_js('content/site.js', 'window.SITE')
     c = Ctx()
     c.site = site
-    c.posts = sorted(blog.get('posts', []), key=lambda p: p.get('date', ''), reverse=True)
-    c.slugs = {p['slug'] for p in c.posts}
+    allposts = sorted(blog.get('posts', []), key=lambda p: p.get('date', ''), reverse=True)
+    # Type = Podcast (or Video) with a YouTube link in "Media link" -> an episode at /podcast/<slug>/
+    for p in allposts:
+        p['_yt'] = yt_id(p.get('media')) if (p.get('type') or 'Post') in ('Podcast', 'Video') else None
+    c.episodes = [p for p in allposts if p['_yt']]
+    c.posts = [p for p in allposts if not p['_yt']]
+    c.slugs = {p['slug'] for p in allposts}
     c.links = site.get('links') or []
     c.projects = site.get('projects') or []
     c.podcast = site.get('podcast') or {}
@@ -538,7 +625,16 @@ def main():
             if name.endswith('.jpg') and name[:-4] not in c.slugs and not name.startswith('work-'):
                 os.remove(os.path.join(OG_DIR, name))
 
-    for p in c.posts:
+    pdir = os.path.join(ROOT, 'podcast')
+    if os.path.isdir(pdir):
+        for name in os.listdir(pdir):
+            if os.path.isdir(os.path.join(pdir, name)) and name not in {e['slug'] for e in c.episodes}:
+                shutil.rmtree(os.path.join(pdir, name))
+        for p in c.episodes:  # an episode no longer lives under /blog/
+            if os.path.isdir(os.path.join(bdir, p['slug'])):
+                shutil.rmtree(os.path.join(bdir, p['slug']))
+
+    for p in allposts:
         p['_title'] = html.unescape(p['title'])
         p['_body'] = clean_body(p.get('html', ''), c.slugs)
         p['_desc'] = clip(text(p.get('excerpt', '')) or text(p['_body']) or p['_title'])
@@ -569,12 +665,15 @@ def main():
     write('blog/index.html', writing_page(c))
     write('index.html', home_page(c))
     write('podcast/index.html', podcast_page(c))
+    for i, e in enumerate(c.episodes):
+        write(f'podcast/{e["slug"]}/index.html', episode_page(c, i, e))
     write('about/index.html', about_page(c))
     if site.get('cv'):
         write('cv/index.html', cv_page(c))
 
     # search index
     idx = [{'t': p['_title'], 'k': 'Writing · ' + p['date'][:4] + (' · ' + ', '.join(p.get('tags') or []) if p.get('tags') else ''), 'x': p['_desc'], 'u': f'/blog/{p["slug"]}/'} for p in c.posts]
+    idx += [{'t': e['_title'], 'k': 'Podcast · ' + e['date'][:4], 'x': e['_desc'], 'u': f'/podcast/{e["slug"]}/'} for e in c.episodes]
     idx += [{'t': w['name'], 'k': 'Work · ' + ' · '.join(x for x in [w.get('year'), w.get('kind')] if x), 'x': w.get('brief') or '', 'u': f'/work/{w["slug"]}/'} for w in c.works]
     idx += [{'t': p['t'], 'k': 'Software · ' + (p.get('st') or ''), 'x': p.get('sum') or '', 'u': p.get('url') or '/work/'} for p in c.projects]
     idx += [{'t': t, 'k': 'Page', 'x': x, 'u': u} for t, x, u in [('About and contact', 'bio, contact form, email', '/about/'), ('Podcast', 'episodes, subscribe', '/podcast/'),
@@ -585,6 +684,7 @@ def main():
     today = (site.get('updated') or datetime.now(timezone.utc).strftime('%Y-%m-%d'))[:10]
     urls = [(SITE + '/', today), (SITE + '/blog/', c.posts[0]['date'][:10] if c.posts else today), (SITE + '/podcast/', today), (SITE + '/about/', today)]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'][:10]) for p in c.posts]
+    urls += [(f'{SITE}/podcast/{e["slug"]}/', e['date'][:10]) for e in c.episodes]
     if site.get('cv'):
         urls.append((SITE + '/cv/', today))
     if os.path.exists(os.path.join(ROOT, 'apps', 'prayer', 'index.html')):
@@ -601,9 +701,9 @@ def main():
     def absolute(h):
         return re.sub(r'''(src|href)=(["'])/(?!/)''', r'\1=\2' + SITE + '/', h)
     rss = []
-    for p in c.posts:
+    for p in sorted(c.posts + c.episodes, key=lambda p: p['date'], reverse=True):
         dt = format_datetime(datetime.strptime(p['date'][:10], '%Y-%m-%d').replace(tzinfo=timezone.utc))
-        u = f'{SITE}/blog/{p["slug"]}/'
+        u = f'{SITE}/{"podcast" if p.get("_yt") else "blog"}/{p["slug"]}/'
         rss.append(f'<item><title>{esc(p["_title"])}</title><link>{u}</link><guid>{u}</guid><pubDate>{dt}</pubDate>'
                    f'<description>{esc(p["_desc"])}</description><content:encoded><![CDATA[{absolute(p["_body"]).replace("]]>", "]]&gt;")}]]></content:encoded></item>')
     with open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8') as f:
@@ -615,6 +715,7 @@ def main():
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /newsletter/\n\nSitemap: {SITE}/sitemap.xml\n')
 
+    print('episodes: %d' % len(c.episodes))
     print('pages: home, %d posts, writing, podcast, about, %d works, cv, search index, sitemap (%d urls), feed, robots' % (len(c.posts), len(c.works), len(urls)))
 
 

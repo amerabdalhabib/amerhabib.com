@@ -5,23 +5,20 @@ small server parts in `functions/`:
 
 | Path | What it does |
 |---|---|
-| `POST /api/subscribe` | newsletter sign-up, sends a confirmation email (double opt-in) |
+| `POST /api/subscribe` | newsletter sign-up, emails a 6-digit code (double opt-in) |
+| `POST /api/verify` | checks the code, confirms the subscriber, sends the welcome email |
 | `GET /api/confirm?t=…` | confirms the address, then goes to `/?subscribed=1` |
 | `GET/POST /api/unsubscribe?t=…` | unsubscribe page, plus one-click unsubscribe from mail apps |
 | `POST /api/contact` | contact form: saves the message and emails it to you |
 | `/api/admin/*` + `/admin/` | your letters dashboard: subscribers, contact messages, send issues |
 
 Subscribers and messages live in a Cloudflare D1 database (tables are created automatically on
-first use). Email goes out through Resend. Until the steps below are done, the site keeps working
+first use). Email goes out through Oracle Email Delivery via n8n (docs/EMAIL.md). Until the steps below are done, the site keeps working
 on GitHub Pages and the forms fall back to email/WhatsApp links.
 
-## 1. Resend (sending email)
-1. Sign up at resend.com → **Domains → Add domain** → `amerhabib.com`.
-2. Add the DNS records it shows in **Cloudflare → DNS** (they don't touch your existing mailbox).
-3. **API Keys → Create** (sending access). Copy it for step 3.
-
-The free plan sends 100 emails a day and 3,000 a month. A newsletter to more than 100 people
-sends in daily chunks: press **Send to the rest** the next day, or upgrade Resend.
+## 1. Email
+Email goes out through Oracle Email Delivery via n8n (free). See **docs/EMAIL.md** for the setup
+and the sign-up code flow.
 
 ## 2. Create the Pages project
 1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick
@@ -33,7 +30,7 @@ sends in daily chunks: press **Send to the rest** the next day, or upgrade Resen
 1. **Workers & Pages → D1 → Create database** named `amerhabib`.
 2. Project → **Settings → Bindings → Add → D1 database**: variable name **`DB`**, database `amerhabib`.
 3. **Settings → Variables and secrets** (Production):
-   - `RESEND_API_KEY` (secret) — from step 1
+   - `MAIL_WEBHOOK` and `MAIL_WEBHOOK_SECRET` (secret) — see docs/EMAIL.md
    - `FROM_EMAIL` — `Amer Habib <letters@amerhabib.com>`
    - `CONTACT_TO` — `hello@amerhabib.com`
    - `ADMIN_EMAIL` — the address you'll sign in to /admin with

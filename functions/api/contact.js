@@ -1,4 +1,5 @@
-import { json, validEmail, now, db, limited, resend, mailShell, esc, sha } from '../../lib/news.js';
+import { json, validEmail, now, db, limited, esc, sha } from '../../lib/news.js';
+import { sendMail, shell } from '../../lib/mail.js';
 
 export async function onRequestPost({ request, env }) {
   let b = {};
@@ -14,10 +15,10 @@ export async function onRequestPost({ request, env }) {
   await D.prepare('INSERT INTO messages (at, name, email, subject, body, ip) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(now(), name, email, subject, body, await sha(request.headers.get('cf-connecting-ip') || '')).run();
   try {
-    await resend(env, '/emails', {
-      from: env.FROM_EMAIL, to: [env.CONTACT_TO || env.ADMIN_EMAIL], reply_to: email,
+    await sendMail(env, {
+      kind: 'contact', to: env.CONTACT_TO || env.ADMIN_EMAIL, replyTo: email,
       subject: (subject || 'Hello') + ' — from ' + name + ' via amerhabib.com',
-      html: mailShell(`<p style="font-size:13px;color:#6b6b64">From <b>${esc(name)}</b> &lt;${esc(email)}&gt;${subject ? '<br>Subject: ' + esc(subject) : ''}</p><div style="white-space:pre-wrap">${esc(body)}</div>`, 'Sent from the contact form on amerhabib.com. Reply to answer them directly.'),
+      html: shell({ body: `<p class="mut" style="font-size:13px;color:#5e5d57;margin:0 0 12px">From <b>${esc(name)}</b> &lt;${esc(email)}&gt;${subject ? '<br>Subject: ' + esc(subject) : ''}</p><div style="white-space:pre-wrap">${esc(body)}</div>`, foot: 'Sent from the contact form on amerhabib.com. Reply to answer them directly.' }),
       text: `From: ${name} <${email}>\nSubject: ${subject || '—'}\n\n${body}`,
     });
   } catch (e) {
