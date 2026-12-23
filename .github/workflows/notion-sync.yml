@@ -1,0 +1,61 @@
+name: Sync from Notion
+# Hourly: read Notion with a read-only integration token, rebuild content, and push to main
+# only when something changed (Cloudflare Pages then deploys). Run it by hand from the
+# Actions tab with "Run workflow". Setup: docs/SYNC.md.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: notion-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check the Notion token is set
+        id: token
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then echo "NOTION_TOKEN secret is not set yet: nothing to do (see docs/SYNC.md)."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.token.outputs.ok == 'true'
+        with:
+          python-version: '3.12'
+      - run: pip install markdown-it-py
+        if: steps.token.outputs.ok == 'true'
+      - name: Read Notion
+        if: steps.token.outputs.ok == 'true'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 scripts/notion_fetch.py /tmp/sync/dump.json
+      - name: Build the site
+        if: steps.token.outputs.ok == 'true'
+        run: python3 scripts/notion_sync.py build /tmp/sync/dump.json | tee /tmp/sync/report.txt
+      - name: Commit and push if anything changed
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes in Notion."
+            exit 0
+          fi
+          {
+            echo "Sync from Notion"
+            echo
+            sed -n '/changes since last sync/,$p' /tmp/sync/report.txt
+          } > /tmp/sync/msg.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -F /tmp/sync/msg.txt
+          git push origin HEAD:main
+      - name: Summary
+        if: always()
+        run: |
+          [ -f /tmp/sync/report.txt ] && { echo '```'; cat /tmp/sync/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true

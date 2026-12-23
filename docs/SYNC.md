@@ -1,7 +1,29 @@
 # Notion → site sync
 
-Content is edited in Notion (page **amerhabib.com — site**). Claude reads it with its Notion connector,
-builds the content files here, and commits. Notion is never connected to GitHub: no token, no Action.
+Content is edited in Notion (page **amerhabib.com — site**). A GitHub Action
+(`.github/workflows/notion-sync.yml`) reads it every hour at :17 with a **read-only** Notion integration,
+rebuilds the content files, and pushes to main only when something changed; Cloudflare Pages then deploys.
+To sync right away: GitHub → Actions → **Sync from Notion** → **Run workflow**.
+Claude can still run the same steps by hand with its Notion connector (steps below).
+
+### One-time setup (Amer)
+
+1. notion.so/profile/integrations → **New integration** → type Internal, name "amerhabib.com sync",
+   workspace = yours. Under **Capabilities** tick only **Read content** (no update, no insert, no comments,
+   no user info). Save and copy the **Internal Integration Secret**.
+2. In Notion, open **amerhabib.com — site** and **Works & Writing — shared** → `•••` → **Connections** →
+   add "amerhabib.com sync". The pages under them (databases, About, CREO) inherit access.
+   Don't connect the Brain dump or anything else.
+3. GitHub → amerabdalhabib/amerhabib.com → Settings → Secrets and variables → Actions →
+   **New repository secret**: name `NOTION_TOKEN`, value = the secret from step 1.
+4. Actions → **Sync from Notion** → **Run workflow** to test. Until the secret exists, each run stops
+   at the first step without changing anything.
+
+### What the Action guards against
+
+- A post whose body's first line contains **DRAFT** is never published (a live post keeps its live text).
+- A run that finds no changes leaves no commit (the "updated" date and sync time only move when content does).
+- Notion is only read, never written.
 
 **For Amer:** the plain-language guide (add, edit, archive, delete, podcasts, brain dump) is the Notion page
 **How to edit the site** (`43feec2cf1d38190ab0ed672b238c707`) under amerhabib.com — site. Say "sync the site" to publish changes.
@@ -43,8 +65,9 @@ Notion's plan allows SQL on one data source per query, so query each source sepa
    (rows as returned) plus `bodies: {}`. Leave out a key to keep that section as it is on the site
    (partial sync). Add `"accept_le": true` when only properties changed, so unchanged bodies aren't refetched.
 3. **Find changed pages**: `python3 scripts/notion_sync.py stale /tmp/sync/dump.json`.
-   Fetch each listed page (`include_file_urls: true`), put its `<content>` markdown in
-   `bodies[url]` and its `references` map in `files`. Fetch About and CREO only if edited; put them in
+   Fetch each listed page, put its `<content>` markdown in `bodies[url]`. The connector no longer
+   returns signed file links, so Notion-hosted images are best synced by the Action
+   (`scripts/notion_fetch.py` uses the API's page-markdown endpoint, which returns signed links). Fetch About and CREO only if edited; put them in
    `about_md` / `creo_md` (leave the keys out to keep the current text).
 4. **Build**: `python3 scripts/notion_sync.py build /tmp/sync/dump.json`.
    It writes `content/site.js`, `content/blog.js`, `content/sync-state.json`, copies Notion-hosted

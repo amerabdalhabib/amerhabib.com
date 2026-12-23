@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the site's content files from a Notion dump that Claude assembles.
+"""Build the site's content files from a Notion dump.
 
-Claude reads Notion (through its Notion connector), writes the raw rows and any
+scripts/notion_fetch.py (GitHub Actions, hourly) or Claude (Notion connector) writes the raw rows and any
 changed page bodies to a dump JSON, then runs:
 
     python3 scripts/notion_sync.py stale  dump.json   # which bodies need fetching
@@ -217,9 +217,15 @@ def stale(dump):
             if not on_site(r):
                 continue
             le = r.get('Last edited') or r.get('le')
-            if k not in state or state[k].get('le') != le or (state[k].get('md') is None and kind == 'posts' and not state[k].get('html')):
+            if k not in state or state[k].get('le') != le:
                 need.append(r['url'])
     return need
+
+
+def is_draft(mdtext):
+    """A body whose first line says DRAFT is never published (guards automatic syncs)."""
+    first = next((l for l in (mdtext or '').splitlines() if l.strip() and not l.strip().startswith('<empty-block')), '')
+    return bool(re.search(r'\bDRAFT\b', first))
 
 
 def build(dump):
@@ -262,7 +268,15 @@ def build(dump):
         le = r.get('Last edited') or r.get('le')
         mdtext, fresh = body_for(r['url'])
         images = []
-        if fresh:
+        if fresh and is_draft(mdtext):
+            if slug in old_by_slug:  # already live: keep the live text until the draft note is gone
+                op = old_by_slug[slug]
+                h, images = op.get('html', ''), op.get('images', [])
+                warn('"%s" starts with DRAFT in Notion: kept the live text' % title)
+            else:
+                warn('"%s" starts with DRAFT in Notion: not published yet' % title)
+                continue
+        elif fresh:
             h = notion_md_to_html(mdtext, 'media/blog/' + slug, files, images)
             pages[k] = {'kind': 'post', 'slug': slug, 'le': le}
         elif k in pages and pages[k].get('slug') in old_by_slug:
@@ -417,6 +431,8 @@ def build(dump):
         for key in ('status', 'spotify', 'youtube', 'videos', 'tagline', 'em', 'wa', 'podcast'):
             if key in old_site:
                 site[key] = old_site[key]
+    if old_site.get('updated') and {k: v for k, v in site.items() if k != 'updated'} == {k: v for k, v in old_site.items() if k != 'updated'}:
+        site['updated'] = old_site['updated']  # nothing changed: keep the date so a no-op sync leaves no diff
     write_js(os.path.join(ROOT, 'content', 'site.js'), 'SITE', site)
     before = {p['slug']: p for p in old_blog.get('posts', [])}
     if 'posts' in dump:  # partial sync without posts keeps the blog as it is
@@ -430,7 +446,8 @@ def build(dump):
         posts = old_blog.get('posts', [])
     old_blog['about'] = {'title': 'About', 'html': about or (old_blog.get('about') or {}).get('html', ''), 'images': [], 'link': ''}
     write_js(os.path.join(ROOT, 'content', 'blog.js'), 'IMPORTED', old_blog)
-    state['synced'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    if load_state() != state:  # only stamp the time when something changed
+        state['synced'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     json.dump(state, open(STATE_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     import build_pages  # crawlable post pages, sitemap, RSS (scripts/build_pages.py)
