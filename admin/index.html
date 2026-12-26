@@ -13,31 +13,72 @@
 <body>
 <header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/admin</span><span id="who" class="mute"></span><a href="/">← site</a></header>
 <main>
-  <p class="k">All apps</p>
-  <div class="cards" id="cards"></div>
-  <p class="mute" style="margin-top:28px">New apps: add a card to the APPS list in this page and a summary in /api/admin/summary. Every admin lives under /admin or /apps/&lt;name&gt;/admin so one Access application covers it.</p>
+  <div class="top">
+    <div><h1 id="hi">Overview</h1><p id="today"></p></div>
+    <div class="pulse" aria-live="polite"><i class="dot" id="dot"></i><b id="on">–</b><span>people on your sites<br>right now</span></div>
+  </div>
+  <div id="note"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="cards" id="cards" style="margin-bottom:20px"></div>
+  <div class="g21"><div id="feed" style="display:contents"></div><div id="checks" style="display:contents"></div></div>
 </main>
+<script src="/assets/admin-ui.js"></script>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DOTS='<i style="background:#e0605a"></i><i style="background:#e4b84d"></i><i style="background:#5fc06a"></i>';
-// One entry per app. kpis(summary) returns [[value,label],...]; summary comes from /api/admin/summary.
-const APPS=[
-  {name:'Prayer reminders',path:'/apps/prayer/admin/',desc:'Subscribers, visitors, email delivery, broadcasts.',kpis:s=>s.prayer&&!s.prayer.error?[[s.prayer.active,'active'],[s.prayer.pending,'pending'],[s.prayer.visitors7d,'visitors, 7 days'],[s.prayer.sent24h,'sent, 24 h'],[s.prayer.failed24h,'failed, 24 h']]:null},
-  {name:'Broadcast',path:'/admin/broadcast/',desc:'Email everyone across all apps, with sender fallbacks. Also Letters subscribers and contact messages.',kpis:s=>s.letters?[[s.letters.active,'letters subscribed'],[s.prayer&&!s.prayer.error?s.prayer.active:'-','prayer subscribed'],[s.broadcast?s.broadcast.active:0,'sending now'],[s.broadcast&&s.broadcast.last_status?s.broadcast.last_status:'-','last broadcast']]:null},
-  {name:'Family tree',path:'/admin/family-tree/',desc:'Sign-ups, logins, trees, people, edits and verification email delivery. Open or close sign-ups.',kpis:s=>s.family&&!s.family.error?[[s.family.users,'users'],[s.family.new24h,'new, 24 h'],[s.family.trees,'trees'],[s.family.people,'people'],[s.family.mailFailed24h,'mail failed, 24 h']]:null},
-  {name:'Chalan invoices',path:'https://invoice.amerhabib.com/admin',desc:'Invoice generator usage. Separate site and database, so it opens its own admin.',kpis:()=>null}
+// New app: add it here, to the menu in /assets/admin-theme.js, and (for numbers) to /api/admin/summary.
+// site = its name in the statistics (lib/stats.js). facts(summary) returns up to three [label, value] pairs.
+const { el, num, ago, delta, spark, bars, panel, tile, api, tz } = UI;
+const $ = s => document.querySelector(s), ok = x => x && !x.error;
+const APPS = [
+  { name: 'AmerNews', site: 'amernews', open: 'https://amer.news/', desc: 'News from 19 publishers, with a daily email.', facts: s => ok(s.digest) ? [['newsletter subscribers', num(s.digest.active)], ['last email', s.digest.last ? ago(Date.parse(s.digest.last.replace(' ', 'T') + 'Z')) + ' ago' : 'none yet']] : [] },
+  { name: 'amerhabib.com', site: 'site', admin: '/admin/broadcast/', adminName: 'Letters and broadcast', open: '/', desc: 'Writing, work and the letters list.', facts: s => s.letters ? [['letters subscribers', num(s.letters.active)], ['messages', num(s.letters.messages)], ['sending now', num(s.broadcast ? s.broadcast.active : 0)]] : [] },
+  { name: 'Prayer times', site: 'prayer', admin: '/apps/prayer/admin/', open: '/apps/prayer/', desc: 'Prayer times and email reminders.', facts: s => ok(s.prayer) ? [['subscribers', num(s.prayer.active)], ['visitors, 7 days', num(s.prayer.visitors7d)], ['sent, 24 hours', num(s.prayer.sent24h)]] : [] },
+  { name: 'Family tree', site: 'family', admin: '/admin/family-tree/', open: 'https://family.amerhabib.com/', desc: 'Shared family trees.', facts: s => ok(s.family) ? [['users', num(s.family.users)], ['trees', num(s.family.trees)], ['people', num(s.family.people)]] : [] },
+  { name: 'Chalan invoices', site: 'chalan', admin: 'https://invoice.amerhabib.com/admin', open: 'https://invoice.amerhabib.com/', desc: 'Free invoice maker.', facts: s => ok(s.chalan) ? [['opened, 7 days', num(s.chalan.opens7d)], ['printed or saved, 7 days', num(s.chalan.made7d)]] : [] },
+  { name: 'The Daily Practice', open: 'https://habits.amerhabib.com/', desc: 'Your habit tracker.', facts: () => [] },
 ];
-function draw(s){
-  $('#cards').innerHTML=APPS.map(a=>{
-    const k=a.kpis(s);
-    const ext=/^https?:/.test(a.path);
-    return '<a class="card-a" href="'+esc(a.path)+'"><div class="win"><div class="tb">'+DOTS+'<span>'+esc(a.name)+'</span></div>'
-      +(k?'<div class="kpis">'+k.map(x=>'<div class="kpi"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div>':'')
-      +'<div class="pad"><p class="card-d" style="margin:0">'+esc(a.desc)+'</p><span class="go">'+(ext?'open ↗':'open →')+'</span></div></div></a>';
-  }).join('');
+const NAMES = { letters: 'Letters', broadcast: 'Broadcast', prayer: 'Prayer times', family: 'Family tree', amernews: 'AmerNews' };
+const SAYS = { signup: 'signed up', message: 'sent a message', broadcast: 'broadcast' };
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+function draw(s) {
+  const st = ok(s.stats) ? s.stats.sites : null, all = st ? Array.from({ length: 14 }, (_, i) => sum(Object.values(st).map(x => x.days[i]))) : null;
+  const views = st ? Array.from({ length: 14 }, (_, i) => sum(Object.values(st).map(x => x.views[i]))) : null;
+  const subs = (s.letters ? s.letters.active : 0) + (ok(s.prayer) ? s.prayer.active : 0) + (ok(s.digest) ? s.digest.active : 0);
+  if (st) { const n = sum(Object.values(st).map(x => x.live)); $('#on').textContent = num(n); $('#dot').classList.toggle('on', n > 0); }
+  $('#tiles').replaceChildren(...[
+    all && tile('Visitors today', num(all[13]), num(all[12]) + ' yesterday', spark(all, 'Visitors, 14 days')),
+    all && tile('Daily visitors, 7 days', num(sum(all.slice(7))), delta(sum(all.slice(7)), sum(all.slice(0, 7)))),
+    views && tile('Page views, 7 days', num(sum(views.slice(7))), delta(sum(views.slice(7)), sum(views.slice(0, 7))), spark(views, 'Page views, 14 days')),
+    tile('Email subscribers', num(subs), 'letters, prayer and AmerNews'),
+    ok(s.family) && tile('Family tree people', num(s.family.people), num(s.family.users) + ' users'),
+  ].filter(Boolean));
+  $('#cards').replaceChildren(...APPS.map(a => {
+    const x = st && a.site && st[a.site], facts = a.facts(s);
+    return el('section', { class: 'win app' }, el('div', { class: 'app-h' }, el('b', {}, a.name), x && x.live ? el('span', {}, '● ' + num(x.live) + ' on now') : null),
+      el('p', { class: 'card-d', style: 'margin:4px 0 0' }, a.desc),
+      x && sum(x.days) ? [spark(x.days, a.name + ' visitors, 14 days'), el('p', { class: 'cap' }, num(x.days[13]) + ' visitors today, 14-day trend')] : a.site ? el('p', { class: 'cap', style: 'margin-top:12px' }, 'No visits counted yet.') : null,
+      facts.length ? el('dl', {}, facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))) : null,
+      el('nav', { 'aria-label': a.name }, a.site ? el('a', { href: '/admin/stats/?site=' + a.site + '&days=7' }, 'Stats →') : null, a.admin ? el('a', { href: a.admin }, (a.adminName || 'Manage') + ' →') : null, el('a', { href: a.open }, 'Open ↗')));
+  }));
+  if (s.feed) $('#feed').replaceChildren(panel('What’s new', 'last 14 days', s.feed.length ? el('ul', { class: 'feed' }, s.feed.map(f => el('li', {}, el('time', {}, ago(f.at)), el('p', {}, (f.who || 'Someone') + ' ' + (SAYS[f.kind] || f.kind), el('br'), el('small', {}, [NAMES[f.app] || f.app, f.note].filter(Boolean).join(' · ')))))) : el('p', { class: 'none' }, 'Nothing new in two weeks.')));
+  if (s.letters) {
+    const c = [];
+    if (ok(s.prayer)) c.push([!s.prayer.failed24h, 'Prayer emails', s.prayer.failed24h ? num(s.prayer.failed24h) + ' failed in 24 hours' : num(s.prayer.sent24h) + ' sent in 24 hours, none failed']);
+    if (ok(s.digest)) { const late = !s.digest.last || Date.now() - Date.parse(s.digest.last.replace(' ', 'T') + 'Z') > 26 * 36e5; c.push([!s.digest.failed24h && !(late && s.digest.active), 'AmerNews email', s.digest.failed24h ? num(s.digest.failed24h) + ' failed in 24 hours' : late && s.digest.active ? 'nothing sent in the last 26 hours' : 'sent on time']); }
+    if (ok(s.family)) c.push([!s.family.mailFailed24h, 'Family tree emails', s.family.mailFailed24h ? num(s.family.mailFailed24h) + ' failed in 24 hours' : 'none failed in 24 hours']);
+    if (s.broadcast) c.push([s.broadcast.last_status !== 'failed', 'Last broadcast', s.broadcast.last_status ? '“' + s.broadcast.last_subject + '” ' + s.broadcast.last_status : 'none sent yet']);
+    c.push([ok(s.stats), 'Statistics', ok(s.stats) ? 'collecting' : 'database not connected']);
+    $('#checks').replaceChildren(panel('Health', '', el('ul', { class: 'checks' }, c.map(([good, name, text]) => el('li', {}, el('b', { class: good ? 'ok' : 'bad' }, good ? '✓ ok' : '✕ check'), el('p', { style: 'margin:0' }, name, el('br'), el('span', {}, text)))))));
+  }
 }
-draw({});
-fetch('/api/admin/summary').then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.message||r.status);return j})).then(s=>{$('#who').textContent=s.who;draw(s)}).catch(e=>{$('#who').textContent=e.message});
+const h = new Date().getHours();
+$('#hi').textContent = (h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ', Amer';
+$('#today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+async function load() {
+  try { const s = await api('summary?tz=' + tz); $('#who').textContent = s.who; $('#note').replaceChildren(); draw(s); }
+  catch (e) { $('#note').replaceChildren(el('div', { class: 'notice' }, e.message)); }
+}
+draw({}); load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
 </script>
 </body>
 </html>

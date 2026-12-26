@@ -20,3 +20,22 @@
     else { btn.className += ' float'; document.body.appendChild(btn); }
   });
 })();
+
+/* One menu across every admin page on this site. New app: add a line here and a card in /admin/index.html. */
+(function () {
+  var PAGES = [['Overview', '/admin/'], ['Stats', '/admin/stats/'], ['Broadcast', '/admin/broadcast/'], ['Prayer', '/apps/prayer/admin/'], ['Family tree', '/admin/family-tree/'], ['Chalan', 'https://invoice.amerhabib.com/admin']];
+  document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.querySelector('.bar');
+    if (!bar || document.querySelector('.menu')) return;
+    var nav = document.createElement('nav');
+    nav.className = 'menu'; nav.setAttribute('aria-label', 'Admin');
+    var here = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+    PAGES.forEach(function (p) {
+      var a = document.createElement('a');
+      a.href = p[1]; a.textContent = p[0] + (/^http/.test(p[1]) ? ' \u2197' : '');
+      if (p[1] === here) a.setAttribute('aria-current', 'page');
+      nav.appendChild(a);
+    });
+    bar.insertAdjacentElement('afterend', nav);
+  });
+})();

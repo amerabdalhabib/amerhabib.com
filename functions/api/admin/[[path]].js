@@ -1,13 +1,19 @@
 // Admin API for amerhabib.com/admin. Protected by Cloudflare Access; every call
 // re-checks the Access token and that it belongs to ADMIN_EMAIL.
 import { json, db, admin, now, esc, mailShell } from '../../../lib/news.js';
+import { report, live, overview } from '../../../lib/stats-report.js';
 
 export async function onRequest({ request, env, params }) {
   const who = await admin(request, env);
   if (!who) return json({ message: 'Not allowed.' }, 403);
-  const D = await db(env);
   const path = [].concat(params.path || []).join('/');
   const m = request.method;
+  const query = new URL(request.url).searchParams;
+  if (m === 'GET' && (path === 'stats/report' || path === 'stats/live')) {
+    if (!env.STATS_DB) return json({ message: 'STATS_DB is not bound yet. Add the amerhabib-stats D1 database as a binding named STATS_DB on this Pages project.' }, 503);
+    return json({ who, ...await (path === 'stats/live' ? live : report)(env, query) });
+  }
+  const D = await db(env);
 
   if (m === 'GET' && path === 'summary') {
     // One small object per app for the /admin hub. To add an app: add its numbers here and a card in /admin/index.html.
@@ -34,6 +40,20 @@ export async function onRequest({ request, env, params }) {
         out.family = { users: t.users, new24h: t.new24h, trees: t.trees, people: t.people, unverified: t.unverified, mailFailed24h: mf.n };
       } catch (e) { out.family = { error: true }; }
     }
+    if (env.STATS_DB) { try { out.stats = await overview(env, query); } catch (e) { out.stats = { error: true }; } }
+    if (env.NEWS_DB) {
+      try {
+        const x = await env.NEWS_DB.prepare("SELECT (SELECT COUNT(*) FROM subscribers WHERE status = 'active') AS active, (SELECT COUNT(*) FROM sends WHERE ok = 0 AND at >= datetime('now', '-1 day')) AS failed24h, (SELECT MAX(at) FROM sends WHERE ok = 1 AND kind IN ('daily','weekly')) AS last").first();
+        out.digest = x;
+      } catch (e) { out.digest = { error: true }; }
+    }
+    if (env.CHALAN_DB) {
+      try {
+        const x = await env.CHALAN_DB.prepare("SELECT COALESCE(SUM(CASE WHEN event = 'open' THEN n END), 0) AS opens7d, COALESCE(SUM(CASE WHEN event IN ('pdf','print') THEN n END), 0) AS made7d FROM hits WHERE day >= date('now', '+6 hours', '-6 days')").first();
+        out.chalan = x;
+      } catch (e) { out.chalan = { error: true }; }
+    }
+    out.feed = await feed(env);
     return json(out);
   }
   // ---------- Family tree (service at its own domain; this reads its D1 through the FAMILY_DB binding) ----------
@@ -154,4 +174,21 @@ export async function onRequest({ request, env, params }) {
     return json({ message: 'Not found.' }, 404);
   }
   return json({ message: 'Not found.' }, 404);
+}
+
+// The latest things people did across the apps, newest first, for the hub.
+async function feed(env) {
+  const day = 14 * 864e5;
+  const asks = [
+    [env.DB, "SELECT 'letters' AS app, 'signup' AS kind, email AS who, status AS note, created_at AS at FROM subscribers ORDER BY id DESC LIMIT 6"],
+    [env.DB, "SELECT 'letters' AS app, 'message' AS kind, name AS who, subject AS note, at FROM messages ORDER BY id DESC LIMIT 6"],
+    [env.DB, "SELECT 'broadcast' AS app, 'broadcast' AS kind, subject AS who, status AS note, created_at AS at FROM broadcasts WHERE is_test = 0 ORDER BY id DESC LIMIT 3"],
+    [env.PRAYER_DB, "SELECT 'prayer' AS app, 'signup' AS kind, email AS who, status AS note, created_at AS at FROM subscribers ORDER BY id DESC LIMIT 6"],
+    [env.FAMILY_DB, "SELECT 'family' AS app, 'signup' AS kind, email AS who, CASE verified WHEN 1 THEN 'verified' ELSE 'unverified' END AS note, created_at AS at FROM users ORDER BY created_at DESC LIMIT 6"],
+    [env.NEWS_DB, "SELECT 'amernews' AS app, 'signup' AS kind, email AS who, status AS note, created_at AS at FROM subscribers ORDER BY id DESC LIMIT 6"],
+  ];
+  const rows = await Promise.all(asks.map(async ([D, sql]) => { try { return D ? (await D.prepare(sql).all()).results : []; } catch (_) { return []; } }));
+  // Some tables keep ISO dates, some 'YYYY-MM-DD HH:MM:SS' in UTC, some milliseconds.
+  const ms = v => typeof v === 'number' ? v : Date.parse(/[TZ]/.test(v || '') ? v : String(v).replace(' ', 'T') + 'Z') || 0;
+  return rows.flat().map(r => ({ ...r, at: ms(r.at) })).filter(r => r.at > Date.now() - day).sort((a, b) => b.at - a.at).slice(0, 14);
 }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stats — admin</title>
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/admin.css">
+<script src="/assets/admin-theme.js"></script>
+</head>
+<body>
+<header class="bar"><span><b>hello@amerhabib.com:~$</b> &nbsp;amerhabib.com/admin/stats</span><span id="who" class="mute"></span><a href="/admin/">← all admin</a></header>
+<main>
+  <div class="top">
+    <div><h1 id="title">Stats</h1><p id="range"></p></div>
+    <div class="pulse" aria-live="polite"><i class="dot" id="dot"></i><b id="on">–</b><span>on the site now<br><span id="onwhere"></span></span></div>
+  </div>
+  <div class="filters">
+    <div class="seg" id="days" role="group" aria-label="Period"></div>
+    <div class="seg" id="sites" role="group" aria-label="App"></div>
+  </div>
+  <div id="note"></div>
+  <div id="out"></div>
+  <p class="mute">Visitors are anonymous and change identity every day, so over several days this counts daily visitors, not different people. Only amer.news readers who allowed a visitor ID can be recognised as returning. Bots are left out. To stop counting your own device, open <a href="https://amer.news/?stats=off">amer.news</a>, <a href="https://amerhabib.com/?stats=off">amerhabib.com</a>, <a href="https://invoice.amerhabib.com/?stats=off">Chalan</a> and <a href="https://family.amerhabib.com/?stats=off">Family tree</a> with ?stats=off once in each browser you use.</p>
+</main>
+<script src="/assets/admin-ui.js"></script>
+<script>
+const { el, num, time, ago, delta, spark, lineChart, bars, table, panel, tile, country, api, tz } = UI;
+const $ = s => document.querySelector(s);
+const SITES = { all: 'All apps', amernews: 'AmerNews', site: 'amerhabib.com', prayer: 'Prayer', chalan: 'Chalan', family: 'Family tree' };
+const DAYS = { 1: 'Today', 7: '7 days', 30: '30 days', 90: '90 days', 365: '1 year' };
+const SHARE = ['WhatsApp', 'Facebook', 'X', 'Email', 'Copied link', 'Phone share menu'];
+const url = new URLSearchParams(location.search);
+let site = url.get('site') in SITES ? url.get('site') : 'all', days = url.get('days') in DAYS ? url.get('days') : '7', turn = 0;
+
+function seg(box, options, get, set) {
+  $(box).replaceChildren(...Object.entries(options).map(([k, name]) => el('button', { type: 'button', 'aria-pressed': String(k === get()), onclick: () => {
+    set(k); drawFilters(); history.replaceState(null, '', '?site=' + site + '&days=' + days); load(); if (box === '#sites') tick();
+  } }, name)));
+}
+function drawFilters() { seg('#days', DAYS, () => days, k => days = k); seg('#sites', SITES, () => site, k => site = k); $('#title').textContent = SITES[site]; }
+
+const fill = (rows, n, key) => { const a = Array(n).fill(0); rows.forEach(r => { if (r.b >= 0 && r.b < n) a[r.b] = r[key]; }); return a; };
+const plain = (rows, map = k => k) => (rows || []).map(r => ({ name: String(map(r.k)), n: r.n }));
+const date = ms => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+function paint(j) {
+  $('#who').textContent = j.who;
+  const t = j.totals, p = j.totalsPrev, count = rows => Object.fromEntries(rows.map(r => [r.type || r.k, r.n]));
+  const ev = count(j.types), evp = count(j.typesPrev);
+  const upto = Math.min(j.buckets - 1, Math.floor((j.now - j.from) / j.step));
+  const labels = Array.from({ length: j.buckets }, (_, i) => j.step === 36e5 ? String(i).padStart(2, '0') + ':00' : date(j.from + i * j.step + 36e5));
+  const vis = fill(j.series, j.buckets, 'visitors').slice(0, upto + 1), views = fill(j.series, j.buckets, 'views').slice(0, upto + 1), was = fill(j.seriesPrev, j.buckets, 'visitors');
+  $('#range').textContent = (j.days === 1 ? date(j.now) : date(j.from) + ' – ' + date(j.now)) + ', compared with the ' + (j.days === 1 ? 'same hours yesterday' : j.days + ' days before');
+  const rate = t.visits ? j.engaged.n / t.visits * 100 : 0, rateP = p.visits ? j.engagedPrev.n / p.visits * 100 : 0;
+  const tiles = [
+    tile(j.days === 1 ? 'Visitors' : 'Daily visitors', num(t.visitors), delta(t.visitors, p.visitors), spark(vis, 'Visitors')),
+    tile('Page views', num(t.views), delta(t.views, p.views), spark(views, 'Page views')),
+    tile('Visits', num(t.visits), delta(t.visits, p.visits)),
+    tile('Time per visit', time(t.visits ? t.engaged / t.visits : 0), delta(t.visits ? t.engaged / t.visits : 0, p.visits ? p.engaged / p.visits : 0)),
+    tile('Engaged visits', Math.round(rate) + '%', el('span', { class: 'n' }, 'over 10 seconds or 2+ pages', rateP ? ', was ' + Math.round(rateP) + '%' : '')),
+  ];
+  if (site === 'amernews' || site === 'all') tiles.push(tile('Stories opened', num(ev.open), delta(ev.open || 0, evp.open || 0)), tile('Shares', num(ev.share), delta(ev.share || 0, evp.share || 0)));
+  if (site === 'amernews') tiles.push(tile('New readers', num(t.fresh), num(Math.max(0, t.known - t.fresh)) + ' returning, among readers who allowed an ID'));
+  if (site !== 'chalan') tiles.push(tile('Sign-ups', num(ev.signup), delta(ev.signup || 0, evp.signup || 0)));
+
+  const chart = el('div', { class: 'lc' });
+  const out = [el('div', { class: 'tiles' }, tiles),
+    el('section', { class: 'win' }, el('div', { class: 'panel-h' }, el('h2', {}, 'Visitors'), el('span', { class: 'legend' }, el('span', {}, el('i'), 'this period'), el('span', {}, el('i', { class: 'p' }), 'period before'))),
+      el('div', { class: 'panel-b' }, chart, el('details', { class: 'tbl' }, el('summary', {}, 'Show as a table'), table(['When', 'Visitors', 'Page views', 'Visitors before'], vis.map((v, i) => [labels[i], num(v), num(views[i]), num(was[i])]))))) ];
+  const stories = (rows, key, extra) => rows.map(r => ({ name: r.title || r.item, note: r.source, n: r[key], extra: extra && extra(r), href: 'https://amer.news/a/' + r.item + '?card' }));
+
+  if (site === 'amernews' || (site === 'all' && j.stories.length)) out.push(el('div', { class: 'g21' },
+    panel('Most opened stories', 'opens', bars(stories(j.stories.filter(s => s.opens).slice(0, 15), 'opens', r => [r.shares ? r.shares + ' shared' : '', r.saves ? r.saves + ' saved' : ''].filter(Boolean).join(', ')))),
+    panel('Publishers read', 'opens', bars(plain(j.sources)))));
+  if (site === 'amernews') out.push(newsRow(j));
+  if (site === 'all') out.push(el('div', { class: 'g2' }, panel('Apps', 'visitors', bars(j.bySite.map(r => ({ name: SITES[r.k] || r.k, n: r.n, extra: num(r.views) + ' views' })))), pages(j)));
+  else if (site !== 'amernews') out.push(el('div', { class: 'g2' }, pages(j), panel('What people do', 'times', bars(actions(ev)))));
+
+  out.push(el('div', { class: 'g3' },
+    panel('How they arrive', 'visitors', bars(plain(j.channels))), panel('Referring sites', 'visitors', bars(plain(j.refs), 'No referring sites yet.')), panel('Campaigns', 'visitors', bars(plain(j.campaigns), 'Links with utm_source show up here.'))));
+  out.push(el('div', { class: 'g21' }, panel('When they visit', 'visits, in your time zone', heat(j.heat)), panel('How far they scroll', 'page views', scroll(j.scroll))));
+  out.push(el('div', { class: 'g3' }, panel('Countries', 'visitors', bars(plain(j.countries, country))), panel('Cities', 'visitors', bars(plain(j.cities))), panel('Networks', 'visitors', bars(plain(j.networks)))));
+  out.push(el('div', { class: 'g3' }, panel('Devices', 'visitors', bars(plain(j.devices))), panel('Browsers', 'visitors', bars(plain(j.browsers))), panel('Systems', 'visitors', bars(plain(j.systems)))));
+  const items = type => j.items.filter(i => i.type === type).slice(0, 12);
+  const third = [panel('Browser languages', 'visitors', bars(plain(j.langs)))];
+  if (site === 'amernews' || site === 'all') third.push(panel('Searches', 'readers who allowed an ID', bars(plain(items('search')), 'No searches yet.')), panel('Filters used', 'times', bars(plain(items('filter')), 'No filters used yet.')));
+  if (site === 'site' || site === 'all') third.push(panel('Links out', 'clicks', bars(plain(items('outbound')), 'No clicks to other sites yet.')), panel('Downloads', 'times', bars(plain(items('download')), 'No downloads yet.')));
+  if (site === 'amernews') third.push(panel('Shared through', 'times', bars(plain(j.shares, k => SHARE[k] || 'Other'), 'No shares yet.')), panel('What readers do', 'times', bars(actions(ev))));
+  if (items('error').length) third.push(panel('Script errors', 'file and line', bars(plain(items('error')))));
+  out.push(el('div', { class: 'g3' }, third));
+  out.push(panel('Speed for real visitors', '3 out of 4 page views were at least this fast', speed(j.speed)));
+  out.push(el('div', { id: 'livebox' }));
+  $('#out').replaceChildren(...out);
+  const draw = () => lineChart(chart, vis, was, labels, 'visitors');
+  draw(); window.onresize = () => { clearTimeout(draw.t); draw.t = setTimeout(draw, 150); };
+  paintLive();
+}
+const ACTIONS = { open: 'Opened a story', share: 'Shared', save: 'Saved a story', unsave: 'Removed a saved story', search: 'Searched', filter: 'Used a filter', tab: 'Switched tab', layout: 'Changed layout', more: 'Loaded more stories', refresh: 'Refreshed', newsletter: 'Opened the newsletter form', signup: 'Signed up', signup_error: 'Sign-up failed', contact: 'Sent a message', consent: 'Answered the visitor ID question', outbound: 'Clicked a link to another site', download: 'Downloaded a file', error: 'Hit a script error' };
+const actions = ev => Object.entries(ev).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ name: ACTIONS[k] || k, n }));
+function pages(j) {
+  return panel('Pages', 'views', bars(j.paths.slice(0, 15).map(r => {
+    const [s, path] = site === 'all' ? [r.k.split(' ')[0], r.k.slice(r.k.indexOf(' ') + 1)] : ['', r.k];
+    return { name: path, note: s && SITES[s], n: r.views, extra: time(r.engaged) + ' each' };
+  })));
+}
+function newsRow(j) {
+  const c = Object.fromEntries((j.clicks || []).map(r => [r.k, r.n])), before = (j.clicksPrev || []).reduce((a, r) => a + r.n, 0);
+  const mail = (c['email-daily'] || 0) + (c['email-weekly'] || 0), total = mail + (c.share || 0), n = j.newsletter;
+  const links = panel('amer.news/a/ links', 'clicks', [el('div', { class: 'tiles', style: 'margin:4px 0 10px' }, tile('All clicks', num(total), delta(total, before)), tile('From shared links', num(c.share), ''), tile('From the newsletter', num(mail), '')),
+    bars((j.links || []).slice(0, 8).map(r => ({ name: r.title || r.item, note: r.source, n: r.n })), 'No link clicks yet.')]);
+  if (!n) return el('div', { class: 'g2' }, links, panel('Newsletter', '', el('p', { class: 'none' }, 'Newsletter numbers are not connected yet.')));
+  const subs = Object.fromEntries(n.subscribers.map(r => [r.k, r.n])), sent = (n.sends.find(r => r.ok) || {}).n || 0, failed = n.sends.filter(r => !r.ok).reduce((a, r) => a + r.n, 0);
+  return el('div', { class: 'g2' }, links, panel('Newsletter', '', el('div', { class: 'tiles', style: 'margin:4px 0 0' },
+    tile('Subscribers', num(subs.active), num(n.fresh) + ' new in this period'), tile('Waiting to confirm', num(subs.pending), num(subs.unsubscribed) + ' unsubscribed'),
+    tile('Emails sent', num(sent), failed ? num(failed) + ' failed' : 'none failed'),
+    tile('Opens', num(n.opens && n.opens.n), 'approximate' + (n.opens && n.opens.apple ? ', plus ' + num(n.opens.apple) + ' automatic Apple Mail loads' : '')))));
+}
+function heat(rows) {
+  const g = {}, days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; let max = 1;
+  rows.forEach(r => { g[r.d + '-' + r.h] = r.n; max = Math.max(max, r.n); });
+  const box = el('div', { class: 'heat', role: 'img', 'aria-label': 'Visits by weekday and hour' }, el('span'));
+  for (let h = 0; h < 24; h++) box.append(el('span', { class: 'hx' }, h % 6 ? '' : String(h).padStart(2, '0')));
+  [1, 2, 3, 4, 5, 6, 0].forEach(d => { box.append(el('span', {}, days[d])); for (let h = 0; h < 24; h++) { const n = g[d + '-' + h] || 0; const i = el('i', { title: days[d] + ' ' + String(h).padStart(2, '0') + ':00, ' + n + (n === 1 ? ' visit' : ' visits') }); if (n) { i.dataset.l = ''; i.style.setProperty('--l', 18 + n / max * 82); } box.append(i); } });
+  const busy = rows.slice().sort((a, b) => b.n - a.n).slice(0, 10);
+  return [box, el('details', { class: 'tbl' }, el('summary', {}, 'Show the busiest hours'), table(['Hour', 'Visits'], busy.map(r => [days[r.d] + ' ' + String(r.h).padStart(2, '0') + ':00', r.n])))];
+}
+function scroll(s) {
+  return s.n ? bars([['A quarter', s.a], ['Half', s.b], ['Three quarters', s.c], ['The end', s.d]].map(([name, n]) => ({ name, n: n || 0, extra: Math.round((n || 0) / s.n * 100) + '%' }))) : bars([]);
+}
+function speed(s) {
+  // Limits are Google's Core Web Vitals.
+  const v = [['Largest part of the page visible', s.lcp, 2500, 4000, x => (x / 1000).toFixed(1) + 's'], ['Response to a tap', s.inp, 200, 500, x => x + 'ms'], ['Layout movement', s.cls, .1, .25, x => x.toFixed(2)], ['Server answer', s.ttfb, 800, 1800, x => x + 'ms']];
+  return el('div', { class: 'tiles', style: 'margin:4px 0 0' }, v.map(([name, x, good, poor, f]) => x === null || x === undefined ? tile(name, '–', 'not measured yet')
+    : tile(name, f(x), el('span', { class: 'n ' + (x <= good ? 'up' : x > poor ? 'down' : '') }, x <= good ? '✓ good' : x > poor ? '✕ poor' : '! could be better'))));
+}
+
+let now = null;
+function paintLive() {
+  const box = $('#livebox'); if (!box || !now) return;
+  const mins = Array(30).fill(0); now.minutes.forEach(r => { if (r.b >= 0 && r.b < 30) mins[r.b] = r.n; });
+  box.replaceChildren(el('div', { class: 'g21' },
+    panel('Latest activity', 'last 24 hours', now.feed.length ? el('ul', { class: 'feed' }, now.feed.map(f => el('li', {}, el('time', {}, ago(f.ts)), el('p', {},
+      f.type === 'view' ? 'Visited ' + f.path : (ACTIONS[f.type] || f.type) + (f.title || f.item ? ': ' + (f.title || f.item) : ''), el('br'),
+      el('small', {}, [SITES[f.site], f.type === 'view' ? [f.city, country(f.country)].filter(Boolean).join(', ') : f.source, f.type === 'view' ? f.device + ', ' + f.browser : '', f.type === 'view' ? f.ref || f.channel : ''].filter(Boolean).join(' · ')))))) : el('p', { class: 'none' }, 'Nobody in the last 24 hours.')),
+    panel('Right now', 'updates every 20 seconds', [el('small', { class: 'mute' }, 'Page views per minute, last 30 minutes'), spark(mins, 'Page views per minute'), bars(now.pages.map(r => ({ name: r.path, note: site === 'all' ? SITES[r.site] : '', n: r.n })), 'Nobody is on right now.')])));
+}
+async function tick() {
+  try {
+    const mine = site, j = await api('stats/live?site=' + site + '&tz=' + tz); if (mine !== site) return;
+    now = j; $('#on').textContent = num(j.on); $('#dot').classList.toggle('on', j.on > 0);
+    $('#onwhere').textContent = j.places.slice(0, 3).map(p => country(p.k)).join(', ') || 'last 5 minutes';
+    paintLive();
+  } catch (e) { $('#on').textContent = '–'; }
+}
+async function load() {
+  const me = ++turn; $('#out').classList.add('busy');
+  try { const j = await api('stats/report?site=' + site + '&days=' + days + '&tz=' + tz); if (me === turn) { $('#note').replaceChildren(); paint(j); } }
+  catch (e) { if (me === turn) $('#note').replaceChildren(el('div', { class: 'notice' }, e.message)); }
+  if (me === turn) $('#out').classList.remove('busy');
+}
+drawFilters(); load(); tick();
+setInterval(() => { if (!document.hidden) tick(); }, 20000);
+setInterval(() => { if (!document.hidden) load(); }, 300000);
+</script>
+</body>
+</html>

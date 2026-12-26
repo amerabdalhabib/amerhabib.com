@@ -10,7 +10,8 @@ small server parts in `functions/`:
 | `GET /api/confirm?t=…` | confirms the address, then goes to `/?subscribed=1` |
 | `GET/POST /api/unsubscribe?t=…` | unsubscribe page, plus one-click unsubscribe from mail apps |
 | `POST /api/contact` | contact form: saves the message and emails it to you |
-| `/api/admin/*` + `/admin/` | your letters dashboard: subscribers, contact messages, send issues |
+| `/api/admin/*` + `/admin/` | the admin: overview, stats, broadcast, family tree |
+| `POST /api/stats/collect` | site statistics for amer.news and the apps (`lib/stats.js`, page script `assets/stats.js`), shown at `/admin/stats/` |
 
 Subscribers and messages live in a Cloudflare D1 database (tables are created automatically on
 first use). Email goes out through Oracle Email Delivery via n8n (docs/EMAIL.md). Until the steps below are done, the site keeps working
@@ -36,6 +37,9 @@ and the sign-up code flow.
    - `ADMIN_EMAIL` — the address you'll sign in to /admin with
    - `ACCESS_TEAM` and `ACCESS_AUD` — from step 4
 4. Redeploy so the settings take effect.
+
+More D1 bindings used by the admin: `PRAYER_DB` (`prayer`), `FAMILY_DB` (`family-tree`), `STATS_DB` (`amerhabib-stats`,
+created from `docs/stats-schema.sql`), `NEWS_DB` (`amernews-newsletter`) and `CHALAN_DB` (`chalan-stats`).
 
 ## 4. Lock /admin with Cloudflare Access (free)
 1. **Zero Trust → Access → Applications → Add → Self-hosted**.
