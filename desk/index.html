@@ -941,7 +941,7 @@ const drawTree=()=>{treeEl.innerHTML='<ul class="tv">'+row(T)+'</ul>';markOn()};
 const desk=document.getElementById('desk'),dock=document.getElementById('dock');
 const open={};let z=10,cnt=0,top=null;
 const root=document.documentElement,narrow=()=>root.classList.contains('os-mob');
-const setHash=id=>{try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(_){}};
+const setHash=id=>{try{history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''))}catch(_){}};
 const icOf=id=>W[id]&&W[id].cad?GL.cad:W[id]&&W[id].three?GL['3d']:W[id]&&W[id].mood?GL.mood:id==='books'?GL.books:id==='terminal'?GL.term:W[id].dir?FOLDER:GL[id.startsWith('post-')?'md':id.startsWith('photos-')?'txt':id.startsWith('proj-')?'app':({journal:'journal',np:'video',about:'txt',cv:'txt',now:'log',music:'music',videos:'video',links:'url',contact:'sh',creo:'txt',map:'url'})[id]]||GL.txt;
 const focus=id=>{const w=open[id];if(!w)return;setTimeout(()=>{const ti=w.el.querySelector('.term input');if(ti&&document.activeElement!==ti)ti.focus({preventScroll:true})},0);w.el.classList.remove('min');w.el.style.zIndex=++z;top=id;
  for(const k in open)open[k].el.classList.toggle('top',k===id);drawDock();markOn();setHash(id)};
