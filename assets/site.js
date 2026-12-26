@@ -1,5 +1,9 @@
 /* amerhabib.com reading site: theme, menu, search, forms, writing filters. No dependencies. */
 (function () {
+  // Anonymous visit statistics, no cookies (assets/stats.js). Loaded here so every generated page has it.
+  var sj = document.createElement('script'); sj.src = '/assets/stats.js'; document.head.appendChild(sj);
+  function track(type, item) { (window.statsQueue = window.statsQueue || []).push(['track', type, item]); }
+
   var root = document.documentElement, KEY = 'ah-theme2'; // same key as the desk, so the choice carries over
   var mq = matchMedia('(prefers-color-scheme: dark)');
   function saved() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
@@ -76,7 +80,7 @@
         .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
         .then(function (x) {
           if (x[0] && x[1].step === 'code') { return codeStep(f, data.email, x[1].message); }
-          msg.textContent = x[1].message || (x[0] ? 'Done.' : 'Something went wrong.'); msg.style.color = x[0] ? 'var(--ok)' : 'var(--accent-text)'; if (x[0]) f.reset();
+          msg.textContent = x[1].message || (x[0] ? 'Done.' : 'Something went wrong.'); msg.style.color = x[0] ? 'var(--ok)' : 'var(--accent-text)'; if (x[0]) { track(/contact/.test(f.dataset.api) ? 'contact' : 'signup'); f.reset(); }
         })
         .catch(function () { msg.textContent = 'Couldn’t reach the server. Please try again.'; msg.style.color = 'var(--accent-text)'; })
         .then(function () { btn.disabled = false; });
@@ -103,7 +107,7 @@
       fetch('/api/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, code: inp.value }) })
         .then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
         .then(function (x) {
-          if (x[0]) { box.innerHTML = '<p class="msg" style="color:var(--ok)">✓ ' + (x[1].message || 'You’re subscribed.') + '</p>'; return; }
+          if (x[0]) { track('signup'); box.innerHTML = '<p class="msg" style="color:var(--ok)">✓ ' + (x[1].message || 'You’re subscribed.') + '</p>'; return; }
           msg.textContent = x[1].message || 'That didn’t work.'; msg.style.color = 'var(--accent-text)'; inp.select();
           if (x[1].expired) { rs.disabled = false; rs.textContent = 'Send a new code'; }
         })
